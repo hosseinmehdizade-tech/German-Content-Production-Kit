@@ -101,13 +101,26 @@ class TestProjectControlCenter(unittest.TestCase):
         w=next(x for x in snap["workspaces"] if x["git_dir"]==d)
         self.assertEqual(w["display_pointer"],d+"/RUN-CONTROL.json")
         self.assertEqual(w["reported_status_hint"], self.pointers[d+"/RUN-CONTROL.json"]["status"])
-        self.assertRegex(w["reported_status_hint"], r"\d+_FINAL_OF_1719")
-        self.assertIn("637_OF_1719",w["superseded_latest_stage_hint"])
+        self.assertEqual(w["superseded_latest_stage_hint"],
+                         pcc.short_text(self.pointers[d+"/LATEST.json"],
+                                        "stage3_to_stage7", "status", "current_stage", limit=160))
         self.assertTrue(w["authority"].startswith("EXPLICIT_OWNER_RUN_CONTROL_HINT"))
         self.assertFalse(w["stage_pass_or_release_attested_by_control_center"])
         self.assertTrue(any(x["type"]=="OWNER_LATEST_SUPERSEDED_FOR_STATUS_HINT"
                             and x["primary"]==d+"/RUN-CONTROL.json"
                             for x in snap["issues"]))
+
+    def test_b2_historical_stale_hint_cannot_override_newer_owner_status(self):
+        d="Workspaces/aspekte-b2-v336"
+        pointers=copy.deepcopy(self.pointers)
+        pointers[d+"/LATEST.json"]["stage3_to_stage7"]="STAGE4_IN_PROGRESS_637_OF_1719__STAGE5_TO_7_NOT_STARTED"
+        pointers[d+"/RUN-CONTROL.json"]["status"]="B2_SINGLE_MASTER_V22__STAGE4_1719_FINAL_OF_1719__NONIMPORT"
+        snap=self.build(pointers=pointers)
+        w=next(x for x in snap["workspaces"] if x["git_dir"]==d)
+        self.assertEqual(w["display_pointer"],d+"/RUN-CONTROL.json")
+        self.assertRegex(w["reported_status_hint"], r"\d+_FINAL_OF_1719")
+        self.assertIn("637_OF_1719",w["superseded_latest_stage_hint"])
+        self.assertFalse(w["stage_pass_or_release_attested_by_control_center"])
 
     def test_owner_run_control_cannot_override_without_exact_marker(self):
         d="Workspaces/aspekte-b2-v336"

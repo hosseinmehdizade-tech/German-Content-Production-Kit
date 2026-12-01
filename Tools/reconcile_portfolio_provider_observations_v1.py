@@ -40,8 +40,17 @@ def check_observations(registry: dict, snapshot: dict) -> tuple[list[dict], dict
     if not isinstance(snapshot.get("observed_date"), str) or len(snapshot["observed_date"]) != 10:
         raise ValueError("date-scoped observation required")
     registered = registry.get("items")
+    # Replay the original dated ten-family provider snapshot, not a new scan.
+    enrollment = registry.get("aspekte_c1_enrollment", {})
+    if (isinstance(registered, list) and len(registered) == 11
+            and enrollment.get("family_id") == "family:aspekte-c1"
+            and snapshot["observed_date"] < enrollment.get("authorized_date", "")):
+        ids = [row["id"] for row in registered]
+        if set(ids) != set(enrollment["original_selected_family_ids"]) | {"family:aspekte-c1"} or len(set(ids)) != 11:
+            raise ValueError("invalid C1 enrollment identities")
+        registered = [row for row in registered if row["id"] != "family:aspekte-c1"]
     if not isinstance(registered, list) or len(registered) != 10:
-        raise ValueError("registry must contain exactly ten families")
+        raise ValueError("dated provider snapshot requires its ten original families")
     expected = {}
     for row in registered:
         fid = row["id"]

@@ -68,7 +68,11 @@ class RoadmapContracts(unittest.TestCase):
         self.assertEqual(out["management_family_routes_verified"], 21)
         self.assertEqual(out["historical_management_status_document_pins_recorded"], 16)
         self.assertFalse(out["historical_management_blobs_rehashed_by_this_check"])
-        self.assertEqual(out["live_selected_owner_pointers_checked"], 10)
+        portfolio = mod.read_json(ROOT, "Optimization-Program/Control-Center/DYNAMIC-CONTENT-PORTFOLIO-REGISTRY-v1.json")
+        c1_enrolled = portfolio.get("aspekte_c1_enrollment", {}).get("family_id") == "family:aspekte-c1"
+        self.assertEqual(out["live_selected_owner_pointers_checked"], 11 if c1_enrolled else 10)
+        if c1_enrolled:
+            self.assertEqual(sum(item["id"] == "family:aspekte-c1" for item in portfolio["items"]), 1)
         self.assertEqual(out["live_currentness_blocking_families"], [])
         self.assertEqual(out["management_release_authority_or_library_holds"], 11)
         self.assertEqual(out["real_producer_adoption_proven_by_this_test"], 0)

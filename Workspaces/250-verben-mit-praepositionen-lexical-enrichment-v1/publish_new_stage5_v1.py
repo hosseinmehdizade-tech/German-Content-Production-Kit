@@ -42,7 +42,23 @@ def selected_accepted_current(latest: dict) -> dict:
     This adapter protects NEXT successor candidates, never republishes CURRENT.
     """
     status = latest.get("status", "")
-    if status == "FINAL_CONTENT_ONLY__USER_IMPORT_ACCEPTED__STAGE4_5_7_PASS__FULL_NATIVE_STAGE6_UNVERIFIED":
+    if status == "FINAL_CONTENT_ONLY__USER_ACCEPTED__USER_IMPORT_ACCEPTED__STAGE4_5_7_PASS__FULL_NATIVE_STAGE6_UNVERIFIED":
+        # R12 FLDE has an explicit source-owner acceptance; do not fall back
+        # to an older R11-R2 record if R12's acceptance or exact pins are absent.
+        chosen = latest.get("final_content_only_r12")
+        acceptance = latest.get("user_acceptance_r12")
+        require(isinstance(chosen, dict) and isinstance(acceptance, dict) and
+                chosen.get("sha256") == latest.get("artifact", {}).get("sha256") and
+                chosen.get("import_sha256") == latest.get("content_tsv_sha256") and
+                acceptance.get("delivered_import_sha256") == chosen.get("import_sha256") and
+                acceptance.get("scope") == "USER_REPORTED_IMPORT_AND_DISPLAY_CORRECT" and
+                bool(acceptance.get("statement")) and
+                latest.get("stage4_official_risk_gate") ==
+                "PASS_RISK_BASED_STAGE4__1033_RISKS__646_INDIVIDUAL_DISPOSITIONS__4_STRATA" and
+                latest.get("stage5_final") == "PASS_EXACT_QUALITY_GATED_CANDIDATE",
+                "CURRENT_OWNER_CONTENT_STATUS_UNATTESTED")
+        chosen = dict(chosen, source_tsv_sha256=chosen.get("import_sha256"))
+    elif status == "FINAL_CONTENT_ONLY__USER_IMPORT_ACCEPTED__STAGE4_5_7_PASS__FULL_NATIVE_STAGE6_UNVERIFIED":
         chosen = latest.get("final_content_only_r11_r2")
         acceptance = latest.get("user_acceptance_r11_r2")
         require(isinstance(chosen, dict) and isinstance(acceptance, dict) and

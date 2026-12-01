@@ -12,7 +12,7 @@
     "52f8bb896f5aa1c8f878aeb0ea74ef07ddbeee75261af89dfb2fcad624fc1222",
     "09478483886661527b24bf00d9c375234d5877ac9189f01f1aa6ec467b85e0f1"
   ],
-  "next_action": "Resume FLDE from position 441 using verified newer local artifact described by active_flde_working.pending_local_checkpoint; Library working copy remains at position 401. Do not repeat reviewed cards or retry blocked upload as a prerequisite; verify local artifact SHA before continuing.",
+  "next_action": "Resume FLDE from position 481 using verified newer local artifact described by active_flde_working.pending_local_checkpoint; Library working copy remains at position 401. Verify local SHA before continuing, do not repeat reviewed cards or retry blocked upload as a prerequisite.",
   "stage1": "IN_PROGRESS",
   "semantic_holds_reviewed": 465,
   "semantic_holds_remaining": 1,
@@ -927,33 +927,33 @@
     },
     "pending_local_checkpoint": {
       "status": "LIBRARY_SYNC_PENDING",
-      "reason": "Existing verified working slot has different bytes; library_publish_preflight.py explicitly blocks occupied destination; no upload attempted. Official preflight not executed.",
-      "file_id": "file_00000000c6bc81f4a8c9c62723e3530c",
+      "reason": "Existing verified working slot has different bytes; prior publishing-policy blocker remains. No Library upload attempted in this turn. Official preflight not executed.",
+      "file_id": "file_00000000194081f4ba9679d1c39c0d1a",
       "container_path": "/mnt/data/c1/Aspekte-C1-FLDE-WORKING.zip",
-      "sha256": "6ce99b1aed9891bc7fde2aa5d8ea3ab2b64fcd33bb744e69a2a9f47864358a13",
-      "bytes": 4342961,
-      "reviewed": 442,
-      "changed": 204,
-      "kept": 238,
-      "remaining": 1987,
-      "next_position": 441,
-      "master_sha256": "3a14e83154abeeaf75ba10f649ef531ff322a9e2f1c0b0876a58f198af30de43",
-      "tsv_sha256": "80a058e27ab644a01cdd28ae64de3118d4bf356c9a6ba9c6be57a1d48297e222",
-      "ledger_sha256": "c3eb8c579130ba893dbe0a89d420d25c879bbdf16959da2b36a5ab56f908ec3a",
-      "ledger_sense_scoped_links": 199,
+      "sha256": "0acc6a0f1f048cd2f218d151cd2c5952542d6e59c0517cf0ce76608a81966572",
+      "bytes": 4349523,
+      "reviewed": 482,
+      "changed": 217,
+      "kept": 265,
+      "remaining": 1947,
+      "next_position": 481,
+      "master_sha256": "110202c44e3b75420c59cb819896ddcfc50629ab94a0a5341a1b6bec40b3ebdb",
+      "tsv_sha256": "e20b16a4b2646c8fdb77645622dbd4d39083e213d1e6c8d3f29269c09d311436",
+      "ledger_sha256": "1bc427b7d5442d0b60e869908929b8fd6f5f99d915f3b63e855330a38cd37fba",
+      "ledger_sense_scoped_links": 218,
       "last_delta": {
         "positions": [
-          401,
-          440
+          441,
+          480
         ],
         "reviewed": 40,
-        "changed": 10,
-        "kept": 30,
-        "new_links": 23,
+        "changed": 13,
+        "kept": 27,
+        "new_links": 19,
         "prior_ledger_prefix_preserved": true,
         "previous_reviewed_rows_byte_exact": true
       },
-      "qa": "LOCAL_SCOPED_PASS; no final release certification"
+      "qa": "LOCAL_SCOPED_PASS; no final release certification; prior artifact verified SHA in container, materialize by prior file ID failed visibility"
     }
   }
 }

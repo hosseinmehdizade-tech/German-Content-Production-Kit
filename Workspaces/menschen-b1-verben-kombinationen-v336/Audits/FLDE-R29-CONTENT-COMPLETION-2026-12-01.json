@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "status": "R29_R1_SCOPED_REPAIR_STAGE4_STAGE5_CANDIDATE_VALIDATED__R28_ROUTE_RECONCILIATION_PR_PENDING__REPAIRED_OWNER_SELECTION_PENDING",
+  "status": "R29_R1_USER_ACCEPTED_CONTENT_STAGE4_STAGE5_VALIDATED__CENTRAL_PUBLICATION_PENDING",
   "scope": "Menschen B1 Verben; authorized FLDE successor of exact R28; no runtime or central accepted promotion",
   "profile": "Prompt/START-PROMPT-v3.3.6.md#FLDE (2026-11-30)",
   "parent": {
@@ -50,7 +50,7 @@
     "registry": "R28 owner LATEST remains accepted baseline; central route still points to November 4 historical SHA 48b995c14e5f12584a11b945c6c312309c719669569051ac309fe17b0d38258c. Existing accepted-successor transaction requires a coherent expected parent and does not permit silent historical-pointer overwrite.",
     "current_archive": "2026-12-01 local raw SHA256 and ZIP CRC reverified; no content bytes modified"
   },
-  "next_action": "Merge R28 reconciliation only after exact current CI. Then record explicit owner selection of the R29-R1 exact content-only artifact and use the accepted-content publication transaction to promote it. No repeated Stage4/5 or routine app test, no further ZIP.",
+  "next_action": "Publish exact R29-R1 user-accepted content via existing transaction with current main and protected CI; preserve all historical parent records. No new content or ZIP.",
   "owner_observation": {
     "date": "2026-12-01",
     "statement_fa": "ایمپورت کردم\nهمه چی سالم بود",
@@ -257,8 +257,14 @@
       "route_git_blob": "b7f431dc9a45c530e6ad1ccec809aa7332e82c68",
       "scope": "R28 reconciliation only; proposed in PR, not main; other families unchanged"
     },
-    "owner_acceptance": "Original R29 user-import accepted; R1 exact changed metadata bytes not separately imported or explicitly selected. No automatic transfer of acceptance; request explicit content selection, not another blanket review or obligatory identical visible-card retest.",
-    "app_stage6": "NOT_RUN_FOR_R1",
+    "owner_acceptance": {
+      "date": "2026-12-01",
+      "statement_fa": "با موفقیت ایمپورت شد \nو همه چی درست بود",
+      "scope": "User-reported successful import and observed correctness of exact delivered R29-R1; no independent SRS/persistence or full app release attestation.",
+      "archive_sha256": "332094284732a1d2e481db4007689125eae90f9e9d56de1ad79048f9403e9f12",
+      "import_tsv_sha256": "c58a243a9a2516fe93e2e92a5a2457b6f19c3ceb2e0ea59d289b244ca8902032"
+    },
+    "app_stage6": "USER_REPORTED_IMPORT_SUCCESS__INDEPENDENT_RUNTIME_NOT_ATTESTED",
     "app_stage7": "NOT_FINAL",
     "no_old_archive_deletion": true
   }

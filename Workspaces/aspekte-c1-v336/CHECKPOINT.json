@@ -21,7 +21,7 @@
   "production_authorized": true,
   "library_id": "libfile_2d85ea8f62108191828caac8786c9e91",
   "library_package_sha256": "f853697636340d76f4a789804b68e85a2e784428ec5abbf4e79b02d153bfd4b1",
-  "next_action": "Resume FLDE from position 1321 using verified newer local artifact described by active_flde_working.pending_local_checkpoint; Library working copy remains at position 401. Verify local SHA before continuing, skip all previously reviewed IDs, preserve the documented grammar content exception at position 945, do not repeat reviewed cards or retry blocked upload as a prerequisite.",
+  "next_action": "Resume FLDE from position 1361 using verified newer local artifact described by active_flde_working.pending_local_checkpoint; Library working copy remains at position 401. Verify local SHA before continuing, skip all previously reviewed IDs, preserve documented grammar content exceptions at positions 945 and 1354, do not repeat reviewed cards or retry blocked upload as a prerequisite.",
   "definition_complete": true,
   "semantic_final": false,
   "portable_checkpoint_current": {
@@ -984,38 +984,46 @@
     "pending_local_checkpoint": {
       "status": "LIBRARY_SYNC_PENDING",
       "reason": "Existing verified working slot has different bytes; prior publishing-policy blocker remains. No Library upload attempted in this turn. Official preflight not executed.",
-      "file_id": "file_00000000c9f881f4a924beb64d22e739",
+      "file_id": "file_00000000a26c81f4ad2cefa241a0e866",
       "container_path": "/mnt/data/c1/Aspekte-C1-FLDE-WORKING.zip",
-      "sha256": "e08d113e9c32a645a8fda47e22aa6f0a7b3233679148993a1a7e44a0c344b39b",
-      "bytes": 4499656,
-      "reviewed": 1321,
-      "changed": 676,
-      "kept": 645,
-      "remaining": 1108,
-      "next_position": 1321,
-      "master_sha256": "f028e4e5d5e00c51d2660770d68492d6b84f3572910d3e2c34c6d97cff024bdb",
-      "tsv_sha256": "1faa2c42a6b5374114567e57458f22e3842e3cac1bd73cceb7b699c7aff8226c",
-      "ledger_sha256": "cc6936a11196cc1c62a6c4d4ab663a47db51f177e99306279803b68377539fac",
-      "ledger_sense_scoped_links": 823,
+      "sha256": "e22dc42ca6dd92888e2bf1d5482cd60e7c05a9649ef8abe06ded39e0a19586d6",
+      "bytes": 4504808,
+      "reviewed": 1361,
+      "changed": 695,
+      "kept": 666,
+      "remaining": 1068,
+      "next_position": 1361,
+      "master_sha256": "ce05e11350b4682ef0735b391ce36ff9ebb126d134c597f7cefe6aa39a164ded",
+      "tsv_sha256": "87376661d06de7a2dfd154ac0d6db1751316bb6bb48f0e5d33bb0d7c57bee59b",
+      "ledger_sha256": "4bdbe6f77fc4402f6a9642e29100383b75f06c2f1422e81b0a190fc82481a3c6",
+      "ledger_sense_scoped_links": 849,
       "last_delta": {
         "positions": [
-          1281,
-          1320
+          1321,
+          1360
         ],
         "reviewed": 40,
-        "changed": 22,
-        "kept": 18,
-        "new_links": 30,
+        "changed": 19,
+        "kept": 21,
+        "new_links": 26,
         "prior_ledger_prefix_preserved": true,
         "previous_reviewed_rows_byte_exact": true
       },
-      "qa": "LOCAL_SCOPED_PASS; no formal release certification; prior artifact SHA verified in container; zero full-example clone flags; scoped grammar front/core correction at 945 preserved.",
+      "qa": "LOCAL_SCOPED_PASS; no formal release certification; prior artifact SHA verified in container; zero full-example clone flags; scoped grammar exceptions at 945 and 1354 preserved.",
       "scoped_grammar_content_exception": {
         "position": 945,
         "card_id": "C1-P17-E007",
         "front": "energetisch",
         "comparison_status": "CLOSED_NO_FORCE",
         "reason": "Technical relational sense; direct grading not natural. Future R2 invariants must permit this one documented front/core content delta, not a layout change."
+      },
+      "additional_scoped_grammar_content_exception": {
+        "position": 1354,
+        "headword": "zulasten",
+        "field": "core.usage",
+        "before": "einem Konto belasten",
+        "after": "ein Konto mit einem Betrag belasten",
+        "reason": "Correct accusative object and mit + Dativ; no layout change."
       }
     }
   }

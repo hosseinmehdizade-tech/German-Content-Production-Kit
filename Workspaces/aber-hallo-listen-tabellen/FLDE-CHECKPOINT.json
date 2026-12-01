@@ -3,7 +3,7 @@
   "date": "2026-12-01",
   "profile": "FLDE",
   "authorization": "EXPLICIT_OWNER_EXECUTION_REQUEST",
-  "status": "FLDE_CONTENT_REVIEW_COMPLETE_DELIVERY_VERIFIED_OWNER_ACCEPTANCE_PENDING",
+  "status": "FLDE_CONTENT_REVIEW_COMPLETE_DELIVERY_VERIFIED_OWNER_ACCEPTED",
   "accepted_baseline": {
     "revision": "R12",
     "sha256": "10a8ef2f010fc5df7994f3d05d1e77d585b6a45dd173ff578b3ef1bb487462ca",
@@ -99,9 +99,9 @@
     "translation_alias_mismatches": 0,
     "four_reference_pdf_hashes": "PASS",
     "package": "PASS_8_ROOTS_26_FILES_25_CHECKSUMS_1_IMPORT_CRC_SAFE_PATHS_FRESH_EXTRACTION_AND_NATIVE_STATIC_QA",
-    "native_profile_import": "NOT_RUN"
+    "native_profile_import": "PASS_USER_REPORTED_NOT_INDEPENDENTLY_ATTESTED"
   },
-  "next": "Bounded FLDE content task complete and exact delivery persisted. Owner may import the single TSV using compatible SMART MERGE after backup and report acceptance. No generic re-audit. R12 remains immutable accepted predecessor; main acceptance unchanged until owner acceptance.",
+  "next": "FLDE content delivery closed by owner-reported successful import on 2026-12-01. Preserve exact R13 and prior R12 rollback. No repeat audit, reimport or repack. Reopen only for a concrete defect; formal app Stage6/7 remain separate.",
   "last_batch": {
     "reviewed": 50,
     "changed": 47,
@@ -145,8 +145,8 @@
     "fresh_extraction": "PASS_BYTE_EXACT",
     "native_static_validators": "PASS",
     "library_readback": "PASS_SHA256_AND_BYTE_COMPARE",
-    "user_profile_import": "NOT_RUN",
-    "owner_acceptance": "PENDING",
+    "user_profile_import": "PASS_USER_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
+    "owner_acceptance": "PASS_USER_REPORTED",
     "app_included": false,
     "google_drive_mirror": {
       "date": "2026-12-01",
@@ -156,7 +156,22 @@
       "url": "https://drive.google.com/file/d/1EYPL53eq2ALYuzyzMD2gy8a52o2Xa2CH/view?usp=drivesdk",
       "bytes": 6046296,
       "sha256": "140d547239c9f5bf24ca2e2aff8f6b7d2b35c3db5017e848b47822e995a001f8",
-      "role": "RECOVERABLE_R13_CANDIDATE_NOT_OWNER_ACCEPTED"
+      "role": "RECOVERABLE_R13_OWNER_ACCEPTED_CONTENT"
     }
+  },
+  "owner_acceptance": {
+    "date": "2026-12-01",
+    "scope": "R13_FLDE_CONTENT_ONLY_USER_ACCEPTED",
+    "owner_report": "ایمپورت کردم \nهمه چی سالم بود\nادامه بده",
+    "user_reported_import": "PASS_REPORTED",
+    "user_reported_display": "NO_ISSUES_REPORTED",
+    "exact_PC_imported_bytes": "NOT_INDEPENDENTLY_OBSERVED",
+    "installed_app_version": "NOT_INDEPENDENTLY_OBSERVED",
+    "FSRS_preservation": "NOT_SEPARATELY_RECONFIRMED_R13",
+    "formal_app_stage6": "NOT_INDEPENDENTLY_ATTESTED",
+    "formal_app_stage7": "NOT_CERTIFIED",
+    "content_zip_sha256": "140d547239c9f5bf24ca2e2aff8f6b7d2b35c3db5017e848b47822e995a001f8",
+    "import_sha256": "3d2b720a6a11ada7b7d6dc7cb9efd2c15bb658c5eaa7c44844f06c07d2804a57",
+    "prior_R12_preserved": true
   }
 }

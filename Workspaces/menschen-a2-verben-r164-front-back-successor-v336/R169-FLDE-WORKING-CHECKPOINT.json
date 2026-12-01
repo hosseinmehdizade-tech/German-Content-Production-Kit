@@ -3,7 +3,7 @@
   "date": "2026-12-01",
   "family_id": "family:menschen-a2-verben",
   "profile": "FLDE",
-  "status": "AUTHORING_COMPLETE_AWAITING_STAGE4_5_NOT_FINAL",
+  "status": "FLDE_AUTHORING_STAGE4_STAGE5_COMPLETE_IMPORT_READY_CANDIDATE",
   "accepted_baseline": {
     "version": "R168",
     "zip_sha256": "85a9bf925d3f75b77dafdb3cded73156c4da2fa13187eec539b823f9111801bf",
@@ -21,7 +21,8 @@
     "working_tsv_sha256": "b4970d14e506f7a4ce3844c53f18843d34858874397b1259f1f6877e0ee590a0",
     "canonical_sha256": "aa8a8dd8cc1d5f1e4b16efad439b5cfba5b7365d1edd23839bb05fcf6b8ec3f0",
     "ledger_sha256": "8e1406cd77fb8ba4b9da8238ec771bdc44277a461f7d18d1603f01243a558b18",
-    "library_readback": "EXACT_BYTE_MATCH_CRC_AND_12_SHA256_CHECKS_PASS"
+    "library_readback": "EXACT_BYTE_MATCH_CRC_AND_12_SHA256_CHECKS_PASS",
+    "status": "SUPERSEDED_BY_VERIFIED_CONTENT_DELIVERY_SAME_PAYLOAD_RETAINED_RECOVERY"
   },
   "progress": {
     "cards": 292,
@@ -38,15 +39,30 @@
   },
   "checks": {
     "structural_delta": "PASS_SCOPED",
-    "stage4": "NOT_RUN",
-    "stage5": "NOT_RUN",
-    "stage6": "NOT_RUN",
-    "stage7": "NOT_RUN",
+    "stage4": "PASS_RISK_BASED_STAGE4",
+    "stage5": "PASS_STAGE5_CANDIDATE_WITH_EXACT_SOURCE_STAGE4_AND_RULE_COVERAGE",
+    "stage6": "NOT_RUN_NATIVE_APP",
+    "stage7": "NOT_FINAL_APP",
     "presentation_schema_unchanged": true,
     "all_identities_lessons_examples_unchanged": true,
-    "full_combination_metadata_reconciliation": "PASS"
+    "full_combination_metadata_reconciliation": "PASS",
+    "cross_tile_overlap_review": "33_OF_33_ITEMIZED_KEEP_WITH_SPECIFIC_TEACHING_DELTA",
+    "exact_example_clones": 0,
+    "negative_controls": "5/5_PASS_REJECT_BAD_RECEIPTS",
+    "sample_counts": {
+      "cards": 24,
+      "examples": 48,
+      "combinations": 16
+    },
+    "risk_records": 715,
+    "individual_dispositions": 242,
+    "risk_families": 3,
+    "new_graph_links_reviewed": 51,
+    "policy_bindings_checked": 22,
+    "legacy_transport_scope": "HF2 228 verb fronts PASS; generic transport 0 source-attested morphology fields due legacy core-based adapter, no universal adoption claim",
+    "prepublish": "PASS_PREPUBLISH_ONLY"
   },
-  "next": "Authoring complete. Run only applicable existing exact risk-based Stage4 changed-ID/high-risk and stratified residual checks, then Stage5 exact native content projection and eight-folder final packaging; no repeated FLDE authoring, no new pilot. R168 accepted until successor meets gates. No native Stage6/7 claim without evidence.",
+  "next": "FLDE content task complete; no authoring or further general audit. Import the exact R169 TSV from the single eight-folder delivery, confirm user acceptance, then update owner main and central pointers only with exact evidence. R168 accepted baseline remains untouched. Native stage6/7 not claimed. Working recovery checkpoint cleanup candidate only after approval.",
   "accepted_latest_unchanged": true,
   "last_batch": {
     "reviewed": 52,
@@ -70,5 +86,26 @@
     ],
     "remaining": [],
     "next_action": "All three reconciled; full-deck exact canonical combination metadata reconciliation passed."
-  }
+  },
+  "content_delivery": {
+    "filename": "Menschen-A2-Verben-R169-CONTENT-PRODUCTION-DELIVERY.zip",
+    "library_id": "libfile_430d7a78e5a08191a93847ff99933cfb",
+    "library_file_id": "file_0000000020ec81f4a583d077e8a2cfd3",
+    "library_path": "/Flasch kart/German-Content-Production-Kit/Content/Menschen-A2-Verben/Candidates/Menschen-A2-Verben-R169-CONTENT-PRODUCTION-DELIVERY.zip",
+    "zip_sha256": "26eb061a07c9219756d1ad71e6bbfcc1910415e1364be7104db95d2126db6588",
+    "bytes": 2870591,
+    "root_directories": 8,
+    "files": 70,
+    "sha256_entries": 69,
+    "import_sha256": "b4970d14e506f7a4ce3844c53f18843d34858874397b1259f1f6877e0ee590a0",
+    "canonical_sha256": "aa8a8dd8cc1d5f1e4b16efad439b5cfba5b7365d1edd23839bb05fcf6b8ec3f0",
+    "ledger_sha256": "8e1406cd77fb8ba4b9da8238ec771bdc44277a461f7d18d1603f01243a558b18",
+    "library_readback": "EXACT_BYTE_MATCH_AND_CRC_PASS",
+    "native_stage5_zip_sha256": "4f00ff0985947fd6406bf27eb642d443f6169184e3d4957aab5f8ea041b46109",
+    "stage4_receipt_sha256": "6373cf18710d14ac2b88df079dc3198ce0421d0411aeac424faca5ef487b10f6",
+    "stage5_report_sha256": "474cbe637efa8ca32b9c5094920ff760df7e7641333b0fd33aec4f00a07d4288",
+    "cross_tile_review_sha256": "450f3270ff6a3075e44bb87299cd1207ee25f0a4a1dbd422b4882ce4101d2faa",
+    "package_check": "PASS_EXACT_EIGHT_FOLDERS_ALL_69_HASHES_CRC_FRESH_EXTRACTION_NEUTRAL"
+  },
+  "user_import": "AWAITING_R169_USER_REPORT"
 }

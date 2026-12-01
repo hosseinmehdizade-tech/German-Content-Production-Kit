@@ -98,19 +98,53 @@ class VMPSourceOwnedAdapterTests(unittest.TestCase):
 
     def test_r11_r2_missing_user_acceptance_fails_closed(self):
         latest = json.loads((ROOT / vmp.OWNER / "LATEST.json").read_text(encoding="utf-8"))
-        if latest.get("final_content_only_r11_r2") is None:
-            self.skipTest("R11-R2 not selected in this fixture")
+        historical = latest.get("historical_r11_r2_current_fields")
+        if isinstance(historical, dict):
+            latest.update(historical)
+        if latest.get("status") != "FINAL_CONTENT_ONLY__USER_IMPORT_ACCEPTED__STAGE4_5_7_PASS__FULL_NATIVE_STAGE6_UNVERIFIED":
+            self.skipTest("R11-R2 acceptance fixture unavailable")
+        self.assertEqual(vmp.selected_accepted_current(latest)["sha256"],
+                         latest["final_content_only_r11_r2"]["sha256"])
         latest.pop("user_acceptance_r11_r2", None)
         with self.assertRaisesRegex(ValueError, "CURRENT_OWNER_CONTENT_STATUS_UNATTESTED"):
             vmp.selected_accepted_current(latest)
 
     def test_r11_r2_mismatched_import_hash_fails_closed(self):
         latest = json.loads((ROOT / vmp.OWNER / "LATEST.json").read_text(encoding="utf-8"))
-        if latest.get("final_content_only_r11_r2") is None:
-            self.skipTest("R11-R2 not selected in this fixture")
+        historical = latest.get("historical_r11_r2_current_fields")
+        if isinstance(historical, dict):
+            latest.update(historical)
+        if latest.get("status") != "FINAL_CONTENT_ONLY__USER_IMPORT_ACCEPTED__STAGE4_5_7_PASS__FULL_NATIVE_STAGE6_UNVERIFIED":
+            self.skipTest("R11-R2 acceptance fixture unavailable")
+        self.assertEqual(vmp.selected_accepted_current(latest)["sha256"],
+                         latest["final_content_only_r11_r2"]["sha256"])
         latest["final_content_only_r11_r2"]["import_sha256"] = "0"*64
         with self.assertRaisesRegex(ValueError, "CURRENT_OWNER_CONTENT_STATUS_UNATTESTED"):
             vmp.selected_accepted_current(latest)
+
+    def test_r12_exact_acceptance_and_pins_fail_closed(self):
+        latest = json.loads((ROOT / vmp.OWNER / "LATEST.json").read_text(encoding="utf-8"))
+        if latest.get("status") != "FINAL_CONTENT_ONLY__USER_ACCEPTED__USER_IMPORT_ACCEPTED__STAGE4_5_7_PASS__FULL_NATIVE_STAGE6_UNVERIFIED":
+            self.skipTest("R12 not selected in this fixture")
+        accepted = vmp.selected_accepted_current(latest)
+        self.assertEqual(accepted["sha256"], latest["final_content_only_r12"]["sha256"])
+        self.assertNotEqual(accepted["sha256"], latest["final_content_only_r11_r2"]["sha256"])
+        for key in ("user_acceptance_r12", "final_content_only_r12"):
+            with self.subTest(missing=key):
+                changed = dict(latest)
+                changed.pop(key)
+                with self.assertRaisesRegex(ValueError, "CURRENT_OWNER_CONTENT_STATUS_UNATTESTED"):
+                    vmp.selected_accepted_current(changed)
+        for key in ("sha256", "import_sha256"):
+            with self.subTest(mismatched=key):
+                changed = dict(latest, final_content_only_r12=dict(latest["final_content_only_r12"]))
+                changed["final_content_only_r12"][key] = "0"*64
+                with self.assertRaisesRegex(ValueError, "CURRENT_OWNER_CONTENT_STATUS_UNATTESTED"):
+                    vmp.selected_accepted_current(changed)
+        changed = dict(latest, user_acceptance_r12=dict(latest["user_acceptance_r12"]))
+        changed["user_acceptance_r12"]["delivered_import_sha256"] = "0"*64
+        with self.assertRaisesRegex(ValueError, "CURRENT_OWNER_CONTENT_STATUS_UNATTESTED"):
+            vmp.selected_accepted_current(changed)
 
     def synthetic_central_receipts(self):
         # This is NOT a valid release ZIP; the real central builder verifies

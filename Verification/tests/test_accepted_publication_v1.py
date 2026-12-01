@@ -97,6 +97,43 @@ class AcceptedPublicationTests(unittest.TestCase):
         self.assertEqual(o["approval_receipt"],self.receipt_path)
         self.assertEqual(o["observed_as_of"],"2026-11-25")
 
+    def test_explicit_successor_pointer_preserves_dated_history(self):
+        before = pub.obj(self.files[self.owner])
+        after = copy.deepcopy(before)
+        after["accepted_20261201"] = {"sha256": self.sha}
+        plan = self.plan(new_owner=pub.encode(after),
+                         successor_owner_pointer="/accepted_20261201/sha256")
+        result = {f["path"]: pub.obj(f["content"]) for f in plan["files"]}
+        self.assertEqual(result[self.owner]["release"], before["release"])
+        selected = result[pub.REGISTRY]["items"][0]
+        self.assertEqual(selected["owner_locator"]["artifact_sha_json_pointer"],
+                         "/accepted_20261201/sha256")
+        self.assertEqual(selected["active_baseline"]["artifact_sha256"], self.sha)
+        self.assertEqual(selected["previous_accepted_baseline"]["artifact_sha256"], self.old)
+        self.assertEqual(result[pub.REGISTRY]["items"][1:], self.items[1:])
+        self.assertEqual(result[pub.ROUTING]["families"][1:], self.routes[1:])
+
+    def test_successor_pointer_cannot_rewrite_history_or_bypass_approval(self):
+        before = pub.obj(self.files[self.owner])
+        before["release"]["receipt"] = "old receipt"
+        self.files[self.owner] = pub.encode(before)
+        registry = pub.obj(self.files[pub.REGISTRY])
+        registry["items"][0]["owner_locator"]["git_blob_observed"] = pub.git_blob_sha(self.files[self.owner])
+        self.files[pub.REGISTRY] = pub.encode(registry)
+        self.kw["expected_owner_blob"] = pub.git_blob_sha(self.files[self.owner])
+        after = copy.deepcopy(before)
+        after["accepted_20261201"] = {"sha256": self.sha}
+        after["release"]["receipt"] = "changed receipt"
+        with self.assertRaisesRegex(ValueError, "historical accepted object changed"):
+            self.plan(new_owner=pub.encode(after), successor_owner_pointer="/accepted_20261201/sha256")
+        after["release"] = before["release"]
+        with self.assertRaisesRegex(ValueError, "metadata-only cannot migrate"):
+            self.plan(new_owner=pub.encode(after), successor_owner_pointer="/accepted_20261201/sha256",
+                      metadata_only=True, archive=None, receipt_path=None, receipt_bytes=None)
+        with self.assertRaisesRegex(ValueError, "native receipt does not record explicit user acceptance"):
+            self.plan(new_owner=pub.encode(after), successor_owner_pointer="/accepted_20261201/sha256",
+                      receipt_bytes=pub.encode(self.receipt | {"status": "CANDIDATE_ONLY"}))
+
     def test_missing_provider_observation_rejected(self):
         with self.assertRaisesRegex(ValueError,"provider and observation date"):
             self.plan(provider=None)

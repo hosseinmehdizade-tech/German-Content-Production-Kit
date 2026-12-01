@@ -138,7 +138,7 @@ def build_plan(read, *, family, expected_parent, expected_owner_blob,
                new_owner, receipt_path=None, receipt_bytes=None, archive=None,
                sha_pointer=None, name_pointer=None, cards_pointer=None,
                status_pointer="/status", location=None, metadata_only=False,
-               provider=None, observed_as_of=None):
+               provider=None, observed_as_of=None, successor_owner_pointer=None):
     """Pure, fail-closed plan over an immutable base reader (path -> bytes/None).
 
     Native source receipt fields are mapped explicitly; no generic guessed SHA.
@@ -168,7 +168,23 @@ def build_plan(read, *, family, expected_parent, expected_owner_blob,
     require(json_pointer(obj(old_owner), pointer) ==
             prior["artifact_sha256"] == route["active_content_sha256"] == expected_parent,
             "HOLD_CONCURRENT_UPDATE: accepted parent differs")
-    successor = json_pointer(obj(new_owner), pointer)
+    # Explicit migration of a date-keyed accepted pointer preserves its old record.
+    old_doc, new_doc = obj(old_owner), obj(new_owner)
+    if successor_owner_pointer is not None:
+        require(not metadata_only, "metadata-only cannot migrate owner pointer")
+        require(isinstance(successor_owner_pointer, str)
+                and successor_owner_pointer != pointer
+                and successor_owner_pointer.startswith("/")
+                and successor_owner_pointer != "/", "invalid successor owner pointer")
+        require(json_pointer(new_doc, pointer) == expected_parent,
+                "historical accepted SHA changed")
+        historical_object = pointer.rsplit("/", 1)[0]
+        if historical_object:
+            require(json_pointer(new_doc, historical_object)
+                    == json_pointer(old_doc, historical_object),
+                    "historical accepted object changed")
+        locator["artifact_sha_json_pointer"] = successor_owner_pointer
+    successor = json_pointer(new_doc, locator["artifact_sha_json_pointer"])
     require(isinstance(successor, str) and HEX64.fullmatch(successor), "bad successor SHA")
     require(new_owner != old_owner, "no owner change; no publication needed")
     changes = {owner_path: new_owner}
@@ -310,6 +326,8 @@ def main(argv=None):
     p.add_argument("--expected-parent", required=True)
     p.add_argument("--expected-owner-blob", required=True)
     p.add_argument("--new-owner", type=Path, required=True)
+    p.add_argument("--successor-owner-pointer",
+                   help="Explicit new accepted SHA JSON pointer; preserves prior accepted object")
     p.add_argument("--receipt-path")
     p.add_argument("--receipt-file", type=Path)
     p.add_argument("--archive", type=Path)
@@ -334,7 +352,8 @@ def main(argv=None):
                           sha_pointer=a.receipt_sha_pointer, name_pointer=a.receipt_name_pointer,
                           cards_pointer=a.receipt_cards_pointer, status_pointer=a.receipt_status_pointer,
                           location=a.location, metadata_only=a.metadata_only,
-                          provider=a.provider, observed_as_of=a.observed_as_of)
+                          provider=a.provider, observed_as_of=a.observed_as_of,
+                          successor_owner_pointer=a.successor_owner_pointer)
         plan["base_commit"] = a.base
         if a.publish_branch:
             commit = publish_branch(a.repo_root, a.base, plan, a.publish_branch)

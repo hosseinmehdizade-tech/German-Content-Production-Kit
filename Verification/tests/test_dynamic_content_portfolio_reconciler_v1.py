@@ -62,6 +62,27 @@ class ReconcilerTests(unittest.TestCase):
         self.write_json(module.REGISTRY, self.registry)
         self.write_json(module.CATALOG, self.catalog)
 
+    def test_explicit_c1_initial_enrollment_only(self):
+        initial_ids = ["family:menschen-a1","family:menschen-a1-verben","family:menschen-a2","family:menschen-a2-verben","family:menschen-b1","family:menschen-b1-verben","family:aber-hallo-listen-tabellen","family:nomen-verb-verbindungen","family:250-verben-mit-praepositionen","family:unregelmaessige-verben"]
+        for entry, family, ident in zip(self.registry["items"], self.catalog["families"], initial_ids):
+            entry["id"] = family["id"] = ident
+        import copy
+        item = copy.deepcopy(self.registry["items"][0])
+        item["id"] = "family:aspekte-c1"
+        self.registry["items"].append(item)
+        self.catalog["families"].append({"id": item["id"]})
+        self.registry["total_cards_including_cross_family_overlap"] += item["metrics"]["cards"]
+        with self.assertRaises(ValueError):
+            module.validate_registry(self.registry, self.catalog)
+        self.registry["aspekte_c1_enrollment"] = {
+            "family_id": item["id"], "original_selected_family_ids": initial_ids,
+            "source_receipt": "Workspaces/aspekte-c1-v336/R3-FLDE-FINAL-PUBLICATION-RECEIPT-20261201.json"}
+        self.assertEqual(len(module.validate_registry(self.registry, self.catalog)), 11)
+        item["id"] = "family:unauthorized"
+        self.catalog["families"][-1]["id"] = item["id"]
+        with self.assertRaises(ValueError):
+            module.validate_registry(self.registry, self.catalog)
+
     def test_all_exact_reference_matches_without_artifact_finality(self):
         before = (self.root / module.REGISTRY).read_bytes()
         report = module.reconcile(self.root)

@@ -35,9 +35,22 @@ class CanonicalFamilyReleaseTests(unittest.TestCase):
         f=next(x for x in self.registry["families"] if x["family_id"]==fid)
         out=verify_family(fid,self.review(fid,owner=f["canonical_git_workspace"].removeprefix("Workspaces/")))
         self.assertEqual(out["family_id"],fid)
-    def test_aspekte_unattested_owner_blocks_all_levels(self):
-        for fid in ("family:aspekte-b1plus","family:aspekte-b2","family:aspekte-c1"):
+    def test_aspekte_unattested_owner_blocks_unselected_levels(self):
+        for fid in ("family:aspekte-b1plus","family:aspekte-b2"):
             with self.subTest(fid=fid),self.assertRaisesRegex(ValueError,"CURATED_CURRENT_UNATTESTED"):
+                verify_family(fid,self.review(fid))
+
+    def test_c1_initial_enrollment_is_exact_owner_pin_only(self):
+        fid="family:aspekte-c1"
+        family=next(f for f in self.registry["families"] if f["family_id"]==fid)
+        if family.get("initial_selected_content_enrollment_receipt"):
+            result=verify_family(fid,self.review(fid))
+            self.assertEqual(result["parent_sha256"],family["active_content_sha256"])
+            self.assertEqual(result["verified_scope"],"FAMILY_OWNER_PIN_ONLY_NOT_STAGE4_OR_STAGE6")
+            with self.assertRaisesRegex(ValueError,"PARENT_IS_NOT_ATTESTED_CURRENT"):
+                verify_family(fid,self.review(fid,parent="f"*64))
+        else:
+            with self.assertRaisesRegex(ValueError,"CURATED_CURRENT_UNATTESTED"):
                 verify_family(fid,self.review(fid))
     def test_library_only_vocabulary_requires_producer_registration(self):
         with self.assertRaisesRegex(ValueError,"NO_ATTESTED_GIT_OWNER"):

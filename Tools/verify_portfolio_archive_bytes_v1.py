@@ -25,8 +25,12 @@ def records(root:Path):
         if fid in result:
             raise ValueError("Duplicate family in registry")
         result[fid]=row["active_baseline"]
-    if len(result)!=10:
-        raise ValueError("Exactly 10 registered families required")
+    enrollment=p.get("aspekte_c1_enrollment",{})
+    if enrollment.get("family_id")=="family:aspekte-c1":
+        if len(result)!=11 or set(result)!=set(enrollment["original_selected_family_ids"])|{"family:aspekte-c1"}:
+            raise ValueError("Invalid explicit C1 enrollment identities")
+    elif len(result)!=10:
+        raise ValueError("Exactly 10 original registered families required")
     return result
 
 def verify_file(path:Path,expected_sha:str,expected_size:int):
@@ -55,6 +59,12 @@ def verify_recorded_as_of(root:Path):
     """Check historical evidence metadata, not rehash any missing downloaded file."""
     known=records(root)
     report=json.loads((root/EVIDENCE).read_text(encoding="utf-8"))
+    # The immutable 2026-11-07 receipt predates the explicit 2026-12-01 enrollment.
+    # Live --family verification still includes C1; this historical replay does not.
+    if len(known)==11 and "family:aspekte-c1" in known:
+        if report.get("observation_date")!="2026-11-07":
+            raise ValueError("Unexpected historical receipt date")
+        known={fid:base for fid,base in known.items() if fid!="family:aspekte-c1"}
     if report.get("schema")!="gfp-opt-curated-portfolio-exact-byte-evidence@1.0.0":
         raise ValueError("Unexpected evidence schema")
     entries=report.get("evidence")

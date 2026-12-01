@@ -129,10 +129,11 @@ def investigate(root: Path, scope: set[str] | None = None) -> dict:
     workspaces = cat.get("workspaces")
     if reg.get("schema") != "gfp-opt-dynamic-content-portfolio-registry@1.0.0":
         raise ValueError("Unexpected central portfolio registry")
-    if not isinstance(items, list) or len(items) != 10 or not isinstance(workspaces, list):
-        raise ValueError("Invalid ten-family registry/catalog")
+    expected_count = 10 + int(reg.get("aspekte_c1_enrollment", {}).get("family_id") == "family:aspekte-c1")
+    if not isinstance(items, list) or len(items) != expected_count or not isinstance(workspaces, list):
+        raise ValueError("Invalid selected-family registry/catalog")
     families = {entry["id"]: entry for entry in items}
-    if len(families) != 10:
+    if len(families) != expected_count:
         raise ValueError("Duplicate family")
     dirs: dict[str, set[str]] = defaultdict(set)
     all_dirs = set()

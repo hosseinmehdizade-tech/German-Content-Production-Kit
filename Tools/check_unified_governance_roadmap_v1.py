@@ -185,7 +185,12 @@ def verify_roadmap(r: dict, state: dict, catalog: dict, registry: dict, routes: 
             else "LIBRARY_ONLY_CATALOG" if
             "LIBRARY_CANONICAL_ONLY" in authority.get("route_state", "")
             else "RELEASE_AUTHORITY_UNATTESTED")
-        check(kind == expected_kind, "G1_FAMILY_AUTHORITY_PROMOTION:" + fam_id)
+        # C1 initial enrollment is a later explicit decision, not a rewrite of G1.
+        later_c1 = (fam_id == "family:aspekte-c1" and kind == "RELEASE_AUTHORITY_UNATTESTED"
+                    and expected_kind == "OWNER_POINTER_RECORDED"
+                    and currentness["selected_accepted_baselines"] == 11
+                    and authority.get("initial_selected_content_enrollment_receipt") == "Workspaces/aspekte-c1-v336/R3-FLDE-FINAL-PUBLICATION-RECEIPT-20261201.json")
+        check(kind == expected_kind or later_c1, "G1_FAMILY_AUTHORITY_PROMOTION:" + fam_id)
         doc = entry.get("source_status_document")
         blob = entry.get("source_status_git_blob")
         if kind == "LIBRARY_ONLY_CATALOG":
@@ -570,6 +575,11 @@ def verify_roadmap(r: dict, state: dict, catalog: dict, registry: dict, routes: 
     curated = json.loads(
         (ROOT / known_git_paths["curated_portfolio_path"]).read_text(encoding="utf-8"))
     curated_by_id = {z["id"]: z for z in curated.get("items", [])}
+    # G4 remains the dated ten-family observation, not the current selection.
+    if curated.get("aspekte_c1_enrollment", {}).get("family_id") == "family:aspekte-c1":
+        check(len(curated_by_id) == 11 and "family:aspekte-c1" in curated_by_id,
+              "G4_LATER_C1_ENROLLMENT_DRIFT")
+        curated_by_id = {fid: item for fid, item in curated_by_id.items() if fid != "family:aspekte-c1"}
     check(len(curated_by_id) == 10,
           "G4_CURATED_PORTFOLIO_OBSERVATION_COUNT_DRIFT")
     g4_rows = g4.get("per_family_preservation", [])

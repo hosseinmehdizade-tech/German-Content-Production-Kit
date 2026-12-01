@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """COP all-family currentness visibility and selected-authority CAS guard.
 
-Read-only: compares the 21-family catalog, 10 selected Git owner pointers and
+Read-only: compares the 21-family catalog, explicitly selected Git owner pointers and
 dated source observations. It NEVER browses Library/Drive, promotes a ZIP,
 changes a source, or infers current provider availability from old evidence.
 """
@@ -193,14 +193,15 @@ def inspect(root: Path, observations: str = OBSERVATIONS) -> dict:
     routes = routing.get("families")
     if not isinstance(families, list) or len(families) != 21:
         raise ValueError("21-family identity catalog expected")
-    if not isinstance(items, list) or len(items) != 10:
-        raise ValueError("10 curated accepted baselines expected")
+    expected_count = 10 + int(portfolio.get("aspekte_c1_enrollment", {}).get("family_id") == "family:aspekte-c1")
+    if not isinstance(items, list) or len(items) != expected_count:
+        raise ValueError("explicitly selected curated baselines expected")
     if not isinstance(routes, list) or len(routes) != 21:
         raise ValueError("21 canonical family routes expected")
     by_id = {x["id"]: x for x in families}
     selected = {x["id"]: x for x in items}
     routed = {x["family_id"]: x for x in routes}
-    if len(by_id) != 21 or len(selected) != 10 or len(routed) != 21:
+    if len(by_id) != 21 or len(selected) != expected_count or len(routed) != 21:
         raise ValueError("Duplicate catalog, portfolio or route identities")
     if not set(selected).issubset(by_id) or set(routed) != set(by_id):
         raise ValueError("Portfolio or routing identity outside catalog")

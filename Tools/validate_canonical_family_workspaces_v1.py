@@ -139,8 +139,9 @@ def inspect(root:Path)->dict:
         if role.get("future_accepted_current_pointer_location")!=selected:
             raise ValueError("Legacy workspace cannot be its own future CURRENT authority")
     curated=portfolio.get("items")
-    if not isinstance(curated,list) or len(curated)!=10:
-        raise ValueError("Ten current curated content authorities required")
+    expected_count = 10 + int(portfolio.get("aspekte_c1_enrollment", {}).get("family_id") == "family:aspekte-c1")
+    if not isinstance(curated,list) or len(curated)!=expected_count:
+        raise ValueError("Explicitly selected current curated content authorities required")
     seen=set()
     for item in curated:
         fid=item["id"]
@@ -188,7 +189,7 @@ def inspect(root:Path)->dict:
             "source_owner_pins_aligned":len(curated)}
     if not new_paths and counts!={"families":21,"canonical_git":16,"library_only":5,
         "preserved_legacy":20,"grandfathered_dirs":36,
-        "approved_new_dirs":0,"source_owner_pins_aligned":10}:
+        "approved_new_dirs":0,"source_owner_pins_aligned":expected_count}:
         raise ValueError("Initial reviewed canonical migration baseline changed unexpectedly")
     if routing.get("counts")!={k:counts[v] for k,v in (
         ("families","families"),("canonical_git_workspaces","canonical_git"),

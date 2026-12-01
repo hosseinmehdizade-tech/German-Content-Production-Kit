@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only reconciliation of ten curated content-family registry pointers.
+"""Read-only reconciliation of explicitly selected curated content-family registry pointers.
 
 Compares a checked-out Git tree and its source-owner JSON files. This never
 reads Library/Drive bytes, never promotes a release, and never writes to Git.
@@ -65,8 +65,16 @@ def validate_registry(registry: dict, catalog: dict) -> list[dict]:
         raise ValueError("unsupported registry schema")
     families = catalog.get("families")
     items = registry.get("items")
-    if not isinstance(families, list) or not isinstance(items, list) or len(items) != 10:
-        raise ValueError("expected 10 registry entries and a family catalog")
+    expected_count = 10 + int(registry.get("aspekte_c1_enrollment", {}).get("family_id") == "family:aspekte-c1")
+    if not isinstance(families, list) or not isinstance(items, list) or len(items) != expected_count:
+        raise ValueError("unexpected selected registry count or family catalog")
+    if expected_count == 11:
+        enrollment = registry["aspekte_c1_enrollment"]
+        expected_ids = ["family:menschen-a1","family:menschen-a1-verben","family:menschen-a2","family:menschen-a2-verben","family:menschen-b1","family:menschen-b1-verben","family:aber-hallo-listen-tabellen","family:nomen-verb-verbindungen","family:250-verben-mit-praepositionen","family:unregelmaessige-verben"]
+        if (enrollment.get("original_selected_family_ids") != expected_ids
+                or enrollment.get("source_receipt") != "Workspaces/aspekte-c1-v336/R3-FLDE-FINAL-PUBLICATION-RECEIPT-20261201.json"
+                or set(x.get("id") for x in items) != set(expected_ids) | {"family:aspekte-c1"}):
+            raise ValueError("invalid explicit C1 initial enrollment")
     known = {x.get("id") for x in families}
     ids, total = set(), 0
     for item in items:

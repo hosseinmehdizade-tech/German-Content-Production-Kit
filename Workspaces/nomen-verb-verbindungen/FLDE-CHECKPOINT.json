@@ -50,7 +50,7 @@
     "existing_ledger_entries_preserved": "PASS",
     "full_state_field_mirrors": "PASS_ALL_2492",
     "old_semantic_hold": "RETAINED_WITH_VISIBLE_CAUTION__NOT_VERIFIED",
-    "native_runtime": "NOT_TESTED",
+    "native_runtime": "BLOCKED_BEFORE_BOOT__NO_NATIVE_IMPORT_OBSERVED",
     "final": "NOT_CLAIMED",
     "changed_gloss_dependent_graph_targets": "L84 76 new typed graph destinations exact target labels and meanings PASS",
     "order_240": "FLDE_DEFINITION_CLARIFIED; NO_FORCED_LEXICAL_TILE; source expression preserved",
@@ -63,7 +63,31 @@
           "source:deutsch-aber-hallo-nomen-verb-verbindungen:p8",
           "https://www.dict.cc/?s=den+Dampf+abdrehen",
           "https://app.duocards.com/library/s/nomen-verb-verbindungen-uhjssi"
-        ]
+        ],
+        "additional_evidence_20261202": {
+          "status": "PARTIAL_METAPHOR_EVIDENCE__EXACT_PERSONAL_SENSE_NOT_ESTABLISHED",
+          "source_pdf_physical_page": 8,
+          "source_pdf_sha256": "a817dab76f9e78e896f596bd37b66168f04e995fd68203c045c7d87437ac258d",
+          "sources": [
+            {
+              "url": "https://ende.dict.cc/?s=den+Dampf+abdrehen",
+              "scope": "technical/literal gloss only"
+            },
+            {
+              "url": "https://www.maco.eu/getmedia/9f149547-06a8-47a6-a819-cefc6443bcea/tg13-4-de.pdf",
+              "scope": "December 2013 corporate trade magazine pp22–23, headline Der Korrosion den Dampf abdrehen, text accessible, screenshot request failed; creative technical wordplay, not established person-directed idiom"
+            },
+            {
+              "url": "https://www.hsv1923pulsnitz.de/news/1/993678/nachrichten/m3-der-lok-den-dampf-abgedreht.html",
+              "scope": "search-index headline Der Lok den Dampf abgedreht; page fetch inaccessible; team-name pun; limited evidence only"
+            },
+            {
+              "url": "https://www.tt.com/artikel/15141626/heftige-kritik-an-plaenen-fuer-elektrische-achenseebahn",
+              "scope": "search-index excerpt with railway pun; page fetch inaccessible"
+            }
+          ],
+          "conclusion": "Broader creative metaphor plausible/partly attested, no sufficient independent confirmation of precise existing person-directed gloss and four editorial examples. No release approval or content mutation."
+        }
       }
     ],
     "order_606": "KEEP_RARE_SOURCE_FORM_AND_EXISTING_CAUTIOUS_SENSE; no forced lexical tile; limited external corroboration explicitly documented",
@@ -209,6 +233,33 @@
       "graph_edges_preserved": 3798,
       "source_pdf_hashes_verified": 4,
       "previous_ledger_decisions_preserved": true
+    },
+    "runtime_preflight_20261202": {
+      "status": "PASS_EXACT_HISTORICAL_RUNTIME_TOKENIZER__NATIVE_BROWSER_BLOCKED",
+      "runtime": "v507-R143-FINAL historical compatibility reference only; not latest v523-R159",
+      "runtime_library_file_id": "file_00000000e8b08210ab3d0d9b4e9e313b",
+      "runtime_archive_sha256": "2df83709c3b1d8359f796ee12cab4afe5fc28b3eee663516caa57428160ba871",
+      "app_index_sha256": "7ca38469ae41861c8d08cb843c67a6e15e06029f7026d8fa6fe86d684a245261",
+      "master_uncompressed_sha256": "a8f127d9b8c5bc86f9616826f46585d02aafb62defd7dd8dba39695bee6b6ca3",
+      "tested_functions": [
+        "parseTsv",
+        "importHasUnsafeHtmlV474"
+      ],
+      "source_functions_sha256": "916115b85d3e96f15524c047e2565d88e678509715fc8de961b8897478936276",
+      "rows": 2492,
+      "columns": 23,
+      "exact_universal_header": true,
+      "unique_ids": 2492,
+      "examples": 9968,
+      "invalid_json": 0,
+      "wrong_width": 0,
+      "unsafe_html": 0,
+      "parsed_cells_sha256": "4e681687830cafba636808ba2ef16c2e11cc02f80e94787a2f6112e974614d60",
+      "independent_python_cell_digest_match": true,
+      "accepted_R16_archive_sha256": "f33863ccd91fab112fc0aac8f65260e3a35681ee0974e8d92d49031f2d1b6932",
+      "accepted_R16_stable_identity_fields_and_all_example_ids_match": true,
+      "native_browser": "BLOCKED_BEFORE_BOOT: net::ERR_BLOCKED_BY_ADMINISTRATOR on loopback HTTP; isolated Chromium profile; no import, normalization, rendering, IndexedDB or reload observed; no personal records touched",
+      "current_runtime_discovery": "Git and Library Current point to v507-R143; Library and Drive searches for v523/R159 found no matching runtime artifact. No downgrade or current-version compatibility claim."
     }
   },
   "sources": {
@@ -222,5 +273,5 @@
     "start_prompt_blob": "75f9e51a3950009bbc0968edb2ff1637446f47af",
     "global_registry_blob": "78c13e90b967241720be6287e34a90f20cf1a7af"
   },
-  "next": "Resolve order 504 semantic HOLD by reliable independent evidence or explicitly documented acceptance of qualified provisional source card; do not claim independent validation. Run scoped native import/runtime QA against current compatible runtime; package only after release gates. Preserve accepted R16; no general review repetition."
+  "next": "No general review repetition. User decision required for card 504 qualified provisional source-preserving acceptance (or supply independent evidence); native import/render/reload needs accessible exact current runtime or explicit user local import acceptance, with exact current master hash. Historical tokenizer preflight PASS only. Keep R16 accepted baseline and working master/ledger unchanged; no FINAL packaging or main promotion yet."
 }

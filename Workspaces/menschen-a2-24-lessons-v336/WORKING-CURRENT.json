@@ -380,7 +380,7 @@
   "active_flde_working": {
     "profile": "FLDE",
     "date": "2026-12-02",
-    "status": "IN_PROGRESS_NOT_FINAL",
+    "status": "AUTHORING_COMPLETE__TECHNICAL_QA_PASS__STAGE4_ACCEPTANCE_PENDING",
     "authorized_scope": "Menschen A2 existing accepted 1778-card inventory; no app/runtime/UI/schema changes",
     "parent_accepted_handoff": "B16",
     "parent_zip_sha256": "4eba4e92058d75ba19a5d52530be75dd25509775d272ef2f0a5337061ef4f968",
@@ -405,22 +405,22 @@
       "master": {
         "file": "Menschen-A2-FLDE-WORKING-MASTER.tsv",
         "library_file_id": "libfile_66567c36a6488191949025289c58b5ce",
-        "sha256": "e967cef5ddafcc91523221479c19bc8e4741fd09eb75268c8416453a146c91ad"
+        "sha256": "19f40810fbf600f0e7d35a8ad9e891a653861a91ddcbe0e8d1acdfd0351d649c"
       },
       "canonical": {
         "file": "Menschen-A2-FLDE-WORKING-CANONICAL.json",
         "library_file_id": "libfile_37e83db65e2c8191819570f0c96414cd",
-        "sha256": "8d323be872245bdc6ea321d801962f77429782f289412d8b75f501afcfefa6d1"
+        "sha256": "99a6e4d97f17257187f86e6e33c82f958572c02ab69cfdc95c6679afda6221c0"
       },
       "ledger": {
         "file": "Menschen-A2-FLDE-WORKING-LEDGER.json",
         "library_file_id": "libfile_84ec6c1fdffc8191b40ba178679816a9",
-        "sha256": "b7893361fda24f062c1574bc19ec295666e329a22cdaa67639d7626a9a8bc0f5"
+        "sha256": "c3c3fd45f1ba993a73b87324ea7fc94642fb0ba27f29140cf1975979aa138501"
       }
     },
     "library_roundtrip": "PASS_EXACT_BYTE_COMPARE_ALL_3",
-    "qa_scope": "Authoring review complete 1778/1778. Full 1778-row embedded B16 neutral, HF2 v1.1.1 candidate, front transport and visible morphology validators PASS; last batch 3 combination edits, 18 canonical grammar enrichments, 4 definition refinements, 10 existing Struktur technical placeholders replaced, 1 truncated Wortfamilie display repaired against exact existing card ma2m-lu-1773 without graph change. Outside-batch 1760 physical TSV rows exact; all 7112 examples unchanged relative to previous checkpoint, 7111 unchanged relative to B16 (prior Persian translation correction preserved); memberships, graph and visible section order unchanged. Active HF2 v1.1.2 and final Stage4/5/6/7 not claimed.",
-    "next": "All 1778 one-pass decisions complete. Verify exact three Library files by hashes; execute applicable final risk-based Stage4 and active Stage5 checks including HF2 v1.1.2, then build one clean source-owner content handoff, verify package and seek user import/display confirmation. No repeat general authoring audit, no intermediate ZIP, preserve B16.",
+    "qa_scope": "Active HF2 v1.1.2 (0 errors), neutral, transport (963 cards/1484 fields), morphology PASS on fixed exact 1778-row master. 38/38 negative controls rejected. All 1778 ledger before/after hashes reconciled; 4 duplicate internal combination IDs repaired, no visible content changes; 1778 cards, 24 lessons, 1829 source memberships, 7112 examples, 439 graph edges preserved. Stage4 cohort selected, 576 sample examples exact to accepted baseline, independent reasoned dispositions incomplete. No formal Stage4/5/6/7 PASS.",
+    "next": "Materialize exact three working files and QA receipt; finish bounded Stage4 independent dispositions from prepared 24-lesson sample and changed dependencies. Do not repeat FLDE authoring. Run official clean builder, one 8-folder content delivery, package verification, user import/display confirmation. Preserve B16.",
     "source_references": "Four project reference PDFs, exact file hashes and page locators in ledger. Curated German phrases not claimed as verbatim PDF text.",
     "last_batch": {
       "reviewed": 18,
@@ -439,6 +439,23 @@
       "reference_use": "Editorial grammar and collocations grounded in existing card meanings and examples; no new external source attestation claimed; earlier exact PDF reference records preserved."
     },
     "retained_trilingual_examples": 7112,
-    "example_translation_corrections": 1
+    "example_translation_corrections": 1,
+    "final_qa_progress": {
+      "library_file_id": "libfile_e4d7ad985cf48191b8093ee5bccf2cc0",
+      "file": "QA/Menschen-A2-FLDE-FINAL-QA-PROGRESS.json",
+      "sha256": "9b71d0cc5e2394f9d73beca54ec857f7a261569e9f12c9ea6149a7c3bc7e1f78",
+      "roundtrip": "PASS_EXACT_BYTE_COMPARE",
+      "stage4": "PENDING_INDEPENDENT_SAMPLE_DISPOSITIONS",
+      "stage5_builder": "NOT_RUN",
+      "stage6": "NOT_RUN",
+      "stage7": "NOT_RUN",
+      "duplicate_combination_id_repairs": [
+        "ma2m-lu-0470",
+        "ma2m-lu-0488",
+        "ma2m-lu-0500",
+        "ma2m-lu-0836"
+      ],
+      "negative_controls": 38
+    }
   }
 }

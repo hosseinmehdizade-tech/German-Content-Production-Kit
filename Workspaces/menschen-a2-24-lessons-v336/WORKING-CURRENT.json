@@ -380,7 +380,7 @@
   "active_flde_working": {
     "profile": "FLDE",
     "date": "2026-12-02",
-    "status": "AUTHORING_COMPLETE__TECHNICAL_QA_PASS__STAGE4_ACCEPTANCE_PENDING",
+    "status": "CONTENT_HANDOFF_READY__STAGE4_RISK_BASED_PASS__STAGE5_CONTENT_PASS__USER_IMPORT_CONFIRMATION_PENDING",
     "authorized_scope": "Menschen A2 existing accepted 1778-card inventory; no app/runtime/UI/schema changes",
     "parent_accepted_handoff": "B16",
     "parent_zip_sha256": "4eba4e92058d75ba19a5d52530be75dd25509775d272ef2f0a5337061ef4f968",
@@ -389,8 +389,8 @@
     "global_registry_blob": "78c13e90b967241720be6287e34a90f20cf1a7af",
     "total_cards": 1778,
     "reviewed_cards": 1778,
-    "changed_cards": 1708,
-    "kept_cards": 70,
+    "changed_cards": 1709,
+    "kept_cards": 69,
     "remaining_cards": 0,
     "last_reviewed_id": "ma2m-lu-1778",
     "next_id": null,
@@ -405,22 +405,22 @@
       "master": {
         "file": "Menschen-A2-FLDE-WORKING-MASTER.tsv",
         "library_file_id": "libfile_66567c36a6488191949025289c58b5ce",
-        "sha256": "19f40810fbf600f0e7d35a8ad9e891a653861a91ddcbe0e8d1acdfd0351d649c"
+        "sha256": "e55fdd373b409a045ed7ad82140345bb9c0ce23865417b28e392f0041fc8aeef"
       },
       "canonical": {
         "file": "Menschen-A2-FLDE-WORKING-CANONICAL.json",
         "library_file_id": "libfile_37e83db65e2c8191819570f0c96414cd",
-        "sha256": "99a6e4d97f17257187f86e6e33c82f958572c02ab69cfdc95c6679afda6221c0"
+        "sha256": "bec1a2aa95f3343e59602d457b27e2e4cde791ac2f0569ea0753662e944de22f"
       },
       "ledger": {
         "file": "Menschen-A2-FLDE-WORKING-LEDGER.json",
         "library_file_id": "libfile_84ec6c1fdffc8191b40ba178679816a9",
-        "sha256": "c3c3fd45f1ba993a73b87324ea7fc94642fb0ba27f29140cf1975979aa138501"
+        "sha256": "5b0e3aa80d47be79511d0ab4e01e7b35d6e7deaa3f1f593cf4522ce9736fb98d"
       }
     },
-    "library_roundtrip": "PASS_EXACT_BYTE_COMPARE_ALL_3",
-    "qa_scope": "Active HF2 v1.1.2 (0 errors), neutral, transport (963 cards/1484 fields), morphology PASS on fixed exact 1778-row master. 38/38 negative controls rejected. All 1778 ledger before/after hashes reconciled; 4 duplicate internal combination IDs repaired, no visible content changes; 1778 cards, 24 lessons, 1829 source memberships, 7112 examples, 439 graph edges preserved. Stage4 cohort selected, 576 sample examples exact to accepted baseline, independent reasoned dispositions incomplete. No formal Stage4/5/6/7 PASS.",
-    "next": "Materialize exact three working files and QA receipt; finish bounded Stage4 independent dispositions from prepared 24-lesson sample and changed dependencies. Do not repeat FLDE authoring. Run official clean builder, one 8-folder content delivery, package verification, user import/display confirmation. Preserve B16.",
+    "library_roundtrip": "PASS_EXACT_BYTE_COMPARE_ALL_3_AND_DELIVERY",
+    "qa_scope": "Risk-based Stage4: 288 cards, 576 sample examples inherited by exact comparison and dependency review, 192 combinations, 29 higher-risk cases adjudicated. Four grammar notation repairs. Zero identified open critical/high risk cases. Stage5 official clean builder and active HF2 v1.1.2, neutral, transport, morphology, 38 negative controls PASS, rerun on extracted outer package. Stage6 actual app not run; user acceptance pending.",
+    "next": "User imports exact TSV and confirms rendering, counts, lessons and no unexpected duplicates. Preserve B16 and learning state; no more routine content review.",
     "source_references": "Four project reference PDFs, exact file hashes and page locators in ledger. Curated German phrases not claimed as verbatim PDF text.",
     "last_batch": {
       "reviewed": 18,
@@ -441,6 +441,21 @@
     "retained_trilingual_examples": 7112,
     "example_translation_corrections": 1,
     "final_qa_progress": {
+      "stage4": "PASS_RISK_BASED_STAGE4",
+      "stage5": "PASS_OFFICIAL_CLEAN_BUILDER_AND_CURRENT_VALIDATORS",
+      "stage6": "NOT_RUN",
+      "stage7": "USER_ACCEPTANCE_PENDING",
+      "receipt_member": "06-Reports/STAGE4-RISK-BASED-RECEIPT.json",
+      "receipt_sha256": "fb6eadf2fc5b387679eaa301911463a54a7cbd2e2f0371d9d980cf10b9ead4b4",
+      "negative_controls": 38,
+      "corrected_grammar_ids": [
+        "ma2m-lu-0050",
+        "ma2m-lu-0759",
+        "ma2m-lu-0873",
+        "ma2m-lu-1494"
+      ]
+    },
+    "previous_final_qa_progress": {
       "library_file_id": "libfile_e4d7ad985cf48191b8093ee5bccf2cc0",
       "file": "QA/Menschen-A2-FLDE-FINAL-QA-PROGRESS.json",
       "sha256": "9b71d0cc5e2394f9d73beca54ec857f7a261569e9f12c9ea6149a7c3bc7e1f78",
@@ -456,6 +471,24 @@
         "ma2m-lu-0836"
       ],
       "negative_controls": 38
+    },
+    "final_content_handoff": {
+      "version": "FLDE-v1",
+      "library_file_id": "libfile_67c92b15f6008191af8b0d47c00eb46c",
+      "file": "/Flasch kart/German-Content-Production-Kit/Content/Menschen-A2/Candidates/Menschen-A2-FLDE-v1-CONTENT-PRODUCTION-DELIVERY.zip",
+      "sha256": "cef7b38ca0cf8f5bbcf230756908f08db588f2ab8250a1eaf56f04310a42d064",
+      "bytes": 6054508,
+      "roots": 8,
+      "files": 31,
+      "hash_covered_files": 30,
+      "import_member": "01-Final-Import/Menschen-A2-FLDE-1778-IMPORT.tsv",
+      "import_sha256": "e55fdd373b409a045ed7ad82140345bb9c0ce23865417b28e392f0041fc8aeef",
+      "official_builder_zip_sha256": "1284d6998e094ec635dcf23afea7e068fe2ded23ed7a83ff55d73a1237dcec07",
+      "crc_manifest_and_fresh_extraction": "PASS",
+      "library_roundtrip": "PASS_EXACT_BYTE_COMPARE",
+      "stage6": "NOT_RUN",
+      "user_import": "PENDING",
+      "raw_source_external": true
     }
   }
 }

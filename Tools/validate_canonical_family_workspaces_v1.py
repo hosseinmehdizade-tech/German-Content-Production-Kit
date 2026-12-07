@@ -15,6 +15,9 @@ import os
 from pathlib import Path
 import sys
 
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"Verification"))
+from verify_lexical_family_release_route_v1 import resolve_owner_accepted_parent, load_owner_bytes
+
 SCHEMA="gcpk-canonical-family-workspace-routing@1.0.0"
 ROUTING="Optimization-Program/Control-Center/CANONICAL-FAMILY-WORKSPACE-ROUTING-v1.json"
 CATALOG="Optimization-Program/Control-Center/MASTER-PROJECT-CATALOG-v1.json"
@@ -154,9 +157,15 @@ def inspect(root:Path)->dict:
         if route_by_id[fid].get("canonical_source_owner_document")!=path or (
             route_by_id[fid].get("active_content_sha256")!=item["active_baseline"]["artifact_sha256"]):
             raise ValueError("Canonical routing stale vs curated current SHA "+fid)
+    owner_parent_count=0
     for route in rfams:
         if route["family_id"] not in seen and (route.get("canonical_source_owner_document") or route.get("active_content_sha256")):
-            raise ValueError("Noncurated family cannot assert a current accepted artifact")
+            raise ValueError("Noncurated family cannot assert a selected formal artifact")
+        if "owner_accepted_parent" in route:
+            if route["family_id"] in seen:
+                raise ValueError("Selected family cannot have a competing owner parent")
+            resolve_owner_accepted_parent(route,lambda p:load_owner_bytes(home,p))
+            owner_parent_count+=1
     authorizations=routing.get("migration_authorizations",[])
     if not isinstance(authorizations,list) or len(authorizations)!=len(migrations):
         raise ValueError("Every changed canonical route requires its own explicit approval receipt")
@@ -198,7 +207,8 @@ def inspect(root:Path)->dict:
     return {"schema":"gcpk-canonical-family-routing-gate@1.0.0",
         "status":("PASS_ROUTING_ONE_CANONICAL_PER_FAMILY__APPROVED_CHANGES_CHECKED" if migrations
                   else "PASS_ROUTING_ONE_CANONICAL_PER_FAMILY__ZERO_PHYSICAL_CHANGES"),
-        "counts":counts,"new_git_workspace_creation":"BLOCKED_UNLESS_EXPLICIT_REVIEWED_APPROVAL",
+        "counts":counts,"owner_accepted_parent_pins_checked":owner_parent_count,
+        "new_git_workspace_creation":"BLOCKED_UNLESS_EXPLICIT_REVIEWED_APPROVAL",
         "runtime_or_content_final_claims":"NONE",
         "live_library_or_drive_scanned":False,"automatic_source_content_or_srs_changes":False}
 

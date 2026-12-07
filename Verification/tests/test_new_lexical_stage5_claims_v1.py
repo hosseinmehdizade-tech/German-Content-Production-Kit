@@ -36,6 +36,46 @@ class NewClaimProofTests(unittest.TestCase):
           "release_quality_receipt":{"path":self.receipt_path,"sha256":sha(self.raw())}}
     def check(self,claim=None):
         return release_check(self.path(),claim or self.claim(),None,lambda p:self.raw(),self.route)
+    def b2_fixture(self):
+        # Synthetic quality-report fixture only; the recorded real owner
+        # parent is reused. No actual B2 quality PASS is asserted.
+        from verify_lexical_family_release_route_v1 import OWNER_PARENT_SCOPE,load_owner_bytes
+        self.family=next(f for f in self.route["families"] if f["family_id"]=="family:aspekte-b2")
+        self.owner=self.family["canonical_git_workspace"]
+        self.receipt_path=self.owner+"/Stage5/SYNTHETIC-QUALITY.json"
+        self.report["family_authority"]={"family_id":self.family["family_id"],
+            "canonical_git_workspace":self.owner,
+            "parent_sha256":self.family["owner_accepted_parent"]["archive_sha256"],
+            "verified_scope":OWNER_PARENT_SCOPE}
+        def loader(path):
+            return self.raw() if path==self.receipt_path else load_owner_bytes(ROOT,path)
+        return loader
+    def test_b2_admitted_parent_with_full_synthetic_quality_proof(self):
+        loader=self.b2_fixture()
+        out=release_check(self.path(),self.claim(),None,loader,self.route,loader,self.route)
+        self.assertEqual(out["status"],"PASS_EXACT_SOURCE_LEXICAL_STAGE5_CLAIM_RECEIPT_BOUND")
+        self.assertEqual(out["family"],"family:aspekte-b2")
+    def test_b2_same_pr_parent_admission_cannot_authorize_claim(self):
+        loader=self.b2_fixture()
+        old=json.loads(json.dumps(self.route))
+        next(f for f in old["families"] if f["family_id"]=="family:aspekte-b2").pop("owner_accepted_parent")
+        with self.assertRaisesRegex(ValueError,"PREMERGED_OWNER_PARENT_REQUIRED"):
+            release_check(self.path(),self.claim(),None,loader,self.route,loader,old)
+    def test_b2_parent_is_not_a_quality_receipt(self):
+        loader=self.b2_fixture()
+        claim=self.claim();claim.pop("release_quality_receipt")
+        with self.assertRaisesRegex(ValueError,"RELEASE_QUALITY_RECEIPT_REQUIRED"):
+            release_check(self.path(),claim,None,loader,self.route,loader,self.route)
+    def test_b2_wrong_quality_parent_still_rejected(self):
+        loader=self.b2_fixture()
+        self.report["family_authority"]["parent_sha256"]="0"*64
+        with self.assertRaisesRegex(ValueError,"RELEASE_FAMILY_CURRENTNESS_MISMATCH"):
+            release_check(self.path(),self.claim(),None,loader,self.route,loader,self.route)
+    def test_b2_wrong_output_hash_still_rejected(self):
+        loader=self.b2_fixture()
+        claim=self.claim();claim["artifact"]["sha256"]="0"*64
+        with self.assertRaisesRegex(ValueError,"RELEASE_ARTIFACT_NOT_QUALITY_GATED_ZIP"):
+            release_check(self.path(),claim,None,loader,self.route,loader,self.route)
     def test_valid_complete_new_release_proof(self):
         x=self.check()
         self.assertEqual(x["status"],"PASS_EXACT_SOURCE_LEXICAL_STAGE5_CLAIM_RECEIPT_BOUND")

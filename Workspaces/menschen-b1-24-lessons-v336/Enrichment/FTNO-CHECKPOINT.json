@@ -1,9 +1,9 @@
 {
   "schema": "menschen-b1-ftno-resume@1",
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "family": "family:menschen-b1",
-  "status": "WORKING_CANDIDATE_FTNO03_STATIC_AND_SCOPED_EXAMPLE_REPLAY_PASS__3_L12_HOLD",
-  "phase": "FTNO-03",
+  "status": "WORKING_CANDIDATE_FTNO04_SHADOW_BUILT__ACTIVE_IMPORT_UNCHANGED__SEARCH_BACKUP_HOLD__3_L12_HOLD",
+  "phase": "FTNO-04",
   "accepted_parent": {
     "filename": "Menschen-B1-24-FLDE-R7-CONTENT-PRODUCTION-DELIVERY.zip",
     "sha256": "6f2663930568e03951de02fabd1d743f33bfa86c55547e80855946d64d1cbd09",
@@ -14,9 +14,9 @@
     "filename": "Menschen-B1-FTNO-WORKING-CHECKPOINT.zip",
     "library_path": "/Flasch kart/German-Content-Production-Kit/Content/Menschen-B1/Candidates/Menschen-B1-FTNO-WORKING-CHECKPOINT.zip",
     "library_stable_id": "libfile_7ee624ef4cf4819196931b1681233874",
-    "file_id": "file_000000003e2c81f4b1ebbc2467cba66d",
-    "sha256": "53f1910605cd9a600bcd44864fba96b172077da7f7734f8f4440b749d1977e91",
-    "size_bytes": 9799242,
+    "file_id": "file_00000000d14c8210ad9d0abb2ad443c7",
+    "sha256": "c36b405f6df9b47f953d25a7d9cd8ef519ed84936cdd8d3620e1655d4623a89d",
+    "size_bytes": 10160304,
     "readback": "PASS_BYTE_IDENTICAL",
     "master_sha256": "8d9fa0ded0a1a0b97bca0487b2e5016eb26e7d6a843b06e7557dacc9dbfc462e",
     "import_sha256": "d853d7a80df7c8bc2d630f575290bb0300de7bd65ccdf73b4964b3f157f869dc",
@@ -51,7 +51,10 @@
     "example_order_cards": 44,
     "canonical_display_sequence_corrected": 44,
     "ftno03_source_replayed_cards": 646,
-    "historical_nonprefix_example_ids_preserved": 4
+    "historical_nonprefix_example_ids_preserved": 4,
+    "ftno04_shadow_cards": 3088,
+    "ftno04_shadow_removed_field_values": 11006,
+    "ftno04_shadow_removed_keys": 29
   },
   "qa": {
     "hf2": "PASS_ZERO_ERRORS",
@@ -117,15 +120,53 @@
       "reversible_projection": true,
       "native_runtime": "NOT_RUN",
       "stable_example_ids_and_text_unchanged": true
+    },
+    "ftno04": {
+      "report": "FTNO-04-SLIMMING-LEDGER.json",
+      "manifest_payloads_verified": 23,
+      "shadow_sha256": "d887424a5f4b8ece995f9f637f2dadcb59beea030cabfd83c45862dbaf846c6f",
+      "before_bytes": 58062264,
+      "shadow_bytes": 45899378,
+      "saved_bytes": 12162886,
+      "reduction_pct": 20.95,
+      "shadow_rebuild": "PASS_BYTE_IDENTICAL_FROM_ACTIVE_IMPORT",
+      "shadow_rebuild_script": "rebuild_shadow.py",
+      "shadow_not_for_import": true,
+      "master_unchanged": true,
+      "active_import_unchanged": true,
+      "hf2": "PASS_SHADOW",
+      "neutral_projection": "PASS_SHADOW",
+      "reversible_semantic_projection": true,
+      "all_outer_fields_and_active_paths_unchanged": true,
+      "source_replay": "EXACT_V507_SEARCH_ASSEMBLY_AND_CANONICAL_SERIALIZER__TSV_ACCESSOR_STUBS__NO_NATIVE_BROWSER",
+      "local_search_text_equal": 3088,
+      "global_search_text_equal": 0,
+      "canonical_content_serialization_equal": 0,
+      "normal_query_regressions": [
+        {
+          "query": "erfüllen",
+          "before": 26,
+          "after": 25
+        },
+        {
+          "query": "مقررات",
+          "before": 49,
+          "after": 48
+        }
+      ],
+      "search_parity": "FAIL_GLOBAL_INDEX_DIFF",
+      "backup_parity": "FAIL_CANONICAL_SERIALIZATION_DIFF__NATIVE_BACKUP_NOT_RUN",
+      "native_runtime": "NOT_RUN",
+      "decision": "Keep full active import; do not promote shadow or remove audit fields from accepted source. Cross-repo architecture hold until search and backup compatibility proven."
     }
   },
-  "next": "FTNO-04 safe metadata slimming: identify consumed fields and preserve recoverable source authority; keep three L12 holds. No acceptance or runtime promotion.",
+  "next": "FTNO-05 category/tag mismatches and source-sense duplicate review; FTNO-04 shadow remains cross-repo architecture hold. Preserve three L12 directional holds. No acceptance or runtime promotion.",
   "central_acceptance_sync": "PR463 separate; not merged at last read",
   "prior_working": {
-    "sha256": "a0f3608fb6d5369589651e2fb53f196b2c39e6640b4b3d6cfd6435b35d43034f",
-    "master_sha256": "07fa0c977d3eb625649a9fbaa0077a989d27cf10c3b8b0a52d38129ce19bff44",
-    "import_sha256": "6a9691cf6240ee1488ad5a9a784adfee674dfaaf7d9d2b5e36830f9bf01e535e",
-    "recovery": "Original accepted R7 + existing build scripts and ID-level reversible ledgers preserved"
+    "sha256": "53f1910605cd9a600bcd44864fba96b172077da7f7734f8f4440b749d1977e91",
+    "master_sha256": "8d9fa0ded0a1a0b97bca0487b2e5016eb26e7d6a843b06e7557dacc9dbfc462e",
+    "import_sha256": "d853d7a80df7c8bc2d630f575290bb0300de7bd65ccdf73b4964b3f157f869dc",
+    "recovery": "Master and full Import byte-identical; prior ledger and scripts preserved"
   },
   "holds": [
     {

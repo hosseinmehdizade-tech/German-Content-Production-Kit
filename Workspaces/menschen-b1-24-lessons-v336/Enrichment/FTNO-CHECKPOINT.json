@@ -2,8 +2,8 @@
   "schema": "menschen-b1-ftno-resume@1",
   "date": "2026-12-07",
   "family": "family:menschen-b1",
-  "status": "WORKING_CANDIDATE_STATIC_QA_PASS__NATIVE_TYPING_NOT_RUN",
-  "phase": "FTNO-01",
+  "status": "WORKING_CANDIDATE_STATIC_QA_AND_SCOPED_SOURCE_REPLAY_PASS__3_L12_HOLD",
+  "phase": "FTNO-01B",
   "accepted_parent": {
     "filename": "Menschen-B1-24-FLDE-R7-CONTENT-PRODUCTION-DELIVERY.zip",
     "sha256": "6f2663930568e03951de02fabd1d743f33bfa86c55547e80855946d64d1cbd09",
@@ -14,32 +14,66 @@
     "filename": "Menschen-B1-FTNO-WORKING-CHECKPOINT.zip",
     "library_path": "/Flasch kart/German-Content-Production-Kit/Content/Menschen-B1/Candidates/Menschen-B1-FTNO-WORKING-CHECKPOINT.zip",
     "library_stable_id": "libfile_7ee624ef4cf4819196931b1681233874",
-    "file_id": "file_00000000d7688210b6b09757331ff6bc",
-    "sha256": "46ca33ef7a7154034ecb5f7b20faca9273ebb24e6115f4a417b10955a9a5b4ae",
-    "size_bytes": 9018297,
+    "file_id": "file_00000000e56081f4ab1f1fd5add0b43d",
+    "sha256": "9468c3a81e9551dc12352b2be7ab0ee6104bd5fb39d9e4450815239e984daee1",
+    "size_bytes": 9055724,
     "readback": "PASS_BYTE_IDENTICAL",
-    "master_sha256": "4f82b8b36a333987f60c6fac1c8cabb9084b9e933a8c81322e6def2453cf9a1d",
-    "import_sha256": "52bdb1f34690c6853ad8bba17bf2bf749d9105ee65361d6fbf2b2e87cdb9498b",
+    "master_sha256": "325cfc40fe3095df7c584577e5271f5a8b61140cade0749824d944aef9708217",
+    "import_sha256": "20879055d4885c0af0103fcfddf444611af2d8b596e49bc8336fc91fea79b0b6",
     "ledger": "FTNO-LEDGER.json"
   },
   "counts": {
     "screened": 3088,
-    "changed_typingCore": 71,
-    "held": 13,
+    "changed_typingCore": 84,
+    "held": 3,
     "l12_front_core_pending_runtime_check": 133,
     "cards": 3088,
     "lessons": 24,
-    "examples": 12545
+    "examples": 12545,
+    "original_13_holds_resolved": 13,
+    "l12_source_replayed": 133,
+    "l12_preserved_without_confirmed_defect": 130,
+    "l12_confirmed_defects": 3,
+    "source_replayed_cards": 217,
+    "source_replayed_modes": 651
   },
   "qa": {
     "hf2": "PASS_ZERO_ERRORS",
     "neutral_projection": "PASS",
     "reversible_metadata_projection": "PASS",
-    "semantic_diff_only_custom_typingCore": true,
+    "semantic_diff_only_custom_typingCore": false,
     "stable_identity_examples_memberships_unchanged": true,
-    "native_runtime": "NOT_RUN",
-    "formal_stage6_7": "NOT_CERTIFIED"
+    "native_runtime": "NOT_RUN__LOOPBACK_NAVIGATION_BLOCKED",
+    "formal_stage6_7": "NOT_CERTIFIED",
+    "semantic_diff_only_explicit_typing_fields": true,
+    "source_replay": "PASS_SCOPED_EXTRACTED_V507_SOURCE_FUNCTIONS_NORMAL_LEGACY_DIRECTION__PRENORMALIZED_NEUTRAL_CARD",
+    "runtime_pin": "v507-R143",
+    "runtime_zip_sha256": "2df83709c3b1d8359f796ee12cab4afe5fc28b3eee663516caa57428160ba871",
+    "direction_override_risk": "typingModeOverride precedes direction validation; no new L12 overrides introduced"
   },
-  "next": "Resolve 13 held cases and actual L12 fallback semantics in exact current runtime; then FTNO-02. Do not regenerate or promote accepted R7. No unrelated policy/runtime mutation.",
-  "central_acceptance_sync": "PR463 separate; not merged at last read"
+  "next": "FTNO-02 scoped schema consistency and metadata alignment; retain 3 L12 defects as app/content joint hold pending native directional behavior. Keep immutable accepted R7; no promotion or runtime mutation.",
+  "central_acceptance_sync": "PR463 separate; not merged at last read",
+  "prior_working": {
+    "sha256": "46ca33ef7a7154034ecb5f7b20faca9273ebb24e6115f4a417b10955a9a5b4ae",
+    "master_sha256": "4f82b8b36a333987f60c6fac1c8cabb9084b9e933a8c81322e6def2453cf9a1d",
+    "import_sha256": "52bdb1f34690c6853ad8bba17bf2bf749d9105ee65361d6fbf2b2e87cdb9498b",
+    "recovery": "Original accepted R7 + build_ftno.py preserved in current working checkpoint"
+  },
+  "holds": [
+    {
+      "id": "mb1m-lu-1818",
+      "observed": "Core loses dass",
+      "status": "HOLD_NATIVE_DIRECTION_PROOF"
+    },
+    {
+      "id": "mb1m-lu-1862",
+      "observed": "Core/Standard loses verb at slash",
+      "status": "HOLD_NATIVE_DIRECTION_PROOF"
+    },
+    {
+      "id": "mb1m-lu-1882",
+      "observed": "Core/Standard reduces to der",
+      "status": "HOLD_NATIVE_DIRECTION_PROOF"
+    }
+  ]
 }

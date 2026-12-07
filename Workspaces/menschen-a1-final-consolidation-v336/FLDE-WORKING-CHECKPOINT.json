@@ -3,7 +3,7 @@
   "workstream": "menschen-a1-final-consolidation-v336",
   "date": "2026-12-07",
   "profile": "FLDE",
-  "status": "USER_IMPORT_ACCEPTED__EXACT_ORGANIZED_RECOVERY_HANDOFF_VERIFIED__FULL_STAGE5_PENDING",
+  "status": "USER_ACCEPTED_CONTENT_ONLY_READY__EXACT_ROLE_PARITY__NO_APP_FINAL",
   "parent": {
     "filename": "Menschen-A1-V50-R2-KOMBINATIONEN-HOTFIX.zip",
     "sha256": "59e2611932c3bca17e9dd8897df1d2faa7c82958fadfeb2eb17fc67610db2eda",
@@ -1898,15 +1898,15 @@
       "sample_seed_boundary": "Existing 24 strata bind to RC1 frozen sample plan; exact final hash changed by corrections. Reuse unchanged evidence only with documented dependency reconciliation. Do not falsify final-seed selection."
     }
   },
-  "quality": "PASS_RISK_BASED_STAGE4_ON_EXACT_CURRENT_TSV_WITH_DISCLOSED_SCOPE",
+  "quality": "PASS_EXACT_OFFICIAL_STAGE5_CANDIDATE_GATE__PASS_ORGANIZED_HANDOFF_ROLE_PARITY__USER_IMPORT_ACCEPTED",
   "stage4": "PASS_RISK_BASED_STAGE4",
-  "stage5": "EXACT_ORGANIZED_RECOVERY_PACKAGE_PASS__FULL_PINNED_OFFICIAL_STAGE5_NOT_CERTIFIED",
+  "stage5": "PASS_EXACT_OFFICIAL_STAGE5_CANDIDATE_GATE__ORGANIZED_HANDOFF_BYTE_PARITY",
   "stage6": "USER_REPORTED_EXACT_IMPORT_PASS__INDEPENDENT_NATIVE_STAGE6_NOT_RUN",
   "stage7": "NOT_RELEASED",
   "accepted_baseline_unchanged": true,
   "app_and_srs_unchanged": true,
   "content_bytes_changed_this_turn": false,
-  "next_action": "Use exact user-import-accepted recovery ZIP as latest working authority. No repeat import, FLDE, Stage4 or content edits. Full Stage5 official pinned toolchain execution only when available; reuse existing evidence and exact accepted TSV; do not make duplicate ZIP for labels or promote FINAL without required proof. Previous formally accepted baseline and R1 canonical owner pin remain separate. No runtime/SRS change.",
+  "next_action": "Content production complete in user-accepted content-only scope. Preserve exact accepted archive and TSV; no repeated FLDE/Stage4/Stage5 or reimport; no extra release ZIP. Native app Stage6/7 independent only if separately authorized.",
   "working_delta": {
     "schema": "gcpk-a1-stage4-corrective-delta@1",
     "date": "2026-12-02",
@@ -2303,9 +2303,56 @@
     "neutral_validator": "PASS_EXACT_PINNED_BLOB",
     "front_transport": "PASS_EXACT_PINNED_BLOB",
     "hf2": "SINGLE_KNOWN_C38_EXCEPTION_MOECHTEN__NO_FAKE_FORMS__RAW_FAIL_NOT_WAIVED",
-    "full_stage5": "NOT_CERTIFIED__18_OF_22_LOCAL_POLICY_PIN_FILES_MISSING_AND_TOOLCHAIN_DEPENDENCIES_UNAVAILABLE",
+    "full_stage5": "OFFICIAL_EXACT_SOURCE_CANDIDATE_GATE_PASS__DISTINCT_ORGANIZED_HANDOFF_ROLE_PARITY_PASS",
     "git_r1_owner_pin_merge": "1b47355f4682396d4ef7f5ae46539f35fff5922c",
     "native_runtime": "NOT_INDEPENDENTLY_OBSERVED",
     "content_changed": false
+  },
+  "stage5_official_candidate_acceptance": {
+    "official_candidate_status": "PASS_STAGE5_CANDIDATE_WITH_EXACT_SOURCE_STAGE4_AND_RULE_COVERAGE",
+    "source_tsv_sha256": "7699ec4c66742ab1e385129f866a3a97c54243fdb37e7d41c8bd62bce7d3d854",
+    "quality_receipt": {
+      "library_file_id": "libfile_993d7ae1e168819195ab28f561373c8d",
+      "sha256": "060ddce31cb921d0f3dad3563aaeb20f9c60294a7fc1226576698fd66d9ebf4a"
+    },
+    "governed_format_receipt": {
+      "library_file_id": "libfile_93d92cfe82d48191b8c8443d108eaffe",
+      "sha256": "831d1d4a6abc50bbb8564b791c389f1c268d562846e6b20fa53c1c9da194c81f"
+    },
+    "internal_gated_zip": {
+      "library_file_id": "libfile_64a1a895f6a8819192d32868a9229e84",
+      "sha256": "b184aa8f092b56ee02d099814b458b32f50982318dc24328e55e4efaa13bf504",
+      "bytes": 12816318,
+      "scope": "Technical QA artifact only; not a second user-facing release."
+    },
+    "parity_receipt": {
+      "library_file_id": "libfile_af01dc5298bc81918dbd5d2529a96200",
+      "sha256": "8158702cbd4bc243fe118eea6bd8227935ec0c0389ecf8e0e704d440cedcbd99"
+    },
+    "library_roundtrip": "PASS_EXACT_ALL_FOUR_ARTIFACTS",
+    "four_roles_exact": {
+      "direct-import-tsv": "7699ec4c66742ab1e385129f866a3a97c54243fdb37e7d41c8bd62bce7d3d854",
+      "canonical-json": "d648e3d22c7fa190f362a885289394361806e5e69ded3866ebd98989b81a83b2",
+      "source-output-map-tsv": "8cd5c558d2d52c1d915fe0b7b7d3184fdf5c27c353986ccdf514f850f783a365",
+      "qa-report": "1fc483c26d459fadf280b84bfad72248c244720cc2abfc5f6e5f6c81dba66751"
+    },
+    "toolchain": {
+      "remote_commit": "d9bac9e84a9173f405a7309e55eb33d02a8fed97",
+      "workflow_run": 47856393601,
+      "artifact_id": 16076796873,
+      "exported_files_verified": 247,
+      "registry_pins_verified": 22,
+      "local_verified_subset_git_commit": "3731f835e2eec0e281324ba87d30fc77817b9abc",
+      "registry_git_blob": "78c13e90b967241720be6287e34a90f20cf1a7af",
+      "scope": "Exact public Git source subset reconstructed and locally committed; not the original full remote Git commit. All bytes verified against manifest and 22 registry pins."
+    },
+    "blockers": [],
+    "scope": "Official Stage5 candidate gate executed on exact four source roles. Existing 68-member organized handoff is a different ZIP with byte-identical four roles, all 67 hashes verified. No claim that it is the official six-member governed ZIP. HF2 raw single historical C38 exception preserved. No new native Stage6/7 attestation."
+  },
+  "content_only_acceptance": {
+    "status": "USER_ACCEPTED_CONTENT_ONLY_READY__EXACT_ROLE_PARITY__NO_APP_FINAL",
+    "receipt": "Workspaces/menschen-a1-final-consolidation-v336/FLDE-CONTENT-ONLY-ACCEPTANCE-20261207.json",
+    "artifact_sha256": "8e7646bb06ed5836f683660510df6c23355c5e36e4e916a4e53d11bdcb22e98f",
+    "scope": "CONTENT_ONLY; no exact outer governed ZIP claim; native Stage6/7 independent."
   }
 }

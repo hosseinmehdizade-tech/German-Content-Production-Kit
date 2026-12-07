@@ -1,0 +1,50 @@
+name: Scoped Stage5 toolchain transfer (A1)
+on:
+  push:
+    branches:
+      - tools/a1-stage5-exact-toolchain-transfer-20261207
+permissions:
+  contents: read
+jobs:
+  export-pinned-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Export only public repository tools and policy files
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib, subprocess, zipfile
+          root = pathlib.Path('.')
+          registry_path = 'Prompt/GLOBAL-POLICY-REGISTRY-v1.0.0.json'
+          registry = json.loads((root / registry_path).read_text(encoding='utf-8'))
+          paths = {registry_path, 'Optimization-Program/Control-Center/CANONICAL-FAMILY-WORKSPACE-ROUTING-v1.json', 'Workspaces/menschen-a1-final-consolidation-v336/STAGE-C38-SCOPED-HF2-RECEIPT.json'}
+          for binding in registry['policy_bindings'].values():
+              paths.add(binding['path'])
+          paths.update(str(p) for d in ('Tools','Verification') for p in (root/d).glob('*.py'))
+          paths.update(str(p) for d in ('Tools','Verification') for p in (root/d).glob('*.json'))
+          paths.update(str(p) for p in (root/'Verification'/'RiskBasedStage4').rglob('*.py'))
+          paths.update(str(p) for p in root.glob('*.json'))
+          paths.update(str(p) for p in (root/'Prompt').glob('*.md'))
+          paths.update(str(p) for p in (root/'Prompt').glob('*.json'))
+          def git_bytes(p):
+              return subprocess.check_output(['git','show','HEAD:'+p])
+          manifest = {}
+          with zipfile.ZipFile('/tmp/a1-stage5-toolchain.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for p in sorted(paths):
+                  raw = git_bytes(p)
+                  manifest[p] = {'sha256':hashlib.sha256(raw).hexdigest(),'git_blob':hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()}
+                  z.writestr(p,raw)
+              for binding in registry['policy_bindings'].values():
+                  assert manifest[binding['path']]['git_blob'] == binding['blob_sha'], binding['path']
+              z.writestr('EXACT-TOOLCHAIN-MANIFEST.json',json.dumps({'commit':subprocess.check_output(['git','rev-parse','HEAD']).decode().strip(),'files':manifest},indent=2)+'\n')
+          print('Pinned policy files:',len(registry['policy_bindings']),'exported files:',len(manifest))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a1-stage5-exact-public-toolchain
+          path: /tmp/a1-stage5-toolchain.zip
+          retention-days: 1
+          if-no-files-found: error

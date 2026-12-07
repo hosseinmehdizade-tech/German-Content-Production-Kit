@@ -1,0 +1,152 @@
+{
+  "schema": "gcpk-a1-targeted-readonly-diagnostic@1",
+  "date": "2026-12-07",
+  "family_id": "family:menschen-a1",
+  "scope": "READ_ONLY_TARGETED_DIAGNOSTIC__NO_NEW_RELEASE_OR_STAGE_PROMOTION",
+  "accepted_authority": {
+    "owner_latest_blob": "3d125af6c5439052a052d7820a9946d6bd4424e3",
+    "zip_sha256": "8e7646bb06ed5836f683660510df6c23355c5e36e4e916a4e53d11bdcb22e98f",
+    "tsv_sha256": "7699ec4c66742ab1e385129f866a3a97c54243fdb37e7d41c8bd62bce7d3d854",
+    "master_sha256": "d648e3d22c7fa190f362a885289394361806e5e69ded3866ebd98989b81a83b2",
+    "drive_file_id": "1I-a-o9RWRzYtOr9LR4g-5vnJmNR9D8aS",
+    "zip_crc": "PASS",
+    "cards": 2997
+  },
+  "identity": {
+    "policy": "Prompt/MEM-009-ONE-CARD-MULTI-MEANING-EXAMPLES-CLARIFICATION-20261106.md",
+    "policy_blob": "7ed06725f7bf204cc9d604fb38328634a977fbb7",
+    "method": "Group exact case-sensitive front, compare category, back, definition, source membership and stable IDs; classification advisory, no automatic identity arbitration.",
+    "groups": 31,
+    "rows": 73,
+    "semantic_overlap_cross_lesson": [
+      {
+        "front": "lesen",
+        "ids": [
+          "ma1m-lu-0067",
+          "ma1m-lu-0571"
+        ],
+        "source_rows": [
+          57,
+          405
+        ],
+        "lessons": [
+          1,
+          7
+        ]
+      },
+      {
+        "front": "spielen",
+        "ids": [
+          "ma1m-lu-0081",
+          "ma1m-lu-0588"
+        ],
+        "source_rows": [
+          68,
+          420
+        ],
+        "lessons": [
+          1,
+          7
+        ]
+      },
+      {
+        "front": "zocken",
+        "ids": [
+          "ma1m-lu-0082",
+          "ma1m-lu-0589"
+        ],
+        "source_rows": [
+          68,
+          420
+        ],
+        "lessons": [
+          1,
+          7
+        ]
+      },
+      {
+        "front": "seit gestern",
+        "ids": [
+          "ma1m-lu-0703",
+          "ma1m-lu-1256"
+        ],
+        "source_rows": [
+          500,
+          910
+        ],
+        "lessons": [
+          8,
+          12
+        ]
+      }
+    ],
+    "distinct_grammar_candidate_groups": [
+      "sie",
+      "rund",
+      "also",
+      "gerade",
+      "gleich",
+      "bestimmt",
+      "selbstverständlich",
+      "wohl",
+      "damit"
+    ],
+    "same_category_polysemy_or_construction_review_candidates": [
+      "fliegen",
+      "springen",
+      "das Tor",
+      "beschreiben",
+      "Bitte wenden.",
+      "in",
+      "anmachen",
+      "ausmachen",
+      "ausschalten",
+      "stimmen",
+      "die Stimme",
+      "der Satz",
+      "Mach mich nicht an!",
+      "das Schloss",
+      "das Rezept",
+      "selbst",
+      "selbstständig",
+      "sich vergleichen"
+    ],
+    "decision": "Preserve all accepted IDs and memberships. Future identity migration needs explicit authority and SRS/membership retention; no new Stage4 loop."
+  },
+  "transport": {
+    "method": "Read all TSV rows; JSON object equality checks; compact alias elision only where exact equality holds, record per-row restoration mask; reconstruct in memory and compare full original custom_fields objects. Same TSV serialization baseline.",
+    "original_bytes": 56048554,
+    "pilot_bytes": 50426981,
+    "bytes_saved": 5621573,
+    "reduction_percent": 10.03,
+    "roundtrip_equal_rows": 2997,
+    "exact_alias_counts": {
+      "vnext_translation_fa": 2997,
+      "vnext_translation_en": 2997,
+      "vnext_definition_de": 2997,
+      "presentation_examples": 1042,
+      "canonical_examples": 117,
+      "canonical_relations": 2834
+    },
+    "note": "Pilot only; no generated import artifact, runtime consumer/backup/restore/FSRS compatibility not tested. No keys removed from accepted source."
+  },
+  "examples_parity": {
+    "method": "Compare ordered DE/FA/EN strings across examples and custom_fields.presentation_examples, normalize only schema aliases text/text_de and language tag variants; no whitespace/meaning normalization.",
+    "exact_object_equal_cards": 1042,
+    "visible_content_equal_cards": 2996,
+    "visible_content_difference_cards": 1,
+    "discrepancy": {
+      "card_id": "ma1m-lu-0116",
+      "front": "neunzehn",
+      "example_index": 3,
+      "de": "Meine Cousine ist neunzehn Jahre alt.",
+      "primary_fa": "دخترِ یکی از عموها، عمه‌ها، دایی‌ها یا خاله‌هایم نوزده سال دارد.",
+      "presentation_fa": "دخترعمویم نوزده سال دارد.",
+      "canonical_examples_fa": "دخترعمویم نوزده سال دارد.",
+      "master_same_difference": true,
+      "ledger_review_reason": "Nineteen in age and quantity; Persian cousin explanation accurate.",
+      "assessment": "Primary example is more accurate; historical duplicate projections narrow Cousine incorrectly. Actual runtime display precedence not verified. Proposed scoped synchronization only after determining consumer authority and authorizing successor."
+    }
+  },
+  "next_action": "Resolve actual current runtime only before transport engineering; test consumer dependency inventory and the single example precedence. Preserve current accepted archive, Master, Ledger, and all SRS identities. No new import/release or destructive cleanup."
+}

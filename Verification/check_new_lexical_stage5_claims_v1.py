@@ -7,6 +7,7 @@ Historical receipts remain unchanged; a Stage3/4 draft doesn't trigger this.
 from __future__ import annotations
 import argparse,hashlib,json,re,subprocess,sys
 from pathlib import Path
+from verify_lexical_family_release_route_v1 import resolve_owner_accepted_parent, OWNER_PARENT_SCOPE
 
 ROOT=Path(__file__).resolve().parents[1]
 ROUTE="Optimization-Program/Control-Center/CANONICAL-FAMILY-WORKSPACE-ROUTING-v1.json"
@@ -199,9 +200,20 @@ def release_check(path,new,old,loader,router,base_loader=None,base_router=None):
     if q.get("schema")!=QUALITY_SCHEMA or q.get("status")!=QUALITY_STATUS:
         raise ValueError("QUALITY_GATE_NOT_ACCEPTED")
     owner_proof=q.get("family_authority",{})
-    if owner_proof.get("family_id")!=family.get("family_id") or \
+    parent=family.get("active_content_sha256")
+    if "owner_accepted_parent" in family:
+        # A family admission is a separate, premerged owner decision, never
+        # a self-issued proof introduced with its new Stage5 claim.
+        prior=[f for f in (base_router or {}).get("families",[]) if f.get("family_id")==family.get("family_id")]
+        if base_loader is None or len(prior)!=1 or prior[0]!=family:
+            raise ValueError("PREMERGED_OWNER_PARENT_REQUIRED")
+        parent=resolve_owner_accepted_parent(prior[0],base_loader)
+        if resolve_owner_accepted_parent(family,loader)!=parent or owner_proof.get("verified_scope")!=OWNER_PARENT_SCOPE:
+            raise ValueError("RELEASE_FAMILY_CURRENTNESS_MISMATCH")
+    if not isinstance(parent,str) or not re.fullmatch(r"[a-f0-9]{64}",parent) or \
+       owner_proof.get("family_id")!=family.get("family_id") or \
        owner_proof.get("canonical_git_workspace")!=owner or \
-       owner_proof.get("parent_sha256")!=family.get("active_content_sha256"):
+       owner_proof.get("parent_sha256")!=parent:
         raise ValueError("RELEASE_FAMILY_CURRENTNESS_MISMATCH")
     qq=q.get("quality_gate",{})
     native=q.get("governed_format_build",{})

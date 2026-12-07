@@ -2,8 +2,8 @@
   "schema": "menschen-b1-ftno-resume@1",
   "date": "2026-12-07",
   "family": "family:menschen-b1",
-  "status": "WORKING_CANDIDATE_STATIC_QA_AND_SCOPED_SOURCE_REPLAY_PASS__3_L12_HOLD",
-  "phase": "FTNO-01B",
+  "status": "WORKING_CANDIDATE_FTNO02_STATIC_AND_SCOPED_SOURCE_REPLAY_PASS__3_L12_HOLD",
+  "phase": "FTNO-02",
   "accepted_parent": {
     "filename": "Menschen-B1-24-FLDE-R7-CONTENT-PRODUCTION-DELIVERY.zip",
     "sha256": "6f2663930568e03951de02fabd1d743f33bfa86c55547e80855946d64d1cbd09",
@@ -14,12 +14,12 @@
     "filename": "Menschen-B1-FTNO-WORKING-CHECKPOINT.zip",
     "library_path": "/Flasch kart/German-Content-Production-Kit/Content/Menschen-B1/Candidates/Menschen-B1-FTNO-WORKING-CHECKPOINT.zip",
     "library_stable_id": "libfile_7ee624ef4cf4819196931b1681233874",
-    "file_id": "file_00000000e56081f4ab1f1fd5add0b43d",
-    "sha256": "9468c3a81e9551dc12352b2be7ab0ee6104bd5fb39d9e4450815239e984daee1",
-    "size_bytes": 9055724,
+    "file_id": "file_00000000f09882469fac7f46378adc73",
+    "sha256": "a0f3608fb6d5369589651e2fb53f196b2c39e6640b4b3d6cfd6435b35d43034f",
+    "size_bytes": 9133681,
     "readback": "PASS_BYTE_IDENTICAL",
-    "master_sha256": "325cfc40fe3095df7c584577e5271f5a8b61140cade0749824d944aef9708217",
-    "import_sha256": "20879055d4885c0af0103fcfddf444611af2d8b596e49bc8336fc91fea79b0b6",
+    "master_sha256": "07fa0c977d3eb625649a9fbaa0077a989d27cf10c3b8b0a52d38129ce19bff44",
+    "import_sha256": "6a9691cf6240ee1488ad5a9a784adfee674dfaaf7d9d2b5e36830f9bf01e535e",
     "ledger": "FTNO-LEDGER.json"
   },
   "counts": {
@@ -35,7 +35,14 @@
     "l12_preserved_without_confirmed_defect": 130,
     "l12_confirmed_defects": 3,
     "source_replayed_cards": 217,
-    "source_replayed_modes": 651
+    "source_replayed_modes": 651,
+    "entry_type_added": 601,
+    "entry_type_missing_after": 0,
+    "profile_missing_preserved": 725,
+    "canonical_unit_present": 3088,
+    "ftno02_source_replayed_cards": 601,
+    "ftno02_source_replayed_modes": 1803,
+    "internal_inferred_type_changed": 140
   },
   "qa": {
     "hf2": "PASS_ZERO_ERRORS",
@@ -49,15 +56,44 @@
     "source_replay": "PASS_SCOPED_EXTRACTED_V507_SOURCE_FUNCTIONS_NORMAL_LEGACY_DIRECTION__PRENORMALIZED_NEUTRAL_CARD",
     "runtime_pin": "v507-R143",
     "runtime_zip_sha256": "2df83709c3b1d8359f796ee12cab4afe5fc28b3eee663516caa57428160ba871",
-    "direction_override_risk": "typingModeOverride precedes direction validation; no new L12 overrides introduced"
+    "direction_override_risk": "typingModeOverride precedes direction validation; no new L12 overrides introduced",
+    "ftno02": {
+      "report": "FTNO-02-SCHEMA-LEDGER.json",
+      "manifest_payloads_verified": 14,
+      "only_added_missing_entry_type": true,
+      "other_fields_unchanged": true,
+      "hf2": "PASS",
+      "neutral_projection": "PASS",
+      "reversible_projection": "PASS",
+      "source_replay": "EXTRACTED_V507_SOURCE_FUNCTIONS_NORMAL_LEGACY_DIRECTION__PRENORMALIZED_NEUTRAL_CARD",
+      "observable_replayed_outputs_unchanged_except_inferred_entry_type": true,
+      "native_runtime": "NOT_RUN",
+      "inferred_type_changes": {
+        "noun_to_pronoun": 1,
+        "vocabulary_to_expression": 137,
+        "vocabulary_to_particle": 2
+      },
+      "types_added": {
+        "noun": 245,
+        "expression": 137,
+        "verb": 113,
+        "conjunction": 3,
+        "adjective": 83,
+        "pronoun": 1,
+        "adverb": 15,
+        "particle": 2,
+        "preposition": 2
+      },
+      "provenance_preserved": true
+    }
   },
-  "next": "FTNO-02 scoped schema consistency and metadata alignment; retain 3 L12 defects as app/content joint hold pending native directional behavior. Keep immutable accepted R7; no promotion or runtime mutation.",
+  "next": "FTNO-03 example role and order review; preserve stable example IDs, source memberships, and 3 L12 direction holds. No acceptance or runtime promotion.",
   "central_acceptance_sync": "PR463 separate; not merged at last read",
   "prior_working": {
-    "sha256": "46ca33ef7a7154034ecb5f7b20faca9273ebb24e6115f4a417b10955a9a5b4ae",
-    "master_sha256": "4f82b8b36a333987f60c6fac1c8cabb9084b9e933a8c81322e6def2453cf9a1d",
-    "import_sha256": "52bdb1f34690c6853ad8bba17bf2bf749d9105ee65361d6fbf2b2e87cdb9498b",
-    "recovery": "Original accepted R7 + build_ftno.py preserved in current working checkpoint"
+    "sha256": "9468c3a81e9551dc12352b2be7ab0ee6104bd5fb39d9e4450815239e984daee1",
+    "master_sha256": "325cfc40fe3095df7c584577e5271f5a8b61140cade0749824d944aef9708217",
+    "import_sha256": "20879055d4885c0af0103fcfddf444611af2d8b596e49bc8336fc91fea79b0b6",
+    "recovery": "Original accepted R7 + existing build scripts and ID-level ledgers preserved"
   },
   "holds": [
     {

@@ -3,7 +3,7 @@
   "workstream": "menschen-a1-final-consolidation-v336",
   "date": "2026-12-07",
   "profile": "FLDE",
-  "status": "STAGE4_PASS__STAGE5_CROSS_TILE_PREFLIGHT_VERIFIED__FULL_GATE_PENDING",
+  "status": "USER_IMPORT_ACCEPTED__EXACT_ORGANIZED_RECOVERY_HANDOFF_VERIFIED__FULL_STAGE5_PENDING",
   "parent": {
     "filename": "Menschen-A1-V50-R2-KOMBINATIONEN-HOTFIX.zip",
     "sha256": "59e2611932c3bca17e9dd8897df1d2faa7c82958fadfeb2eb17fc67610db2eda",
@@ -1900,13 +1900,13 @@
   },
   "quality": "PASS_RISK_BASED_STAGE4_ON_EXACT_CURRENT_TSV_WITH_DISCLOSED_SCOPE",
   "stage4": "PASS_RISK_BASED_STAGE4",
-  "stage5": "PREFLIGHT_SCOPED_PASS__OFFICIAL_FULL_GATE_NOT_RUN",
-  "stage6": "NOT_RUN",
+  "stage5": "EXACT_ORGANIZED_RECOVERY_PACKAGE_PASS__FULL_PINNED_OFFICIAL_STAGE5_NOT_CERTIFIED",
+  "stage6": "USER_REPORTED_EXACT_IMPORT_PASS__INDEPENDENT_NATIVE_STAGE6_NOT_RUN",
   "stage7": "NOT_RELEASED",
   "accepted_baseline_unchanged": true,
   "app_and_srs_unchanged": true,
   "content_bytes_changed_this_turn": false,
-  "next_action": "Stage5 only: reuse exact current RC1 plus two deltas, exact Stage4 receipt and new Library cross-tile receipt. Verify R1 owner pin reconciliation. Materialize current complete pinned toolchain (not legacy portable framework), route known C38 exception, execute actual official guarded Stage5 gate and clean builder, one organized final content ZIP after PASS. No repeat Stage4/FLDE or card edits without material defect; no app/runtime/SRS changes.",
+  "next_action": "Use exact user-import-accepted recovery ZIP as latest working authority. No repeat import, FLDE, Stage4 or content edits. Full Stage5 official pinned toolchain execution only when available; reuse existing evidence and exact accepted TSV; do not make duplicate ZIP for labels or promote FINAL without required proof. Previous formally accepted baseline and R1 canonical owner pin remain separate. No runtime/SRS change.",
   "working_delta": {
     "schema": "gcpk-a1-stage4-corrective-delta@1",
     "date": "2026-12-02",
@@ -2267,5 +2267,45 @@
     "full_stage5_gate": "NOT_RUN",
     "new_zip": "NOT_CREATED",
     "stage6": "NOT_RUN"
+  },
+  "owner_import_acceptance": {
+    "date": "2026-12-07",
+    "user_report": "ایمپورت کردم \nسالم بود",
+    "scope": "Owner reported successful import and no observed problems on the exact delivered TSV; not independent native runtime or FSRS verification.",
+    "delivered_tsv": "Menschen-A1-V50-R2-FLDE-Stage4-PASS-2997-Universal-Import.tsv",
+    "tsv_sha256": "7699ec4c66742ab1e385129f866a3a97c54243fdb37e7d41c8bd62bce7d3d854",
+    "receipt_path_in_zip": "06-Reports/OWNER-IMPORT-ACCEPTANCE-20261207.json",
+    "receipt_sha256": "adb80ec9d4b65639bc5a69088f51e9dd0b161110f4016832b04c9edde9a80e7d"
+  },
+  "accepted_import_recovery_delivery": {
+    "filename": "Menschen-A1-V50-R2-FLDE-USER-IMPORT-ACCEPTED-CONTENT-PRODUCTION-DELIVERY.zip",
+    "sha256": "8e7646bb06ed5836f683660510df6c23355c5e36e4e916a4e53d11bdcb22e98f",
+    "size_bytes": 20302382,
+    "library_file_id": "libfile_891a2f981e50819198c2c2e4cf84ae92",
+    "file_id": "file_0000000021b48210bccb2d6b0d8172af",
+    "library_path": "/Flasch kart/German-Content-Production-Kit/Content/Menschen-A1/Stage5/Menschen-A1-V50-R2-FLDE-USER-IMPORT-ACCEPTED-CONTENT-PRODUCTION-DELIVERY.zip",
+    "readback": "EXACT_BYTE_COMPARE_SHA256_CRC_PASS",
+    "member_count": 68,
+    "member_hashes_verified": 67,
+    "tsv_sha256": "7699ec4c66742ab1e385129f866a3a97c54243fdb37e7d41c8bd62bce7d3d854",
+    "master_sha256": "d648e3d22c7fa190f362a885289394361806e5e69ded3866ebd98989b81a83b2",
+    "ledger_sha256": "1fa68201129c7b2e27e2c588eb745077644bef05ae323e54b14fb727999ae114"
+  },
+  "stage5_recovery_verification": {
+    "fresh_extraction": "PASS",
+    "crc": "PASS",
+    "manifest": "67/67",
+    "canonical_projection": "EXACT_ALL_2997_ROWS",
+    "cards": 2997,
+    "examples": 11988,
+    "lessons": 24,
+    "source_map_rows": 5577,
+    "neutral_validator": "PASS_EXACT_PINNED_BLOB",
+    "front_transport": "PASS_EXACT_PINNED_BLOB",
+    "hf2": "SINGLE_KNOWN_C38_EXCEPTION_MOECHTEN__NO_FAKE_FORMS__RAW_FAIL_NOT_WAIVED",
+    "full_stage5": "NOT_CERTIFIED__18_OF_22_LOCAL_POLICY_PIN_FILES_MISSING_AND_TOOLCHAIN_DEPENDENCIES_UNAVAILABLE",
+    "git_r1_owner_pin_merge": "1b47355f4682396d4ef7f5ae46539f35fff5922c",
+    "native_runtime": "NOT_INDEPENDENTLY_OBSERVED",
+    "content_changed": false
   }
 }

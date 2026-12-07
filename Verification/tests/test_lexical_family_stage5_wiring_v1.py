@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"Verification"))
-from verify_lexical_family_release_route_v1 import verify_family,ROUTE
+from verify_lexical_family_release_route_v1 import verify_family,ROUTE,resolve_owner_accepted_parent,OWNER_PARENT_SCOPE,load_owner_bytes
 
 class CanonicalFamilyReleaseTests(unittest.TestCase):
     def setUp(self):
@@ -35,10 +35,58 @@ class CanonicalFamilyReleaseTests(unittest.TestCase):
         f=next(x for x in self.registry["families"] if x["family_id"]==fid)
         out=verify_family(fid,self.review(fid,owner=f["canonical_git_workspace"].removeprefix("Workspaces/")))
         self.assertEqual(out["family_id"],fid)
-    def test_aspekte_unattested_owner_blocks_all_levels(self):
-        for fid in ("family:aspekte-b1plus","family:aspekte-b2","family:aspekte-c1"):
+    def test_aspekte_unattested_owner_still_blocks(self):
+        for fid in ("family:aspekte-b1plus","family:aspekte-c1"):
+            family=next(x for x in self.registry["families"] if x["family_id"]==fid)
+            if family.get("active_content_sha256") is not None or "owner_accepted_parent" in family:
+                continue  # independently registered later; no fixed family-count restriction
             with self.subTest(fid=fid),self.assertRaisesRegex(ValueError,"CURATED_CURRENT_UNATTESTED"):
                 verify_family(fid,self.review(fid))
+    def b2(self):
+        family=next(x for x in self.registry["families"] if x["family_id"]=="family:aspekte-b2")
+        return family, family["owner_accepted_parent"]
+    def test_b2_owner_parent_eligible_not_formal_stage_acceptance(self):
+        family,pin=self.b2()
+        out=verify_family(family["family_id"],self.review(family["family_id"],parent=pin["archive_sha256"]))
+        self.assertEqual(out["parent_sha256"],pin["archive_sha256"])
+        self.assertEqual(out["verified_scope"],OWNER_PARENT_SCOPE)
+        self.assertIsNone(family["active_content_sha256"])
+        self.assertIsNone(family["canonical_source_owner_document"])
+    def test_b2_wrong_parent_rejected(self):
+        family,pin=self.b2()
+        with self.assertRaisesRegex(ValueError,"PARENT_IS_NOT_ATTESTED_CURRENT"):
+            verify_family(family["family_id"],self.review(family["family_id"],parent="0"*64))
+    def test_b2_missing_owner_receipt_rejected(self):
+        family,pin=self.b2()
+        with self.assertRaisesRegex(ValueError,"EVIDENCE_MISSING"):
+            resolve_owner_accepted_parent(family,lambda p:None)
+    def test_b2_tampered_owner_receipt_rejected(self):
+        family,pin=self.b2()
+        def tampered(path):
+            raw=load_owner_bytes(ROOT,path)
+            if path.endswith("/CHECKPOINT.json"):
+                doc=json.loads(raw)
+                doc[pin["receipt_key"]]["master_sha256"]="0"*64
+                return json.dumps(doc).encode()
+            return raw
+        with self.assertRaisesRegex(ValueError,"OWNER_RECEIPT_MISMATCH"):
+            resolve_owner_accepted_parent(family,tampered)
+    def test_b2_stale_observation_rejected(self):
+        family,pin=self.b2()
+        def tampered(path):
+            raw=load_owner_bytes(ROOT,path)
+            if path.endswith("COP-CURRENTNESS-OBSERVATIONS-v1.json"):
+                doc=json.loads(raw)
+                next(x for x in doc["items"] if x["family_id"]==family["family_id"])["sha256"]="0"*64
+                return json.dumps(doc).encode()
+            return raw
+        with self.assertRaisesRegex(ValueError,"PROVIDER_EVIDENCE_MISMATCH"):
+            resolve_owner_accepted_parent(family,tampered)
+    def test_b2_cannot_claim_formal_selection_with_parent_pin(self):
+        family,pin=self.b2()
+        family=dict(family,active_content_sha256=pin["archive_sha256"])
+        with self.assertRaisesRegex(ValueError,"CONFLICTING_FORMAL_SELECTION"):
+            resolve_owner_accepted_parent(family,lambda p:load_owner_bytes(ROOT,p))
     def test_library_only_vocabulary_requires_producer_registration(self):
         with self.assertRaisesRegex(ValueError,"NO_ATTESTED_GIT_OWNER"):
             verify_family("family:vocabulary-sonstige",self.review("family:vocabulary-sonstige"))

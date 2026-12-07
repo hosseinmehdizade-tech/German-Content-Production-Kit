@@ -92,6 +92,56 @@ class FamilyCurrentnessTests(unittest.TestCase):
         self.assertEqual(report["status"], "GIT_POINTERS_MATCH__LIVE_PROVIDER_CURRENTNESS_INCOMPLETE")
         self.assertEqual(report["blocking_families"], [])
 
+    def register_additional_owner_parent(self):
+        # A synthetic eleventh family is allowed to supply a parent without
+        # pretending it belonged to the ten historical portfolio selections.
+        from verify_lexical_family_release_route_v1 import OWNER_PARENT_SCOPE, OWNER_RECEIPT_STATUS
+        route=self.routing["families"][10]
+        owner=route["canonical_git_workspace"]
+        digest="c"*64;tsv="d"*64
+        name="Verified-owner-content.zip"
+        lib=route["canonical_library_root"]+"/Current/"+name
+        library_id="libfile_synthetic"
+        receipt={"status":OWNER_RECEIPT_STATUS,"stage5":"FORMAL_STAGE5_NOT_ATTESTED",
+                 "central_promotion":"NOT_GRANTED","central_formal_stage7":"NOT_ATTESTED",
+                 "stage6":"USER_REPORTED_IMPORT_SUCCESS__ASSISTANT_NATIVE_IMPORT_NOT_RUN",
+                 "library_readback":"PASS_BYTE_EXACT_ZIP_AND_MASTER","user_acceptance":"Synthetic import receipt",
+                 "archive_name":name,"archive_sha256":digest,"master_sha256":tsv,
+                 "library_path":lib,"library_file_id":library_id,"archive_bytes":100,
+                 "master_bytes":200,"cards":10,"completed":10,"remaining":0}
+        self.write(owner+"/LATEST.json",{"owner_acceptance":receipt,"latest_archive":name,
+                   "latest_archive_sha256":digest,"current_master_sha256":tsv,
+                   "current_master_library_id":library_id})
+        self.write(owner+"/CHECKPOINT.json",{"owner_acceptance":receipt})
+        route["route_state"]="CANONICAL_ROUTED__STAGE_AND_RELEASE_AUTHORITY_UNATTESTED"
+        route["owner_accepted_parent"]={"scope":OWNER_PARENT_SCOPE,"receipt_key":"owner_acceptance",
+                   "archive_sha256":digest,"import_sha256":tsv,"library_file_id":library_id}
+        self.evidence["items"].append({"family_id":route["family_id"],"kind":"working","provider":"library",
+            "observed_as_of":"2026-12-01","name":name,"sha256":digest,"locator":lib,
+            "evidence_path":owner+"/LATEST.json","evidence_json_pointer":"/owner_acceptance/archive_sha256",
+            "evidence_scope":"SOURCE_OWNER_USER_ACCEPTED_CONTENT_ARCHIVE__EXACT_LIBRARY_READBACK_REHASHED__FORMAL_CENTRAL_RELEASE_NOT_ATTESTED",
+            "accepted_successor_decision":False})
+        self.write(m.ROUTING,self.routing);self.write(m.OBSERVATIONS,self.evidence)
+        return route
+    def test_additional_owner_parent_outside_historical_ten(self):
+        route=self.register_additional_owner_parent()
+        report=m.inspect(self.root)
+        row=next(x for x in report["families"] if x["family_id"]==route["family_id"])
+        self.assertEqual(report["selected_accepted_baselines"],10)
+        self.assertEqual(report["additional_owner_accepted_parents"],1)
+        self.assertEqual(row["git_sync"],"OWNER_ACCEPTED_PARENT_PIN_MATCH")
+        self.assertIsNone(row["accepted_baseline_sha256"])
+        self.assertEqual(row["owner_accepted_parent_sha256"],"c"*64)
+        self.assertFalse(row["findings"])
+    def test_additional_owner_parent_wrong_sha_is_hold(self):
+        route=self.register_additional_owner_parent()
+        route["owner_accepted_parent"]["archive_sha256"]="0"*64
+        self.write(m.ROUTING,self.routing)
+        report=m.inspect(self.root)
+        row=next(x for x in report["families"] if x["family_id"]==route["family_id"])
+        self.assertIn("OWNER_ACCEPTED_PARENT_EVIDENCE_UNRESOLVED",row["findings"])
+        self.assertIn(route["family_id"],report["blocking_families"])
+
     def test_b1_style_newer_working_not_forced_to_accepted(self):
         row = next(x for x in m.inspect(self.root)["families"] if x["family_id"] == "family:test-1")
         self.assertEqual(row["working_status"], "WORKING_DIFFERS_ACCEPTED__NO_AUTO_PROMOTION")

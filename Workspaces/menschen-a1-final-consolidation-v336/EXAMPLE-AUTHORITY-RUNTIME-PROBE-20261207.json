@@ -1,0 +1,147 @@
+{
+  "schema": "gcpk-a1-reference-runtime-example-authority-probe@1",
+  "date": "2026-12-07",
+  "family_id": "family:menschen-a1",
+  "scope": "READ_ONLY_EXTRACTED_PRODUCTION_FUNCTIONS__NO_NATIVE_RUNTIME_OR_RELEASE_ACCEPTANCE",
+  "parent_diagnostic_blob": "f5860f3588bd1d634b98f15a09ad95313dde129b",
+  "accepted_authority": {
+    "latest_blob": "3d125af6c5439052a052d7820a9946d6bd4424e3",
+    "zip_sha256": "8e7646bb06ed5836f683660510df6c23355c5e36e4e916a4e53d11bdcb22e98f",
+    "tsv_sha256": "7699ec4c66742ab1e385129f866a3a97c54243fdb37e7d41c8bd62bce7d3d854",
+    "cards": 2997,
+    "examples": 11988
+  },
+  "reference_runtime": {
+    "version": "v507-R143",
+    "authority_pin_blob": "eb3cb9d87fa96ba735cfc8fcf83e4a7cc9632146",
+    "source_commit": "aeb72bbaae755cf5335afc94a3a05d7559b5c0f7",
+    "zip_sha256": "2df83709c3b1d8359f796ee12cab4afe5fc28b3eee663516caa57428160ba871",
+    "index_sha256": "7ca38469ae41861c8d08cb843c67a6e15e06029f7026d8fa6fe86d684a245261",
+    "scope": "Verified Git-pinned Library artifact; no newer local desktop runtime artifact was accessible; no claims about newer installed software."
+  },
+  "existing_architecture": {
+    "full_authority": "IndexedDB libraryCards",
+    "runtime_projection": "runtimeProjectionCloneV427 / compactRuntimeCardInPlaceV425 / runtimeExampleProjectionV483",
+    "import_precedence": "normalizeCard at index.html:3667 copies structured examples into presentation_examples",
+    "canonical_render_precedence": "canonicalExampleGroupsV348 / presentationExampleGroupsForModeV348 prefer canonical unit examples or split canonical_examples",
+    "wordnet": "lexical-graph-v434.js effectiveModel and outgoingForCard read vnext definitions/translations/relations",
+    "decision": "Do not remove transport aliases or canonical fields blindly; existing runtime projection already removes cold fields conditionally."
+  },
+  "method": {
+    "extraction": "Extract exact named JS declarations from SHA-bound index.html inline scripts with TypeScript AST; execute in Node VM, replay only exact normalizeCard rich overwrite statement on minimal input envelope. No full normalizeCard/native parser, DOM, database or FSRS test.",
+    "functions": [
+      "parseJsonValue",
+      "normalizeLanguage",
+      "normalizeExampleTranslationsV401",
+      "normalizeRichExampleEntryV340",
+      "normalizeRichExampleListV340",
+      "RUNTIME_COLD_CUSTOM_FIELDS_V425",
+      "compactCanonicalUnitV425",
+      "runtimeExampleProjectionV483",
+      "compactRuntimeCardInPlaceV425",
+      "parseCanonicalUnitCandidateV348",
+      "germanCanonicalUnitV348",
+      "canonicalTranslationV348",
+      "normalizeCanonicalExampleGroupV348",
+      "canonicalExampleGroupsV348"
+    ],
+    "compare": "Ordered German sentence and normalized language/text pairs, using canonical groups first; compact clone separately from source. For each of four mismatch cards, match uniquely by German sentence and update only conflicting translation language in canonical sidecar in memory; rerun corpus."
+  },
+  "observations": {
+    "rows": 2997,
+    "examples": 11988,
+    "rich_retained": 4,
+    "rich_dropped": 2993,
+    "canonical_priority_difference_cards": 4,
+    "primary_missing": 0,
+    "original_object_mutations": 0,
+    "minimal_envelope_json_before_bytes": 38683292,
+    "minimal_envelope_json_after_bytes": 17805321,
+    "reduction_percent": 53.97154668222136,
+    "metric_scope": "Serialized minimal envelopes only, NOT full TSV or actual runtime RAM, speed or database size benchmark."
+  },
+  "differences": [
+    {
+      "card": "ma1m-lu-0116",
+      "front": "neunzehn",
+      "translations": [
+        {
+          "example": "ma1m-lu-0116-ex-03",
+          "lang": "fa-IR",
+          "canonical": "دخترعمویم نوزده سال دارد.",
+          "primary": "دخترِ یکی از عموها، عمه‌ها، دایی‌ها یا خاله‌هایم نوزده سال دارد."
+        }
+      ]
+    },
+    {
+      "card": "ma1m-lu-0366",
+      "front": "braun",
+      "translations": [
+        {
+          "example": "ma1m-lu-0366-ex-03",
+          "lang": "en-US",
+          "canonical": "Is the pen brown?",
+          "primary": "Is the pencil brown?"
+        }
+      ]
+    },
+    {
+      "card": "ma1m-lu-2078",
+      "front": "Liedermacher",
+      "translations": [
+        {
+          "example": "ma1m-lu-2078-ex-01",
+          "lang": "en-US",
+          "canonical": "The songwriter is writing a new song.",
+          "primary": "The singer-songwriter is writing a new song."
+        },
+        {
+          "example": "ma1m-lu-2078-ex-02",
+          "lang": "en-US",
+          "canonical": "This songwriter comes from Cologne.",
+          "primary": "This singer-songwriter comes from Cologne."
+        },
+        {
+          "example": "ma1m-lu-2078-ex-03",
+          "lang": "en-US",
+          "canonical": "I like this songwriter very much.",
+          "primary": "I like this singer-songwriter very much."
+        },
+        {
+          "example": "ma1m-lu-2078-ex-04",
+          "lang": "en-US",
+          "canonical": "The songwriter is singing at the café today.",
+          "primary": "The singer-songwriter is singing at the café today."
+        }
+      ]
+    },
+    {
+      "card": "ma1m-lu-2495",
+      "front": "ganz",
+      "translations": [
+        {
+          "example": "ma1m-lu-2495-ex-01",
+          "lang": "en-US",
+          "canonical": "I read the book completely.",
+          "primary": "I read the whole book."
+        }
+      ]
+    }
+  ],
+  "reconciliation_probe": {
+    "translation_fields_reconciled": 7,
+    "rows_retested": 2997,
+    "remaining_priority_differences": 0,
+    "rich_retained": 0,
+    "scope": "In-memory canonical alias reconciliation against already accepted primary values; NOT new linguistic content acceptance, not a TSV/master/ledger successor. Original inputs unchanged."
+  },
+  "environment": {
+    "native_chromium": "BLOCKED_ERR_BLOCKED_BY_ADMINISTRATOR",
+    "native_import": "NOT_RUN",
+    "actual_dom": "NOT_RUN",
+    "indexeddb": "NOT_RUN",
+    "backup_restore": "NOT_RUN",
+    "FSRS": "NOT_RUN"
+  },
+  "decision": "Preserve current accepted archive, IDs, membership, Master, Ledger and SRS; do not make a new runtime or import release from this probe. A scoped content successor requires precise alias synchronization in Master/TSV and delta QA with source-owner authorization. Real runtime verification requires exact newest local runtime and native browser."
+}

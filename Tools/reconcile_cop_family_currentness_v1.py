@@ -17,6 +17,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"Verification"))
+from verify_lexical_family_release_route_v1 import resolve_owner_accepted_parent
+
 CATALOG = "Optimization-Program/Control-Center/MASTER-PROJECT-CATALOG-v1.json"
 PORTFOLIO = "Optimization-Program/Control-Center/DYNAMIC-CONTENT-PORTFOLIO-REGISTRY-v1.json"
 ROUTING = "Optimization-Program/Control-Center/CANONICAL-FAMILY-WORKSPACE-ROUTING-v1.json"
@@ -235,6 +238,7 @@ def inspect(root: Path, observations: str = OBSERVATIONS) -> dict:
         family, route = by_id[fid], routed[fid]
         chosen = selected.get(fid)
         accepted = None
+        owner_parent = None
         git_sync = "NO_SELECTED_BASELINE"
         failures = []
         if route.get("canonical_library_root") != family.get("library_path"):
@@ -266,6 +270,16 @@ def inspect(root: Path, observations: str = OBSERVATIONS) -> dict:
             failures.append("UNREGISTERED_FAMILY_CLAIMS_ACCEPTED")
             git_sync = "GIT_DRIFT"
 
+        if "owner_accepted_parent" in route:
+            try:
+                if chosen is not None:
+                    raise ValueError("COMPETING_SELECTED_BASELINE")
+                owner_parent = resolve_owner_accepted_parent(route,lambda p:source_git_bytes(root,p))
+                if not failures:
+                    git_sync = "OWNER_ACCEPTED_PARENT_PIN_MATCH"
+            except (OSError,ValueError,TypeError,KeyError):
+                failures.append("OWNER_ACCEPTED_PARENT_EVIDENCE_UNRESOLVED")
+                git_sync = "GIT_DRIFT"
         obs = obs_by_id.get(fid)
         working = None
         if obs is None:
@@ -283,7 +297,9 @@ def inspect(root: Path, observations: str = OBSERVATIONS) -> dict:
                 working_status = "EVIDENCE_UNRESOLVED_HOLD"
                 failures.append("WORKING_SOURCE_RECEIPT_MISMATCH")
             elif accepted is None:
-                working_status = "WORKING_OBSERVED_NO_ACCEPTED_BASELINE"
+                working_status = ("WORKING_EQUALS_OWNER_ACCEPTED_PARENT_AS_OF" if owner_parent==working
+                                  else "WORKING_DIFFERS_OWNER_ACCEPTED_PARENT__NO_AUTO_PROMOTION" if owner_parent
+                                  else "WORKING_OBSERVED_NO_ACCEPTED_BASELINE")
             elif working == accepted:
                 working_status = "WORKING_EQUALS_ACCEPTED_AS_OF"
             elif obs["kind"] == "accepted_successor":
@@ -294,10 +310,12 @@ def inspect(root: Path, observations: str = OBSERVATIONS) -> dict:
         rows.append({
             "family_id": fid, "canonical_library_root": family.get("library_path"),
             "canonical_workspace": route.get("canonical_git_workspace"),
-            "accepted_baseline_sha256": accepted, "working_observed_sha256": working,
+            "accepted_baseline_sha256": accepted, "owner_accepted_parent_sha256": owner_parent,
+            "working_observed_sha256": working,
             "working_status": working_status, "git_sync": git_sync,
             "provider_evidence": provenance, "findings": failures,
-            "source_owner": chosen["owner_locator"]["path"] if chosen else None,
+            "source_owner": chosen["owner_locator"]["path"] if chosen else
+                            route["canonical_git_workspace"]+"/LATEST.json" if owner_parent else None,
         })
     counts = Counter()
     for row in rows:
@@ -308,7 +326,9 @@ def inspect(root: Path, observations: str = OBSERVATIONS) -> dict:
               else "GIT_POINTERS_MATCH__LIVE_PROVIDER_CURRENTNESS_INCOMPLETE")
     return {
         "schema": OUTPUT_SCHEMA, "status": status, "total_catalog_families": len(rows),
-        "selected_accepted_baselines": len(selected), "recorded_as_of_families": len(obs_by_id),
+        "selected_accepted_baselines": len(selected),
+        "additional_owner_accepted_parents": sum(r["owner_accepted_parent_sha256"] is not None for r in rows),
+        "recorded_as_of_families": len(obs_by_id),
         "live_provider_enumeration_in_ci": False, "all_21_live_current_verified": False,
         "counts": dict(sorted(counts.items())), "blocking_families": blocking,
         "families": rows, "source_observations_path": observations,
@@ -324,7 +344,8 @@ def markdown(report: dict) -> str:
              "| Family | Accepted (SHA prefix) | Recorded working | Git sync |",
              "|---|---|---|---|"]
     for row in report["families"]:
-        accepted = (row["accepted_baseline_sha256"] or "NONE")[:12]
+        accepted = ((row["accepted_baseline_sha256"] or "NONE")[:12] if not row.get("owner_accepted_parent_sha256")
+                    else row["owner_accepted_parent_sha256"][:12]+" (owner only)")
         lines.append("| " + row["family_id"] + " | " + accepted +
                      " | " + row["working_status"] + " | " + row["git_sync"] + " |")
     lines += ["", "GitHub CI does not read private Drive/Library. Missing provider evidence means CURRENT_NOT_VERIFIED, not PASS.",

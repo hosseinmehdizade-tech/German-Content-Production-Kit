@@ -1,6 +1,6 @@
 {
   "schema": "aspekte-b2-run-control@1.0.0",
-  "date": "2026-11-30",
+  "date": "2026-12-07",
   "status": "USER_ACCEPTED_OWNER_FINAL_CONTENT__V159__IMPORT_CONFIRMED__NO_NEW_INDEPENDENT_RUNTIME_ATTESTATION",
   "authority": {
     "primary": "LIBRARY_SINGLE_FINAL_MASTER_CURRENT",
@@ -26,13 +26,13 @@
     "NEXT_ACTION"
   ],
   "next_task": {
-    "phase": "OWNER_FINAL_CONTENT_COMPLETE",
-    "status": "USER_ACCEPTED_OWNER_FINAL_CONTENT__V159__IMPORT_CONFIRMED__NO_NEW_INDEPENDENT_RUNTIME_ATTESTATION",
-    "goal": "Preserve exact v159 FINAL. No further content review or import repetition. Cleanup only with explicit authorization and verified dependencies.",
-    "authority_file": "/Flasch kart/German-Content-Production-Kit/Content/Aspekte-B2/Current/Aspekte-B2-v159-FINAL.zip",
-    "authority_sha256": "931ce51ece7bf72e324d35333d969cb640501b97f1bb0b26ff933c70e477e50d",
-    "authority_library_id": "libfile_d3b0435c20488191a4124c4fdff764b2",
-    "master_version": "159",
+    "phase": "FORMAL_ACCEPTANCE_EVIDENCE",
+    "status": "OWNER_CONTENT_COMPLETE__OWNER_PARENT_ADMITTED__SCOPED_QA_PASS__FORMAL_STAGE4_NOT_ATTESTED",
+    "goal": "Use exact v160 accepted owner parent. Complete bounded risk-based Stage4 evidence using valid prior reviews and targeted independent method, then actual mandatory lexical Stage5 preflight; no repeat generic content review or import.",
+    "authority_file": "/Flasch kart/German-Content-Production-Kit/Content/Aspekte-B2/Current/Aspekte-B2-v160-FLDE-FINAL-CONTENT-PRODUCTION-DELIVERY.zip",
+    "authority_sha256": "4929bddfb4ae7390ed9c7267b52ebe0f9ca9d525ab61e60db015afb76e081e6a",
+    "authority_library_id": "libfile_e8b06807286c819189bfc44548528450",
+    "master_version": "160-FLDE-FINAL",
     "semantic_completed_total": 1719,
     "semantic_pending_total": 0,
     "completed_lesson_count": 10,
@@ -2252,7 +2252,7 @@
     "collocation_overlap_classification": "ADVISORY_CONTEXTUAL__NOT_AUTOMATIC_DEFECT_OR_RELEASE_BLOCKER"
   },
   "current_stage": "OWNER_FINAL_CONTENT_COMPLETE",
-  "next_action": "Preserve exact v159 FINAL. No further content review or import repetition. Cleanup only with explicit authorization and verified dependencies.",
+  "next_action": "Use exact v160 accepted owner parent. Complete bounded risk-based Stage4 evidence using valid prior reviews and targeted independent method, then actual mandatory lexical Stage5 preflight; no repeat generic content review or import.",
   "latest_archive": "Aspekte-B2-v159-FINAL.zip",
   "latest_archive_sha256": "ebb854adc6b4c3e948648ede0a4d7437378a39b227514a588989d956ccfd17d6",
   "current_master_library_id": "libfile_d3b0435c20488191a4124c4fdff764b2",
@@ -2290,5 +2290,73 @@
     "storage": "FINAL_PROTECTED",
     "next_action": "Preserve exact v159 FINAL. No further content review or import repetition. Cleanup only with explicit authorization and verified dependencies."
   },
-  "latest_json_role": "Secondary receipt/navigation; RUN-CONTROL remains primary for next action and Control Center status hints. Both contain v159 final receipt."
+  "latest_json_role": "Secondary receipt/navigation; RUN-CONTROL remains primary for next action and Control Center status hints. Both contain v159 final receipt.",
+  "v160_formal_acceptance_preflight": {
+    "date": "2026-12-07",
+    "status": "SCOPED_EXACT_CURRENT_STRUCTURAL_QA_PASS__FORMAL_ACCEPTANCE_NOT_ATTESTED",
+    "version": "v160-FLDE-FINAL",
+    "archive_sha256": "d202a83a4f707481f4196a8f002ede579a5b532c4f3883100d074a14377798cf",
+    "master_sha256": "4929bddfb4ae7390ed9c7267b52ebe0f9ca9d525ab61e60db015afb76e081e6a",
+    "source_sha256": "e907d0f882b4b9d02f2c631d9a93b1c4e671f6231e7c0deb257ebc26434011c5",
+    "cards": 1719,
+    "examples": 6876,
+    "owner_admission_commit": "330941a145fb2b6595294263d41b4cbb7eee7849",
+    "tests": [
+      {
+        "path": "Verification/audit_lexical_relation_fields_v1.py",
+        "git_blob": "833b4309fb7ffe6f8238856a8f6e9040dcc872be",
+        "status": "PASS_STRUCTURAL",
+        "entries": 12902,
+        "blockers": 0,
+        "advisories": 671,
+        "advisory_code": "LEGACY_INLINE_GERMAN_SENSE_NOTE",
+        "affected_cards": 522,
+        "by_kind": {
+          "synonyms": 2741,
+          "antonyms": 760,
+          "related_words": 5131,
+          "word_family": 4270
+        },
+        "delta_vs_v159": {
+          "prior": 667,
+          "identical": 643,
+          "new_or_changed": 28,
+          "no_longer_present": 24
+        },
+        "report_sha256": "382bc647fef645e29ff178d837de04439a74acd9b09c6ca72c6e62a27517cd5e"
+      },
+      {
+        "path": "Verification/audit_related_sections_taxonomy_v1_1.py",
+        "git_blob": "b1e3104c03326f60232efbe42d5f919f8c3cd6e8",
+        "status": "ADVISORY_READ_ONLY_NOT_STAGE4_ACCEPTANCE",
+        "items": 5131,
+        "findings": 0,
+        "report_sha256": "5b07851212e7d084d156229be5e3310417d9c956afe0abf0592aa00ddb035df3"
+      },
+      {
+        "path": "Verification/validate_unified_vocabulary_projection_v1_1_0.py",
+        "git_blob": "b6d27c0b98f44cd8b0ffad325710f24f76da95e1",
+        "status": "PASS",
+        "cards": 1719,
+        "errors": 0,
+        "report_sha256": "3b7d7013d752a73422c96f1b9d41e61b0295ac66fdfb6df2eb192f312f76ec74",
+        "scope": "Validator itself, not full active policy wrapper or runtime"
+      }
+    ],
+    "report_storage": "Local diagnostic outputs; compact results persisted here; no new content package or Library artifact",
+    "unchanged_content": true,
+    "independent_stage4": "NOT_ATTESTED",
+    "full_stage5_preflight": "NOT_RUN",
+    "formal_stage5": "NOT_ATTESTED",
+    "stage7": "NOT_ATTESTED",
+    "remaining": [
+      "Official risk-based Stage4 exact-source evidence: independent method, deterministic stratified samples, risk dispositions and negative controls; preserve existing FLDE ledger rather than generic rereview",
+      "Exact-source same-card cross-tile evidence; separate remaining applicable policy checks including MEM009 and governed format wrapper",
+      "Formal Stage5/7 require own actual proof, not owner receipt or admission"
+    ],
+    "advisory_disposition": "Inline German sense notes are advisory; 643 exact matches to v159, 28 new/changed, 24 removed. No auto-delete or unsupported independent signoff."
+  },
+  "current_owner_accepted_version": "v160-FLDE-FINAL",
+  "current_owner_accepted_archive_sha256": "d202a83a4f707481f4196a8f002ede579a5b532c4f3883100d074a14377798cf",
+  "current_owner_accepted_import_sha256": "4929bddfb4ae7390ed9c7267b52ebe0f9ca9d525ab61e60db015afb76e081e6a"
 }

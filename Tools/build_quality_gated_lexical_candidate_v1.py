@@ -6,7 +6,7 @@ authorization. This entrypoint refuses to build if any applicable QA evidence
 is missing or fails; it does not mutate owner sources or learner data.
 """
 from __future__ import annotations
-import argparse,hashlib,json,sys
+import argparse,hashlib,json,sys,zipfile
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -62,6 +62,23 @@ def verify_governed_build(output_zip, built, pins, quality, family):
         raise ValueError("GOVERNED_STAGE5_OUTPUT_BYTES_MISMATCH")
     return zip_hash
 
+def require_example_parity(raw, expected_sha):
+    """Explicit opt-in Universal projections only, not a linguistic gate."""
+    from audit_example_projection_parity_v1 import audit
+    result=audit(raw)
+    if result["tsv_sha256"]!=expected_sha:
+        raise ValueError("EXAMPLE_PARITY_SOURCE_SHA_MISMATCH")
+    if (result["issues"] or not result["cards"] or
+            result["cards_without_compared_views"] or not result["compared_views"]):
+        raise ValueError("EXAMPLE_PROJECTION_PARITY_BLOCKED:"+
+                         json.dumps({"affected_cards":result["affected_cards"],
+                           "cards_without_compared_views":result["cards_without_compared_views"],
+                           "issue_counts":result["issue_counts"]},ensure_ascii=False))
+    return {"scope":"EXPLICIT_OPT_IN_UNIVERSAL_EXAMPLE_PROJECTIONS_ONLY",
+            "tsv_sha256":result["tsv_sha256"],"cards":result["cards"],
+            "compared_views":result["compared_views"],"issues":0,
+            "cards_without_compared_views":0}
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("source_dir",type=Path)
@@ -71,6 +88,8 @@ def main():
     p.add_argument("--stage4-receipt",type=Path,required=True)
     p.add_argument("--cross-tile-review",type=Path,required=True)
     p.add_argument("--family-id",required=True,help="Registered canonical family:... ID")
+    p.add_argument("--require-example-parity",action="store_true",
+                   help="Require exact DE/FA/EN parity for explicit supported Universal example projections; opt-in only")
     a=p.parse_args()
     try:
         selected=(a.output_zip,a.receipt,a.policy_report)
@@ -84,6 +103,8 @@ def main():
         family=verify_family(a.family_id,a.cross_tile_review)
         require_frozen_proofs(pins)
         tsv=roles["direct-import-tsv"]
+        example_before=(require_example_parity(tsv.read_bytes(),pins["direct-import-tsv"][1])
+                        if a.require_example_parity else None)
         quality=evaluate(tsv,a.stage4_receipt,a.cross_tile_review)
         if quality["status"]!="PASS_FOR_GOVERNED_STAGE5_CANDIDATE_ONLY":
             print(json.dumps({"status":"BLOCKED_BEFORE_PACKAGING",
@@ -95,6 +116,17 @@ def main():
         output=format_build(a.source_dir,a.output_zip,a.receipt)
         require_frozen_proofs(pins)
         zip_hash=verify_governed_build(a.output_zip,output,pins,quality,family)
+        example_gate=None
+        if example_before is not None:
+            with zipfile.ZipFile(a.output_zip) as archive:
+                example_after=require_example_parity(
+                    archive.read("CONTENT-DELIVERY/"+tsv.name),pins["direct-import-tsv"][1])
+            if example_after!=example_before or sha256(a.output_zip.read_bytes())!=zip_hash:
+                raise ValueError("EXAMPLE_PARITY_PACKAGED_REPLAY_MISMATCH")
+            require_frozen_proofs(pins)
+            example_gate={"status":"PASS_EXAMPLE_PROJECTION_PARITY_SOURCE_AND_PACKAGE",
+                          "source":example_before,"packaged":example_after,
+                          "global_adoption":False}
         report={"schema":"gcpk-lexical-quality-gated-stage5-candidate@1.0.0",
                 "status":"PASS_STAGE5_CANDIDATE_WITH_EXACT_SOURCE_STAGE4_AND_RULE_COVERAGE",
                 "quality_gate":quality,"family_authority":family,
@@ -108,6 +140,7 @@ def main():
                 "exact_governed_output_zip_sha256":zip_hash,
                 "stage6":"NOT_RUN","stage7":"NOT_FINAL",
                 "source_and_srs_untouched":True}
+        if example_gate is not None: report["example_projection_parity_gate"]=example_gate
         with a.policy_report.open("x",encoding="utf-8") as f:
             json.dump(report,f,ensure_ascii=False,indent=2);f.write("\n")
         print(json.dumps({"status":report["status"],

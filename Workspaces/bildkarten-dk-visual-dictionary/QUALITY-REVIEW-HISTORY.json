@@ -1,0 +1,76 @@
+{
+  "schema": "gcpk-quality-review-history@1",
+  "owner": "bildkarten-dk-visual-dictionary",
+  "family_id": "family:bildkarten-piloten",
+  "updated": "2026-12-08",
+  "contract": "Optimization-Program/Control-Center/QUALITY-REVIEW-HISTORY-CONTRACT-v1.md",
+  "coverage": "Initial retrospective index of existing owner checkpoint only. Partial history; newer portable state may exist. No fresh currentness or acceptance claim.",
+  "authority": {
+    "owner_pointer": "Workspaces/bildkarten-dk-visual-dictionary/CHECKPOINT.json",
+    "owner_pointer_blob": "61781c0a30a3d79453ea3b206594123d77473716",
+    "selection": "HISTORICAL_CHECKPOINT_ONLY__LIVE_CURRENTNESS_NOT_RESOLVED",
+    "zip_sha256": "3c71daa27ef3cbdaa7bf0921baa850f1e93d215d151e7befd48208431376685b",
+    "version": "dk-obst-pilot-30",
+    "zip": "DK-Obst-Bildkarten-Pilot-30-CHECKPOINT.zip",
+    "checkpoint": "Workspaces/bildkarten-dk-visual-dictionary/CHECKPOINT.json"
+  },
+  "records": [
+    {
+      "id": "BILDKARTEN-PILOTEN-PILOT",
+      "date": "2026-10-02",
+      "topic": "Recorded legacy pilot",
+      "status": "HISTORICAL_PILOT_QA",
+      "scope": "30 DK Obst cards on v452-R86",
+      "findings": [
+        "cards: 30",
+        "schemaVersion: 3",
+        "json_sha256: bc9973aa4a011b998201d03e21367a4a012a41f14c41fedee386b049f6b24627",
+        "qa: PASS",
+        "visual_contact_sheet: PASS_MANUAL_REVIEW",
+        "target_runtime: v452-R86",
+        "runtime_code_change: false"
+      ],
+      "decision": "Keep source imagery and enrichment distinguished, respect rights boundary.",
+      "evidence_boundary": "Historical pilot only; no latest visual pack/runtime claim.",
+      "reopen_trigger": "Concrete new evidence, authorized delta or changed consumer/policy; resolve live currentness first.",
+      "refs": [
+        {
+          "path": "Workspaces/bildkarten-dk-visual-dictionary/CHECKPOINT.json",
+          "git_blob": "61781c0a30a3d79453ea3b206594123d77473716",
+          "json_pointer": "/pilot"
+        }
+      ]
+    },
+    {
+      "id": "BILDKARTEN-PILOTEN-ARCH",
+      "date": "2026-10-02",
+      "topic": "Recorded architecture preflight",
+      "status": "PASS_WITH_REQUIRED_ARCHITECTURE_DECISIONS",
+      "scope": "Legacy pilot architecture",
+      "findings": [
+        "target_model: NORMAL_VOCABULARY_PLUS_OPTIONAL_MEDIA",
+        "semantic_identity: SENSE_OR_EXPRESSION_TARGET_ID",
+        "legacy_bildkarten_bulk_expansion: PAUSED",
+        "current_app_inspected: v454-R88",
+        "required_before_bulk: [\"media_registry_schema\",\"target_media_link_schema\",\"book_membership_schema\",\"relation_overlay_bridge\",\"visual_practice_evidence_policy\",\"mixed_visual_pilot\"]"
+      ],
+      "decision": "Resolve newer GVCL artifacts before continuing; no automatic legacy bulk expansion.",
+      "evidence_boundary": "Recorded v454 architecture review, not current application adoption.",
+      "reopen_trigger": "Concrete new evidence, authorized delta or changed consumer/policy; resolve live currentness first.",
+      "refs": [
+        {
+          "path": "Workspaces/bildkarten-dk-visual-dictionary/CHECKPOINT.json",
+          "git_blob": "61781c0a30a3d79453ea3b206594123d77473716",
+          "json_pointer": "/architecture_preflight"
+        }
+      ]
+    }
+  ],
+  "decisions": {
+    "content": "PRESERVE_EXISTING_HISTORY_AND_OPEN_GATES",
+    "reimport_required_for_indexing": false,
+    "do_not_repeat": [
+      "Same hash/scope completed historical reviews"
+    ]
+  }
+}

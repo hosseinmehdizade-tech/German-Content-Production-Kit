@@ -12,6 +12,9 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from reconcile_dynamic_content_portfolio_v1 import selected_items, historical_selected_items
+import sys
 import zipfile
 
 REGISTRY="Optimization-Program/Control-Center/DYNAMIC-CONTENT-PORTFOLIO-REGISTRY-v1.json"
@@ -20,13 +23,11 @@ EVIDENCE="Optimization-Program/Control-Center/Provider-Observations/2026-11-07-R
 def records(root:Path):
     p=json.loads((root/REGISTRY).read_text(encoding="utf-8"))
     result={}
-    for row in p["items"]:
+    for row in selected_items(p):
         fid=row["id"]
         if fid in result:
             raise ValueError("Duplicate family in registry")
         result[fid]=row["active_baseline"]
-    if len(result)!=10:
-        raise ValueError("Exactly 10 registered families required")
     return result
 
 def verify_file(path:Path,expected_sha:str,expected_size:int):
@@ -53,8 +54,9 @@ def verify_file(path:Path,expected_sha:str,expected_size:int):
 
 def verify_recorded_as_of(root:Path):
     """Check historical evidence metadata, not rehash any missing downloaded file."""
-    known=records(root)
     report=json.loads((root/EVIDENCE).read_text(encoding="utf-8"))
+    registry=json.loads((root/REGISTRY).read_text(encoding="utf-8"))
+    known={row["id"]:row["active_baseline"] for row in historical_selected_items(registry,report["observation_date"])}
     if report.get("schema")!="gfp-opt-curated-portfolio-exact-byte-evidence@1.0.0":
         raise ValueError("Unexpected evidence schema")
     entries=report.get("evidence")

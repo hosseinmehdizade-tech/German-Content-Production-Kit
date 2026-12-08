@@ -2,8 +2,8 @@
   "schema": "menschen-b1-ftno-resume@1",
   "date": "2026-12-08",
   "family": "family:menschen-b1",
-  "status": "WORKING_CANDIDATE_FTNO05_STATIC_QA_PASS__APP_AND_IDENTITY_HOLDS_RETAINED",
-  "phase": "FTNO-05",
+  "status": "CONTENT_DELTA_VERIFIED_R8_CANDIDATE__PENDING_USER_IMPORT_ACCEPTANCE__APP_HOLDS_RETAINED",
+  "phase": "FTNO-06",
   "accepted_parent": {
     "filename": "Menschen-B1-24-FLDE-R7-CONTENT-PRODUCTION-DELIVERY.zip",
     "sha256": "6f2663930568e03951de02fabd1d743f33bfa86c55547e80855946d64d1cbd09",
@@ -20,7 +20,8 @@
     "readback": "PASS_BYTE_IDENTICAL",
     "master_sha256": "4ee22c0191e4ee34589ae94bbb1ce335d5657e748c81909f7b61695a53111fd3",
     "import_sha256": "8df229b22516431c7f2bf4ecbae12588974dbf99e3796e6d14094ce50b48d768",
-    "ledger": "FTNO-LEDGER.json"
+    "ledger": "FTNO-LEDGER.json",
+    "role": "FTNO05_RECOVERY_CHECKPOINT_PINNED__R8_CANDIDATE_IS_HANDOFF_AUTHORITY"
   },
   "counts": {
     "screened": 3088,
@@ -68,7 +69,10 @@
     "ftno05_category_entry_type_literal_differences": 1237,
     "ftno05_categories_changed": 0,
     "ftno05_cards_merged": 0,
-    "ftno05_cards_deleted": 0
+    "ftno05_cards_deleted": 0,
+    "ftno06_unique_changed_cards": 726,
+    "ftno06_unchanged_cards": 2362,
+    "ftno06_deleted_cards": 0
   },
   "qa": {
     "hf2": "PASS_ZERO_ERRORS",
@@ -189,10 +193,35 @@
       "identity_policy": "MEM-009 review only; seven possible same-target identity groups require separately authorized SRS-safe migration; no IDs changed",
       "format_and_reflexive_categories_preserved": true,
       "shadow_scope": "FTNO-04 historical shadow recipe still pinned to FTNO-03; not for import"
+    },
+    "ftno06": {
+      "report": "06-Reports/FTNO-06-CUMULATIVE-QA.json",
+      "report_sha256": "2540776bc872bfa22e4e38f45e58ec2aa8c92b9aabad10120ee79461f2573e27",
+      "exact_cumulative_semantic_reverse_master_and_import": true,
+      "verified_baseline_payloads": 35,
+      "verified_working_payloads": 25,
+      "verified_candidate_payloads": 65,
+      "organized_delivery_members": 66,
+      "reextracted_verifier": "PASS",
+      "hf2": "PASS_ZERO_ERRORS",
+      "neutral_projection": "PASS",
+      "metadata_separation_unchanged": true,
+      "all_other_fields_semantically_unchanged": true,
+      "outer_field_delta_counts": {
+        "custom_fields": 726,
+        "examples": 646,
+        "tags": 1
+      },
+      "native_runtime": "NOT_RUN",
+      "formal_stage6_7": "NOT_CERTIFIED",
+      "independent_full_stage4": "NOT_CERTIFIED",
+      "generic_four_role_builder": "NOT_RUN_SOURCE_SPECIFIC_DELIVERY",
+      "raw_source_audio": "EXTERNAL_INHERITED",
+      "app_runtime_bundled": false
     }
   },
-  "next": "FTNO-06 cumulative regression and content-only handoff assessment; maintain FTNO-01 three directional holds and FTNO-04 search/backup hold; duplicate identity migration separate.",
-  "central_acceptance_sync": "PR463 separate; not merged at last read",
+  "next": "User controlled import test of exact R8 full TSV with backup/stable IDs; record acceptance only after actual user confirmation. Retain R7 accepted baseline, FTNO05 recovery, three directional holds, lean shadow architecture hold and seven identity review groups. No automatic migration or app promotion.",
+  "central_acceptance_sync": "PR463 open unmerged at 2026-12-08 read; PR470 candidate checkpoint branch only",
   "prior_working": {
     "sha256": "c36b405f6df9b47f953d25a7d9cd8ef519ed84936cdd8d3620e1655d4623a89d",
     "master_sha256": "8d9fa0ded0a1a0b97bca0487b2e5016eb26e7d6a843b06e7557dacc9dbfc462e",
@@ -215,5 +244,21 @@
       "observed": "Core/Standard reduces to der",
       "status": "HOLD_NATIVE_DIRECTION_PROOF"
     }
-  ]
+  ],
+  "candidate": {
+    "version": "R8",
+    "filename": "Menschen-B1-24-FTNO-R8-CONTENT-PRODUCTION-DELIVERY.zip",
+    "library_path": "/Flasch kart/German-Content-Production-Kit/Content/Menschen-B1/Candidates/Menschen-B1-24-FTNO-R8-CONTENT-PRODUCTION-DELIVERY.zip",
+    "library_stable_id": "libfile_32fb53d6a114819192e5b19bf49de3a9",
+    "file_id": "file_00000000595c82109ccd32dfcb58c840",
+    "sha256": "ea6d2f02a409dea1d2f10fdd50526f5a4172a95d0386d3c6005faf0df11f712d",
+    "size_bytes": 16307541,
+    "readback": "PASS_BYTE_IDENTICAL",
+    "master_sha256": "4ee22c0191e4ee34589ae94bbb1ce335d5657e748c81909f7b61695a53111fd3",
+    "import_sha256": "8df229b22516431c7f2bf4ecbae12588974dbf99e3796e6d14094ce50b48d768",
+    "import_path": "01-Final-Import/Menschen-B1-24-FTNO-R8-UNIVERSAL-v2.tsv",
+    "master_path": "02-Canonical-Data/Menschen-B1-24-FTNO-R8-MASTER.tsv",
+    "user_acceptance": "PENDING",
+    "not_accepted_final": true
+  }
 }

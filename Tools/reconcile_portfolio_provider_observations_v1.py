@@ -12,6 +12,9 @@ import json
 import os
 from pathlib import Path
 import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from reconcile_dynamic_content_portfolio_v1 import historical_selected_items
+import sys
 
 REGISTRY = "Optimization-Program/Control-Center/DYNAMIC-CONTENT-PORTFOLIO-REGISTRY-v1.json"
 SNAPSHOT = "Optimization-Program/Control-Center/Provider-Observations/2026-11-07.json"
@@ -39,9 +42,7 @@ def check_observations(registry: dict, snapshot: dict) -> tuple[list[dict], dict
         raise ValueError("must clearly mark metadata-only evidence scope")
     if not isinstance(snapshot.get("observed_date"), str) or len(snapshot["observed_date"]) != 10:
         raise ValueError("date-scoped observation required")
-    registered = registry.get("items")
-    if not isinstance(registered, list) or len(registered) != 10:
-        raise ValueError("registry must contain exactly ten families")
+    registered = historical_selected_items(registry, snapshot["observed_date"])
     expected = {}
     for row in registered:
         fid = row["id"]

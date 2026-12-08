@@ -100,6 +100,11 @@ class VMPSourceOwnedAdapterTests(unittest.TestCase):
         latest = json.loads((ROOT / vmp.OWNER / "LATEST.json").read_text(encoding="utf-8"))
         historical = latest.get("historical_r11_r2_current_fields")
         if isinstance(historical, dict):
+            # Use the historical fixture in isolation; a newer acceptance
+            # must not be present when testing an older owner snapshot.
+            latest.pop("final_content_only_r13", None)
+            latest.pop("user_acceptance_r13", None)
+            latest.pop("step", None)
             latest.update(historical)
         if latest.get("status") != "FINAL_CONTENT_ONLY__USER_IMPORT_ACCEPTED__STAGE4_5_7_PASS__FULL_NATIVE_STAGE6_UNVERIFIED":
             self.skipTest("R11-R2 acceptance fixture unavailable")
@@ -113,6 +118,11 @@ class VMPSourceOwnedAdapterTests(unittest.TestCase):
         latest = json.loads((ROOT / vmp.OWNER / "LATEST.json").read_text(encoding="utf-8"))
         historical = latest.get("historical_r11_r2_current_fields")
         if isinstance(historical, dict):
+            # Use the historical fixture in isolation; a newer acceptance
+            # must not be present when testing an older owner snapshot.
+            latest.pop("final_content_only_r13", None)
+            latest.pop("user_acceptance_r13", None)
+            latest.pop("step", None)
             latest.update(historical)
         if latest.get("status") != "FINAL_CONTENT_ONLY__USER_IMPORT_ACCEPTED__STAGE4_5_7_PASS__FULL_NATIVE_STAGE6_UNVERIFIED":
             self.skipTest("R11-R2 acceptance fixture unavailable")

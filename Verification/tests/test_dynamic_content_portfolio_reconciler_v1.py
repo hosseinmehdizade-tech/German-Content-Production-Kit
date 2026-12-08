@@ -62,6 +62,37 @@ class ReconcilerTests(unittest.TestCase):
         self.write_json(module.REGISTRY, self.registry)
         self.write_json(module.CATALOG, self.catalog)
 
+    def test_explicit_three_aspekte_selection_membership(self):
+        import copy
+        for entry, family, ident in zip(self.registry["items"], self.catalog["families"], module.ORIGINAL_SELECTED_FAMILIES):
+            entry["id"] = family["id"] = ident
+        entries = []
+        for ident in module.ASPEKTE_ENROLLMENT_FAMILIES:
+            item = copy.deepcopy(self.registry["items"][0])
+            item["id"] = ident
+            receipt = "Workspaces/" + ident.removeprefix("family:") + "-v336/ACCEPTANCE.json"
+            item["initial_selected_content_enrollment_receipt"] = receipt
+            self.registry["items"].append(item)
+            self.catalog["families"].append({"id": ident})
+            self.registry["total_cards_including_cross_family_overlap"] += item["metrics"]["cards"]
+            entries.append({"family_id": ident, "source_receipt": receipt,
+                            "source_receipt_git_blob": "a"*40, "initial_archive_sha256": "b"*64,
+                            "import_tsv_sha256": "c"*64,
+                            "raw_library_readback": "PASS_SHA256_ZIP_CRC_AND_IMPORT_TSV_SHA256"})
+        with self.assertRaises(ValueError):
+            module.validate_registry(self.registry, self.catalog)
+        self.registry["aspekte_initial_enrollments"] = {
+            "authorized_date": "2026-12-08", "scope": "EXPLICIT_USER_AUTHORIZED_CONTENT_REFERENCE_SELECTION_ONLY",
+            "original_selected_family_ids": module.ORIGINAL_SELECTED_FAMILIES,
+            "added_family_ids": module.ASPEKTE_ENROLLMENT_FAMILIES,
+            "no_new_stage4_stage5_stage6_stage7_or_runtime_claim": True, "entries": entries}
+        self.assertEqual(len(module.validate_registry(self.registry, self.catalog)), 13)
+        self.assertEqual(len(module.historical_selected_items(self.registry, "2026-11-07")), 10)
+        self.registry["items"][-1]["id"] = "family:unauthorized"
+        self.catalog["families"][-1]["id"] = "family:unauthorized"
+        with self.assertRaises(ValueError):
+            module.validate_registry(self.registry, self.catalog)
+
     def test_all_exact_reference_matches_without_artifact_finality(self):
         before = (self.root / module.REGISTRY).read_bytes()
         report = module.reconcile(self.root)

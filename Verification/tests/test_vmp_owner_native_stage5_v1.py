@@ -124,6 +124,15 @@ class VMPSourceOwnedAdapterTests(unittest.TestCase):
 
     def test_r12_exact_acceptance_and_pins_fail_closed(self):
         latest = json.loads((ROOT / vmp.OWNER / "LATEST.json").read_text(encoding="utf-8"))
+        # Reconstruct the prior accepted owner fixture from retained exact R12
+        # records, rather than silently skipping the historical regression.
+        if latest.get("step") == "R13_CONTENT_ONLY_FINAL_USER_ACCEPTED":
+            latest.pop("final_content_only_r13")
+            latest.pop("user_acceptance_r13")
+            latest["step"] = "R12_FLDE_CONTENT_ONLY_FINAL_USER_ACCEPTED"
+            latest["artifact"] = latest["final_content_only_r12"]
+            latest["content_tsv_sha256"] = latest["artifact"]["import_sha256"]
+            latest["stage4_official_risk_gate"] = "PASS_RISK_BASED_STAGE4__1033_RISKS__646_INDIVIDUAL_DISPOSITIONS__4_STRATA"
         if latest.get("status") != "FINAL_CONTENT_ONLY__USER_ACCEPTED__USER_IMPORT_ACCEPTED__STAGE4_5_7_PASS__FULL_NATIVE_STAGE6_UNVERIFIED":
             self.skipTest("R12 not selected in this fixture")
         accepted = vmp.selected_accepted_current(latest)
@@ -143,6 +152,42 @@ class VMPSourceOwnedAdapterTests(unittest.TestCase):
                     vmp.selected_accepted_current(changed)
         changed = dict(latest, user_acceptance_r12=dict(latest["user_acceptance_r12"]))
         changed["user_acceptance_r12"]["delivered_import_sha256"] = "0"*64
+        with self.assertRaisesRegex(ValueError, "CURRENT_OWNER_CONTENT_STATUS_UNATTESTED"):
+            vmp.selected_accepted_current(changed)
+
+    def test_r13_exact_acceptance_and_pins_fail_closed(self):
+        latest = json.loads((ROOT / vmp.OWNER / "LATEST.json").read_text(encoding="utf-8"))
+        if latest.get("step") != "R13_CONTENT_ONLY_FINAL_USER_ACCEPTED":
+            self.skipTest("R13 not selected in this fixture")
+        accepted = vmp.selected_accepted_current(latest)
+        self.assertEqual(accepted["sha256"], latest["final_content_only_r13"]["sha256"])
+        self.assertEqual(accepted["source_tsv_sha256"], latest["content_tsv_sha256"])
+        self.assertNotEqual(accepted["sha256"], latest["final_content_only_r12"]["sha256"])
+        for key in ("user_acceptance_r13", "final_content_only_r13"):
+            with self.subTest(missing=key):
+                changed = dict(latest)
+                changed.pop(key)
+                with self.assertRaisesRegex(ValueError, "CURRENT_OWNER_CONTENT_STATUS_UNATTESTED"):
+                    vmp.selected_accepted_current(changed)
+        for key in ("sha256", "import_sha256"):
+            with self.subTest(mismatched=key):
+                changed = dict(latest, final_content_only_r13=dict(latest["final_content_only_r13"]))
+                changed["final_content_only_r13"][key] = "0"*64
+                with self.assertRaisesRegex(ValueError, "CURRENT_OWNER_CONTENT_STATUS_UNATTESTED"):
+                    vmp.selected_accepted_current(changed)
+        for key, value in (("delivered_import_sha256", "0"*64), ("scope", "NOT_ACCEPTED"), ("statement", "")):
+            with self.subTest(invalid=key):
+                changed = dict(latest, user_acceptance_r13=dict(latest["user_acceptance_r13"]))
+                changed["user_acceptance_r13"][key] = value
+                with self.assertRaisesRegex(ValueError, "CURRENT_OWNER_CONTENT_STATUS_UNATTESTED"):
+                    vmp.selected_accepted_current(changed)
+        for key in ("stage4_official_risk_gate", "stage5_final"):
+            changed = dict(latest, **{key: "NOT_RUN"})
+            with self.assertRaisesRegex(ValueError, "CURRENT_OWNER_CONTENT_STATUS_UNATTESTED"):
+                vmp.selected_accepted_current(changed)
+        changed = dict(latest)
+        changed.pop("final_content_only_r13")
+        changed.pop("user_acceptance_r13")
         with self.assertRaisesRegex(ValueError, "CURRENT_OWNER_CONTENT_STATUS_UNATTESTED"):
             vmp.selected_accepted_current(changed)
 

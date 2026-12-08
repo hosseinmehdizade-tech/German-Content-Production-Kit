@@ -1,0 +1,237 @@
+{
+  "schema": "gcpk-quality-review-history@1",
+  "owner": "nomen-verb-verbindungen",
+  "updated": "2026-12-08",
+  "contract": "Optimization-Program/Control-Center/QUALITY-REVIEW-HISTORY-CONTRACT-v1.md",
+  "coverage": "Retrospective index of verified R16/R17 acceptance, maintenance and five Gemini follow-up investigations; not exhaustive earlier stage history. Existing owner checkpoint and archive retain earlier detailed history.",
+  "authority": {
+    "version": "R17-FLDE-FINAL",
+    "owner_pointer": "Workspaces/nomen-verb-verbindungen/STAGE7-LATEST.json",
+    "owner_pointer_blob": "5024545205341b8b55574d7f3d4edb0fba14f6ba",
+    "checkpoint": "Workspaces/nomen-verb-verbindungen/R17-FLDE-USER-ACCEPTANCE-20261207.json",
+    "checkpoint_blob": "9f0924060f8a3b185d1446e8eeb56cf83d81a7b5",
+    "zip": "NVV-R17-FLDE-FINAL-CONTENT-PRODUCTION-DELIVERY.zip",
+    "zip_sha256": "bd74da3ad6ff89ba9cd2189657b53a99e89e303ddeb78d80b30e7305da30bcb3",
+    "tsv_sha256": "a8f127d9b8c5bc86f9616826f46585d02aafb62defd7dd8dba39695bee6b6ca3",
+    "library_id": "libfile_46a626b6b6ac81919c85d3f9a5e824c4"
+  },
+  "runtime_evidence": {
+    "version": "v507-R143",
+    "artifact_sha256": "2df83709c3b1d8359f796ee12cab4afe5fc28b3eee663516caa57428160ba871",
+    "source_commit": "aeb72bbaae755cf5335afc94a3a05d7559b5c0f7",
+    "scope": "HISTORICAL_ONLY; latest v524/v525 source unavailable"
+  },
+  "records": [
+    {
+      "id": "NVV-R16-ACCEPT",
+      "date": "2026-11-24",
+      "topic": "Previous accepted content",
+      "status": "SUPERSEDED_ACCEPTED_BASELINE",
+      "scope": "R16",
+      "findings": [
+        "2492 cards; preserved predecessor archive"
+      ],
+      "decision": "Retain R16; do not overwrite or use it to downgrade R17.",
+      "evidence_boundary": "Historic owner acceptance; not rerun.",
+      "reopen_trigger": "Explicit rollback or recovery only.",
+      "refs": [
+        {
+          "path": "Workspaces/nomen-verb-verbindungen/R16-USER-FIELD-ACCEPTANCE-20261124.json",
+          "zip_sha256": "f33863ccd91fab112fc0aac8f65260e3a35681ee0974e8d92d49031f2d1b6932",
+          "library_id": "libfile_1b68d33a23c881918bf5e2e220772631"
+        }
+      ]
+    },
+    {
+      "id": "NVV-R17-FLDE-ACCEPT",
+      "date": "2026-12-07",
+      "topic": "FLDE final content acceptance",
+      "status": "USER_ACCEPTED_QUALIFIED",
+      "scope": "R17 full content",
+      "findings": [
+        "2492 reviewed; 2446 changed; 46 kept; 84 lessons; 9968 examples; 3798 Wortnetz edges; zero combination transport mismatches",
+        "Order 504 dah-nvv-exp-00499 jdm. den Dampf abdrehen retained with visible educational warning; exact figurative sense not independently established",
+        "Five intentional empty orders: 240, 588, 606, 1047, 1836"
+      ],
+      "decision": "Preserve exact accepted R17; no reimport.",
+      "evidence_boundary": "Owner receipt and user-reported import; no blanket semantic/native/SRS certification.",
+      "reopen_trigger": "New concrete source evidence, reproducible content error or explicit authorized successor.",
+      "refs": [
+        {
+          "path": "Workspaces/nomen-verb-verbindungen/R17-FLDE-USER-ACCEPTANCE-20261207.json",
+          "git_blob": "9f0924060f8a3b185d1446e8eeb56cf83d81a7b5"
+        },
+        {
+          "pr": 457
+        }
+      ]
+    },
+    {
+      "id": "NVV-R17-MAINTENANCE",
+      "date": "2026-12-07",
+      "topic": "Release backup and cleanup",
+      "status": "COMPLETED",
+      "scope": "R17 archive and redundant working files",
+      "findings": [
+        "17/17 internal checks; Drive provider SHA equals local archive; two byte-identical working gzip duplicates moved to recoverable trash, 4141603 bytes; R16 retained"
+      ],
+      "decision": "Use embedded master and ledger for recovery; no duplicate backup or cleanup rerun.",
+      "evidence_boundary": "Drive checksum metadata, not fresh raw Drive download.",
+      "reopen_trigger": "Actual backup discrepancy or recovery request.",
+      "refs": [
+        {
+          "path": "Workspaces/nomen-verb-verbindungen/R17-POST-RELEASE-MAINTENANCE-20261207.json",
+          "git_blob": "ac85fc717765524b1ea2a61cb499f3d392bb85b6"
+        },
+        {
+          "pr": 464,
+          "merge_commit": "cd6e5922d2f23cbec1eb051c288010093126d86f"
+        }
+      ]
+    },
+    {
+      "id": "NVV-GEMINI-01-TYPING",
+      "date": "2026-12-08",
+      "topic": "TypingCore alternatives",
+      "status": "OPEN_CROSS_REPO_RUNTIME",
+      "scope": "R17 all 2492 cards; 54 selected input cases on v507",
+      "findings": [
+        "101 parentheses, 206 slash, overlap 4, union 303 screening candidates",
+        "Historical v507 flexible Core false accepts and false rejects reproduced; not 303 confirmed errors"
+      ],
+      "decision": "No card edit. Verify current app first; fix centrally only if reproduced.",
+      "evidence_boundary": "Historical exact v507 scoped Node VM replay, not latest app/browser/installed profile.",
+      "reopen_trigger": "Exact newer runtime available; replay positive/negative controls and strict/flexible/face override.",
+      "refs": [
+        {
+          "repo": "hosseinmehdizade-tech/German-Flashcards-Pro",
+          "issue": 70
+        }
+      ]
+    },
+    {
+      "id": "NVV-GEMINI-02-GRAPH",
+      "date": "2026-12-08",
+      "topic": "Asymmetric lexical relations",
+      "status": "REVIEW_COMPLETED_NO_CHANGE",
+      "scope": "97 synonym + 25 antonym edges",
+      "findings": [
+        "59 reciprocal candidates; 54 preserve direction; 5 reverse visible synonyms; 4 reverse RELATED",
+        "Later consumer replay demonstrates dynamic reverse navigation; symmetry not needed solely for navigation"
+      ],
+      "decision": "Do not auto-mirror or reopen all cards.",
+      "evidence_boundary": "AI screening of accepted definitions/provenance; not independent dictionary certification.",
+      "reopen_trigger": "New concrete semantic evidence or current consumer regression.",
+      "refs": [
+        {
+          "issue": 476
+        },
+        {
+          "name": "NVV-R17-ASYMMETRIC-GRAPH-SCOPED-REVIEW-20261208.json",
+          "library_id": "libfile_604352e061f481919164d168b20460f3",
+          "sha256": "34a339c2c12838d9294cd531a06f47a50568341612280549976dac93d074d747",
+          "bytes": 204912
+        }
+      ]
+    },
+    {
+      "id": "NVV-GEMINI-03-METADATA",
+      "date": "2026-12-08",
+      "topic": "Historical metadata dependencies",
+      "status": "REVIEW_COMPLETED_NO_CHANGE",
+      "scope": "2492 rows; 36 custom_fields keys; historical v507 source",
+      "findings": [
+        "1933 keyword matches, 1932 explicit status matches; not failed-card counts",
+        "74 preview-only, 506 NOT_PROVEN; preserve honest qualifiers",
+        "Existing runtime compaction replay saved 668852 JSON bytes (2.78%); examples retained"
+      ],
+      "decision": "Do not delete history or auto-promote flags; reuse existing authority/projection architecture.",
+      "evidence_boundary": "Function fixture and static dependency scan, not full native importer or memory benchmark.",
+      "reopen_trigger": "Exact current consumer and demonstrable benefit; preserve authority.",
+      "refs": [
+        {
+          "issue": 477
+        },
+        {
+          "name": "NVV-R17-METADATA-DEPENDENCY-REVIEW-20261208.json",
+          "library_id": "libfile_326d1e206ba081919fb243f92f8b4c2a",
+          "sha256": "4edd7ecd94b39710b4b23c30b28db508bd8d27f1617c812934705f60e5cd6886",
+          "bytes": 77143
+        }
+      ]
+    },
+    {
+      "id": "NVV-GEMINI-04-COMPACTION",
+      "date": "2026-12-08",
+      "topic": "Reversible compaction laboratory",
+      "status": "REVIEW_COMPLETED_OPTIONAL_COP",
+      "scope": "All 2492 R17 rows; two reversible experiments",
+      "findings": [
+        "Original TSV 31102643 bytes; A 22590618 raw / 2566346 gzip; B 21472360 TSV + 1395405 history / 2501772 total gzip",
+        "Both exact original TSV SHA restored; 7/7 negative checks"
+      ],
+      "decision": "No new import format solely for transport size; optional COP #25 after measured benefit.",
+      "evidence_boundary": "Null-placeholder lab, NOT native import; no RAM claim.",
+      "reopen_trigger": "Current runtime import/restore/export parity and measured benefit.",
+      "refs": [
+        {
+          "issue": 477,
+          "comment": 7514101596
+        },
+        {
+          "name": "NVV-R17-REVERSIBLE-COMPACTION-LAB-20261208.json",
+          "library_id": "libfile_b1cdf0fa00408191a9f391d9e6449ee9",
+          "sha256": "ad4cf36e8cac8d73a122c4306c4051747df319fda2a0242b2b4e146972301295",
+          "bytes": 3047
+        },
+        {
+          "name": "replay_nvv_compaction.py",
+          "library_id": "libfile_aabbdc387b8c8191aecdb13020bdbb34",
+          "sha256": "5038ec930ec115eb080edfb65d837ecb4fe0082fa550de6a0ead5a2eb553b721",
+          "bytes": 5713
+        }
+      ]
+    },
+    {
+      "id": "NVV-GEMINI-05-CONSUMER",
+      "date": "2026-12-08",
+      "topic": "Legacy related/opposites consumer path",
+      "status": "REVIEW_COMPLETED_NO_CHANGE",
+      "scope": "2492 rows; historical exact v507 relation functions",
+      "findings": [
+        "3397 lexical detail items and 3798 graph edges retained; 122 dynamic reverse links",
+        "Counterfactual fill adds 3793 presentation items on 2093 cards"
+      ],
+      "decision": "Keep empty legacy columns; no mechanical graph symmetry.",
+      "evidence_boundary": "Mocked in-memory function replay, not installed v524/v525/browser/persistence.",
+      "reopen_trigger": "Reproducible current consumer data loss or authorized changed adapter.",
+      "refs": [
+        {
+          "issue": 476,
+          "comment": 7514203834
+        },
+        {
+          "name": "NVV-R17-RELATION-CONSUMER-REPLAY-20261208.json",
+          "library_id": "libfile_d30141c4c9188191afb9595b95c1228d",
+          "sha256": "410af4344e3ef5169b7771bfc4d1b4ef3726187e81d0a62fa7a50ee6b38da3c6",
+          "bytes": 2511
+        }
+      ]
+    }
+  ],
+  "decisions": {
+    "content": "CLOSED_PRESERVE_EXACT_R17",
+    "reimport_required": false,
+    "qualified_exception_retained": true,
+    "open_runtime_issue": "hosseinmehdizade-tech/German-Flashcards-Pro#70",
+    "optional_cop": "German-Content-Production-Kit#25",
+    "do_not_repeat": [
+      "full FLDE review",
+      "same 122 relation audit",
+      "same 1933 keyword audit",
+      "same compaction lab",
+      "same legacy field replay",
+      "same backup/cleanup"
+    ]
+  }
+}

@@ -41,6 +41,12 @@ class NewClaimProofTests(unittest.TestCase):
         # parent is reused. No actual B2 quality PASS is asserted.
         from verify_lexical_family_release_route_v1 import OWNER_PARENT_SCOPE,load_owner_bytes
         self.family=next(f for f in self.route["families"] if f["family_id"]=="family:aspekte-b2")
+        # Preserve the pre-enrollment B2 owner-parent security tests in a local fixture.
+        if "owner_accepted_parent" not in self.family:
+            self.family["owner_accepted_parent"]=self.family["prior_owner_accepted_parent"]
+            self.family["active_content_sha256"]=None
+            self.family["canonical_source_owner_document"]=None
+            self.family["route_state"]="CANONICAL_ROUTED__STAGE_AND_RELEASE_AUTHORITY_UNATTESTED"
         self.owner=self.family["canonical_git_workspace"]
         self.receipt_path=self.owner+"/Stage5/SYNTHETIC-QUALITY.json"
         self.report["family_authority"]={"family_id":self.family["family_id"],

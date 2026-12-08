@@ -13,6 +13,9 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from reconcile_dynamic_content_portfolio_v1 import selected_items
 import re
 import subprocess
 import sys
@@ -192,18 +195,16 @@ def inspect(root: Path, observations: str = OBSERVATIONS) -> dict:
     routing = read_json(root, ROUTING)
     evidence = read_json(root, observations)
     families = catalog.get("families")
-    items = portfolio.get("items")
+    items = selected_items(portfolio)
     routes = routing.get("families")
     if not isinstance(families, list) or len(families) != 21:
         raise ValueError("21-family identity catalog expected")
-    if not isinstance(items, list) or len(items) != 10:
-        raise ValueError("10 curated accepted baselines expected")
     if not isinstance(routes, list) or len(routes) != 21:
         raise ValueError("21 canonical family routes expected")
     by_id = {x["id"]: x for x in families}
     selected = {x["id"]: x for x in items}
     routed = {x["family_id"]: x for x in routes}
-    if len(by_id) != 21 or len(selected) != 10 or len(routed) != 21:
+    if len(by_id) != 21 or len(selected) != len(items) or len(routed) != 21:
         raise ValueError("Duplicate catalog, portfolio or route identities")
     if not set(selected).issubset(by_id) or set(routed) != set(by_id):
         raise ValueError("Portfolio or routing identity outside catalog")

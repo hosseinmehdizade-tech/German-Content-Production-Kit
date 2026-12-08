@@ -44,12 +44,23 @@ class CanonicalFamilyReleaseTests(unittest.TestCase):
                 verify_family(fid,self.review(fid))
     def b2(self):
         family=next(x for x in self.registry["families"] if x["family_id"]=="family:aspekte-b2")
+        if "owner_accepted_parent" not in family:
+            # Preserve the old owner-parent negative controls against the original evidence.
+            historical = dict(family, owner_accepted_parent=family["prior_owner_accepted_parent"],
+                active_content_sha256=None, canonical_source_owner_document=None,
+                route_state="CANONICAL_ROUTED__STAGE_AND_RELEASE_AUTHORITY_UNATTESTED")
+            return historical, historical["owner_accepted_parent"]
         return family, family["owner_accepted_parent"]
     def test_b2_owner_parent_eligible_not_formal_stage_acceptance(self):
         family,pin=self.b2()
         out=verify_family(family["family_id"],self.review(family["family_id"],parent=pin["archive_sha256"]))
         self.assertEqual(out["parent_sha256"],pin["archive_sha256"])
-        self.assertEqual(out["verified_scope"],OWNER_PARENT_SCOPE)
+        current=next(x for x in self.registry["families"] if x["family_id"]==family["family_id"])
+        if "prior_owner_accepted_parent" in current:
+            self.assertEqual(out["verified_scope"],"FAMILY_OWNER_PIN_ONLY_NOT_STAGE4_OR_STAGE6")
+            self.assertEqual(resolve_owner_accepted_parent(family,lambda p:load_owner_bytes(ROOT,p)),pin["archive_sha256"])
+        else:
+            self.assertEqual(out["verified_scope"],OWNER_PARENT_SCOPE)
         self.assertIsNone(family["active_content_sha256"])
         self.assertIsNone(family["canonical_source_owner_document"])
     def test_b2_wrong_parent_rejected(self):

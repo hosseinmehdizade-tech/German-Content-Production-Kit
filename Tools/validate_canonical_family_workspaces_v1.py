@@ -14,6 +14,9 @@ import json
 import os
 from pathlib import Path
 import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from reconcile_dynamic_content_portfolio_v1 import selected_items
+import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"Verification"))
 from verify_lexical_family_release_route_v1 import resolve_owner_accepted_parent, load_owner_bytes
@@ -141,9 +144,7 @@ def inspect(root:Path)->dict:
             raise ValueError("Duplicate/noncanonical owner: "+path)
         if role.get("future_accepted_current_pointer_location")!=selected:
             raise ValueError("Legacy workspace cannot be its own future CURRENT authority")
-    curated=portfolio.get("items")
-    if not isinstance(curated,list) or len(curated)!=10:
-        raise ValueError("Ten current curated content authorities required")
+    curated=selected_items(portfolio)
     seen=set()
     for item in curated:
         fid=item["id"]
@@ -197,7 +198,7 @@ def inspect(root:Path)->dict:
             "source_owner_pins_aligned":len(curated)}
     if not new_paths and counts!={"families":21,"canonical_git":16,"library_only":5,
         "preserved_legacy":20,"grandfathered_dirs":36,
-        "approved_new_dirs":0,"source_owner_pins_aligned":10}:
+        "approved_new_dirs":0,"source_owner_pins_aligned":len(curated)}:
         raise ValueError("Initial reviewed canonical migration baseline changed unexpectedly")
     if routing.get("counts")!={k:counts[v] for k,v in (
         ("families","families"),("canonical_git_workspaces","canonical_git"),

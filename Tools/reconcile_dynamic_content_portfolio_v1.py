@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only reconciliation of ten curated content-family registry pointers.
+"""Read-only reconciliation of explicitly selected curated content-family registry pointers.
 
 Compares a checked-out Git tree and its source-owner JSON files. This never
 reads Library/Drive bytes, never promotes a release, and never writes to Git.
@@ -23,6 +23,53 @@ HEX40 = re.compile(r"^[a-f0-9]{40}$")
 HEX64 = re.compile(r"^[a-f0-9]{64}$")
 SCHEMA = "gfp-opt-content-portfolio-reconciliation@1.0.0"
 
+
+# Explicit owner-authorized enrollment expands management coverage only.
+# Keep the original synthetic/legacy ten-family contract when no enrollment exists.
+ORIGINAL_SELECTED_FAMILIES = ["family:menschen-a1", "family:menschen-a1-verben", "family:menschen-a2", "family:menschen-a2-verben", "family:menschen-b1", "family:menschen-b1-verben", "family:aber-hallo-listen-tabellen", "family:nomen-verb-verbindungen", "family:250-verben-mit-praepositionen", "family:unregelmaessige-verben"]
+ASPEKTE_ENROLLMENT_FAMILIES = ["family:aspekte-b1plus", "family:aspekte-b2", "family:aspekte-c1"]
+
+def selected_items(registry: dict) -> list[dict]:
+    items = registry.get("items")
+    if not isinstance(items, list):
+        raise ValueError("portfolio items must be a list")
+    enrollment = registry.get("aspekte_initial_enrollments")
+    if enrollment is None:
+        if len(items) != 10:
+            raise ValueError("ten original families or explicit enrollment required")
+        return items
+    if not isinstance(enrollment, dict) or enrollment.get("scope") != "EXPLICIT_USER_AUTHORIZED_CONTENT_REFERENCE_SELECTION_ONLY" or enrollment.get("authorized_date") != "2026-12-08":
+        raise ValueError("invalid explicit selection scope")
+    if (enrollment.get("original_selected_family_ids") != ORIGINAL_SELECTED_FAMILIES
+            or enrollment.get("added_family_ids") != ASPEKTE_ENROLLMENT_FAMILIES
+            or enrollment.get("no_new_stage4_stage5_stage6_stage7_or_runtime_claim") is not True):
+        raise ValueError("unauthorized portfolio expansion")
+    ids = [row.get("id") for row in items]
+    if len(ids) != 13 or set(ids) != set(ORIGINAL_SELECTED_FAMILIES + ASPEKTE_ENROLLMENT_FAMILIES):
+        raise ValueError("explicit enrollment membership mismatch")
+    entries = enrollment.get("entries")
+    if not isinstance(entries, list) or len(entries) != 3 or {x.get("family_id") for x in entries} != set(ASPEKTE_ENROLLMENT_FAMILIES):
+        raise ValueError("enrollment source receipt coverage mismatch")
+    by_id = {row["id"]: row for row in items}
+    for evidence in entries:
+        fid = evidence["family_id"]
+        row = by_id[fid]
+        if (row.get("initial_selected_content_enrollment_receipt") != evidence.get("source_receipt")
+                or not str(evidence.get("source_receipt", "")).startswith("Workspaces/" + fid.removeprefix("family:") + "-v336/")
+                or not HEX40.fullmatch(str(evidence.get("source_receipt_git_blob", "")))
+                or not HEX64.fullmatch(str(evidence.get("initial_archive_sha256", "")))
+                or not HEX64.fullmatch(str(evidence.get("import_tsv_sha256", "")))
+                or evidence.get("raw_library_readback") != "PASS_SHA256_ZIP_CRC_AND_IMPORT_TSV_SHA256"):
+            raise ValueError("invalid enrolled source evidence: " + fid)
+    return items
+
+def historical_selected_items(registry: dict, observed_date: str) -> list[dict]:
+    """Replay the original dated observation scope, not later enrollment."""
+    items = selected_items(registry)
+    enrollment = registry.get("aspekte_initial_enrollments")
+    if enrollment is not None and observed_date < enrollment["authorized_date"]:
+        return [row for row in items if row["id"] in ORIGINAL_SELECTED_FAMILIES]
+    return items
 
 def safe_path(root: Path, relative: str) -> Path:
     if not isinstance(relative, str) or not relative or "\\" in relative:
@@ -64,9 +111,9 @@ def validate_registry(registry: dict, catalog: dict) -> list[dict]:
     if registry.get("schema") != "gfp-opt-dynamic-content-portfolio-registry@1.0.0":
         raise ValueError("unsupported registry schema")
     families = catalog.get("families")
-    items = registry.get("items")
-    if not isinstance(families, list) or not isinstance(items, list) or len(items) != 10:
-        raise ValueError("expected 10 registry entries and a family catalog")
+    items = selected_items(registry)
+    if not isinstance(families, list):
+        raise ValueError("expected a family catalog")
     known = {x.get("id") for x in families}
     ids, total = set(), 0
     for item in items:
@@ -140,7 +187,7 @@ def reconcile(root: Path) -> dict:
               else "GIT_REFERENCES_MATCH__ARTIFACT_BYTES_UNCHECKED")
     return {
         "schema": SCHEMA,
-        "scope": "TEN_CURATED_FAMILIES__GIT_CHECKOUT_ONLY",
+        "scope": "EXPLICITLY_SELECTED_CURATED_FAMILIES__GIT_CHECKOUT_ONLY",
         "registry_state": registry["registry_state"],
         "status": status,
         "counts": {"families": len(rows), "matching_git_pointers": counter["GIT_REFERENCES_MATCH"],

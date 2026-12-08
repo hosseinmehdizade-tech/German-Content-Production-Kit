@@ -10,6 +10,9 @@ import importlib.util
 import json
 import re
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from reconcile_dynamic_content_portfolio_v1 import ASPEKTE_ENROLLMENT_FAMILIES, historical_selected_items
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -185,7 +188,13 @@ def verify_roadmap(r: dict, state: dict, catalog: dict, registry: dict, routes: 
             else "LIBRARY_ONLY_CATALOG" if
             "LIBRARY_CANONICAL_ONLY" in authority.get("route_state", "")
             else "RELEASE_AUTHORITY_UNATTESTED")
-        check(kind == expected_kind, "G1_FAMILY_AUTHORITY_PROMOTION:" + fam_id)
+        # Later explicit selected-reference enrollment does not rewrite G1 historical evidence.
+        later_aspekte = (fam_id in ASPEKTE_ENROLLMENT_FAMILIES and kind == "RELEASE_AUTHORITY_UNATTESTED"
+                         and expected_kind == "OWNER_POINTER_RECORDED"
+                         and currentness["selected_accepted_baselines"] == 13
+                         and fam_id not in currentness["blocking_families"]
+                         and bool(authority.get("initial_selected_content_enrollment_receipt")))
+        check(kind == expected_kind or later_aspekte, "G1_FAMILY_AUTHORITY_PROMOTION:" + fam_id)
         doc = entry.get("source_status_document")
         blob = entry.get("source_status_git_blob")
         if kind == "LIBRARY_ONLY_CATALOG":
@@ -569,7 +578,7 @@ def verify_roadmap(r: dict, state: dict, catalog: dict, registry: dict, routes: 
           "G4_DRIVE_METADATA_MISLABELED_RAW_HASH")
     curated = json.loads(
         (ROOT / known_git_paths["curated_portfolio_path"]).read_text(encoding="utf-8"))
-    curated_by_id = {z["id"]: z for z in curated.get("items", [])}
+    curated_by_id = {z["id"]: z for z in historical_selected_items(curated, "2026-11-07")}
     check(len(curated_by_id) == 10,
           "G4_CURATED_PORTFOLIO_OBSERVATION_COUNT_DRIFT")
     g4_rows = g4.get("per_family_preservation", [])

@@ -2,7 +2,7 @@
   "schema": "gcpk-vmp-r13-external-audit-working-checkpoint@1",
   "date": "2026-12-07",
   "family_id": "family:250-verben-mit-praepositionen",
-  "status": "WORKING__TARGETED_DELTA_PASS__FORMAL_STAGE4_5_6_7_NOT_RUN",
+  "status": "WORKING__STAGE4_RISK_BASED_PASS__STAGE5_CLEAN_BUILDER_PASS__COMBINED_CENTRAL_GUARD_PENDING",
   "accepted_parent": {
     "version": "R12-FLDE",
     "owner_blob": "1097f43521acbc90b1de21622e677e1e8b264e26",
@@ -62,10 +62,10 @@
     "w1_unchanged_rows_byte_equal": 288
   },
   "pending": [
-    "Formal exact successor Stage4 and Stage5 gate; preserve R12 until acceptance"
+    "Run exact central combined Stage5 guard using prepared current Stage4 and cross-tile receipts and live pinned toolchain; publish content-only candidate only on PASS."
   ],
-  "next": "Use exact W2 master and canonical bytes unchanged plus the source-bound disposition supplement; construct dependency-reconciled exact Stage4 receipt and run current official gate, then exact native Stage5 builder and central guard. No repeated review of the 21 combination dispositions, class labels, or historical metadata; app runtime and metadata compaction remain separate tasks.",
-  "working_revision": "W2",
+  "next": "Resume from the exact 19-member stage4/Stage5-format checkpoint ZIP, not the older W2 review process. Master and canonical are inside 01-Native-Candidate/R13-NATIVE-STAGE5-CANDIDATE.zip. Do not rerun Stage4 or builder when byte identity is preserved. Execute only current combined central guard; then package one final content-only successor with source/history and verified receipt; R12 remains accepted CURRENT until user acceptance. App wordforms/native Stage6 separate.",
+  "working_revision": "W2-STAGE4-PASS",
   "previous_working_revision": {
     "revision": "W1",
     "checkpoint_git_blob": "393098d8ec86a2bc2c89cd71cc9b34245d646377",
@@ -121,5 +121,54 @@
     "verb_class": "ADVISORY_TAXONOMY_PRESERVED",
     "historical_metadata": "SEPARATE_COMPACTION__NO_STRIP",
     "no_content_mutation": true
+  },
+  "stage4_and_stage5_format": {
+    "date": "2026-12-08",
+    "artifact": {
+      "filename": "250-Verben-R13-STAGE4-PASS-STAGE5-FORMAT-CANDIDATE.zip",
+      "bytes": 882269,
+      "sha256": "351406d251ae83191af77c62a6149c3e4db571ae6e375e1fed5dbc6f78a797da",
+      "library_file_id": "libfile_c57828bebc04819192e47bd614318a00",
+      "file_id": "file_00000000cf208210b8ad049b2f296d8e",
+      "library_path": "/Flasch kart/German-Content-Production-Kit/Content/250-Verben-mit-Praepositionen/FLDE-Working/250-Verben-R13-STAGE4-PASS-STAGE5-FORMAT-CANDIDATE.zip",
+      "library_readback": "EXACT_BYTE_CMP_SHA256_PASS_19_MEMBERS_18_OUTER_5_INNER_HASHES",
+      "milestone_sha256": "14c6841a0d2bd379c2c8c17bd95fd2843cd144b61faebd36cbdacf0d55f07d84"
+    },
+    "master_sha256": "d12da21097fe2ed49e04d46fd4966a502815155f47c6871d00d0208d35cbd521",
+    "canonical_sha256": "f2d3ef7ade4058bc35acedae8326e9c2a3334dc830d813126ad99f381676107c",
+    "stage4_status": "PASS_RISK_BASED_STAGE4",
+    "stage4_receipt_sha256": "52d7d7c935b7465cfb8a66e946fc94063f10ee9981a595ba0402cdf294bacc35",
+    "stage4_result_sha256": "cf28e7d11d10082306bc1097b941aa2663b0cced7694bb5c4c156a77a57ecb99",
+    "delta_technical_sha256": "0b4ca5f19eb674d162b0fac1b2ecbeec354a0130acf9ac57c046def770c28869",
+    "counts": {
+      "risk_ids": 1082,
+      "risk_dispositions": 695,
+      "sampled_strata": 4,
+      "family_representative_reviews": 39,
+      "cards_sampled": 48,
+      "examples_sampled": 96,
+      "combinations_sampled": 32,
+      "negative_controls_detected": 10,
+      "blockers": 0,
+      "canonical_relations": 723,
+      "visible_lexical_relations": 544,
+      "examples": 1168,
+      "combinations": 444
+    },
+    "policy_git_blob": "a00ea610641a376c5514bc9597eaca0bb43dc3ce",
+    "gate_git_blob": "b4ddb6c1e1e82e575265641b5c8cf43c6426c4f8",
+    "stage5_format": "PASS_OFFICIAL_CLEAN_BUILDER_EXACT_TSV_CANONICAL_AND_5_HASHES",
+    "builder_git_blob": "e12d2224c3321564e279bb5892298c35036bf7e9",
+    "native_stage5_zip_sha256": "8eb3377f2ca2ee06ca11b94cfa16dd1f1b8688f803c23651294d5224308e4a80",
+    "native_stage5_members": 6,
+    "cross_tile_receipt_sha256": "390d2bb06d5ae28be4c1201bab64c9be080e3a744b63c6fffd5c3132bc22df91",
+    "cross_tile": "EXACT_INPUT_DEPENDENCY_RECONCILIATION_17_INHERITED_MEDIUM__FRESH_CENTRAL_SCANNER_NOT_RUN",
+    "central_guard": "PENDING_NOT_EXECUTED",
+    "central_guard_git_blob": "e0ef4ce5f3d2532af7c2067df20452e1f0a62131",
+    "registry_git_blob": "78c13e90b967241720be6287e34a90f20cf1a7af",
+    "blocker": "Local git clone DNS unavailable; connector reads available, full exact local central guard toolchain not yet reconstructed. Do not equate clean builder with complete Stage5.",
+    "native_stage6": "NOT_RUN",
+    "stage7": "NOT_RELEASED",
+    "content_delta_from_W2": "NONE"
   }
 }

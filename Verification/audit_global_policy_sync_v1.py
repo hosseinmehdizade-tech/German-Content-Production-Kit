@@ -11,6 +11,9 @@ import json
 import re
 import subprocess
 from pathlib import Path, PurePosixPath
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"Tools"))
+from workspace_archive_locations_v1 import resolve as resolve_archives
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = "Prompt/GLOBAL-POLICY-REGISTRY-v1.0.0.json"
@@ -95,9 +98,12 @@ def tracked_workspaces(root: Path = ROOT) -> list[str]:
     proc = subprocess.run(["git", "ls-files", "-z", "--", "Workspaces/"],
                           cwd=root, capture_output=True, check=True)
     paths = proc.stdout.decode("utf-8").split("\0")
-    return sorted({"Workspaces/" + a.split("/")[1]
-                   for a in paths if a.startswith("Workspaces/")
-                   and len(a.split("/")) >= 3})
+    physical = {"Workspaces/" + a.split("/")[1]
+                for a in paths if a.startswith("Workspaces/")
+                and len(a.split("/")) >= 3}
+    # Only verified exact archive identities are added; missing/unregistered
+    # historical folders still trigger WORKSPACE_INVENTORY_DRIFT.
+    return sorted(physical | set(resolve_archives(root)))
 
 
 def load_snapshot(root: Path = ROOT):

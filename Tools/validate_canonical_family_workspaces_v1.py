@@ -16,6 +16,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from reconcile_dynamic_content_portfolio_v1 import selected_items
+from workspace_archive_locations_v1 import resolve as resolve_archives
 import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"Verification"))
@@ -187,10 +188,12 @@ def inspect(root:Path)->dict:
         authority_approval(home,authorization,fid,target,former)
     work=root/"Workspaces"
     observed={("Workspaces/"+p.name) for p in work.iterdir() if p.is_dir()} if work.is_dir() else set()
-    if observed!=set(catalog_by_dir):
+    archived=resolve_archives(home,routing)
+    expected_physical=set(catalog_by_dir)-set(archived)
+    if observed!=expected_physical:
         raise ValueError("Workspace directory mismatch (unregistered or missing): "+
-                         str(sorted(observed-set(catalog_by_dir)))+"; "+
-                         str(sorted(set(catalog_by_dir)-observed)))
+                         str(sorted(observed-expected_physical))+"; "+
+                         str(sorted(expected_physical-observed)))
     counts={"families":len(rfams),"canonical_git":sum(x["canonical_git_workspace"] is not None for x in rfams),
             "library_only":sum(x["canonical_git_workspace"] is None for x in rfams),
             "preserved_legacy":sum(x["role"]=="COMPATIBILITY_LEGACY" for x in roles),
@@ -207,7 +210,9 @@ def inspect(root:Path)->dict:
         raise ValueError("Published routing summary counters drifted")
     return {"schema":"gcpk-canonical-family-routing-gate@1.0.0",
         "status":("PASS_ROUTING_ONE_CANONICAL_PER_FAMILY__APPROVED_CHANGES_CHECKED" if migrations
-                  else "PASS_ROUTING_ONE_CANONICAL_PER_FAMILY__ZERO_PHYSICAL_CHANGES"),
+                  else ("PASS_ROUTING_EXACT_LEGACY_ARCHIVE_PILOT_PATHS" if archived
+                        else "PASS_ROUTING_ONE_CANONICAL_PER_FAMILY__ZERO_PHYSICAL_CHANGES")),
+        "physical_workspace_count":len(observed), "exact_archived_legacy_locations":archived,
         "counts":counts,"owner_accepted_parent_pins_checked":owner_parent_count,
         "new_git_workspace_creation":"BLOCKED_UNLESS_EXPLICIT_REVIEWED_APPROVAL",
         "runtime_or_content_final_claims":"NONE",

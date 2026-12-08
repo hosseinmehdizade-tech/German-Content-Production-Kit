@@ -257,5 +257,117 @@ class CanonicalWorkspaceGateTests(unittest.TestCase):
         self.routing["families"][0]["family_id"]="family:demo-1"
         self.expect_hold()
 
+
+class ExactLegacyArchiveTests(unittest.TestCase):
+    def setUp(self):
+        import subprocess
+        self.subprocess = subprocess
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.git("init", "-q")
+        self.git("config","user.email","fixture@example.invalid")
+        self.git("config","user.name","fixture")
+        self.old = "Workspaces/legacy-fixture"
+        self.owner = "Workspaces/canonical-fixture"
+        self.dest = self.owner + "/Archive/legacy-fixture"
+        self.fid = "family:fixture"
+        self.route = {"families":[{"family_id":self.fid,"canonical_git_workspace":self.owner}],
+            "workspaces":[{"git_dir":self.old,"workspace_id":"workspace:legacy-fixture",
+                           "family_id":self.fid,"role":"COMPATIBILITY_LEGACY",
+                           "future_accepted_current_pointer_location":self.owner},
+                          {"git_dir":self.owner,"family_id":self.fid,"role":"CANONICAL"}]}
+        self.write(self.old+"/CHECKPOINT.json",'{"status":"historical"}\n')
+        self.write(self.old+"/README.md","historical bytes\n")
+        self.write(self.owner+"/README.md","owner\n")
+        self.git("add",".")
+        self.git("commit","-qm","original")
+        from workspace_archive_locations_v1 import MANIFEST, SCHEMA
+        self.manifest = MANIFEST
+        self.doc = {"schema":SCHEMA,"automatic_move_or_delete":False,"entries":[{
+            "legacy_git_dir":self.old,"archive_git_dir":self.dest,"family_id":self.fid,
+            "workspace_id":"workspace:legacy-fixture","approval_scope":"EXACT_ARCHIVE_RELOCATION_PILOT_REVIEW",
+            "source_commit":self.git("rev-parse","HEAD").decode().strip(),
+            "source_tree_sha":self.git("rev-parse","HEAD:"+self.old).decode().strip(),
+            "file_count":2}]}
+        (self.root/self.dest).parent.mkdir(parents=True)
+        self.git("mv",self.old,self.dest)
+        self.persist()
+
+    def git(self,*args):
+        return self.subprocess.run(["git",*args],cwd=self.root,check=True,capture_output=True).stdout
+
+    def write(self,path,body):
+        f=self.root/path
+        f.parent.mkdir(parents=True,exist_ok=True)
+        f.write_text(body,encoding="utf8")
+
+    def persist(self):
+        self.write(self.manifest,json.dumps(self.doc))
+        self.git("add",".")
+
+    def resolve(self):
+        return m.resolve_archives(self.root,self.route)
+
+    def test_exact_archive_maps_historical_identity(self):
+        from workspace_archive_locations_v1 import logical_index
+        self.assertEqual(self.resolve(),{self.old:self.dest})
+        self.assertEqual(logical_index({self.dest+"/README.md":"abc"},self.resolve()),
+                         {self.old+"/README.md":"abc"})
+
+    def test_missing_historical_blob_rejected(self):
+        self.git("rm","-f",self.dest+"/README.md")
+        with self.assertRaises(ValueError):
+            self.resolve()
+
+    def test_changed_historical_blob_rejected(self):
+        self.write(self.dest+"/README.md","modified")
+        self.git("add",".")
+        with self.assertRaises(ValueError):
+            self.resolve()
+
+    def test_extra_blob_rejected(self):
+        self.write(self.dest+"/unexpected","extra")
+        self.git("add",".")
+        with self.assertRaises(ValueError):
+            self.resolve()
+
+    def test_wrong_family_rejected(self):
+        self.doc["entries"][0]["family_id"]="family:wrong"
+        self.persist()
+        with self.assertRaises(ValueError):
+            self.resolve()
+
+    def test_wrong_destination_rejected(self):
+        self.doc["entries"][0]["archive_git_dir"]="Workspaces/elsewhere/Archive/legacy-fixture"
+        self.persist()
+        with self.assertRaises(ValueError):
+            self.resolve()
+
+    def test_wrong_source_tree_rejected(self):
+        self.doc["entries"][0]["source_tree_sha"]="a"*40
+        self.persist()
+        with self.assertRaises(ValueError):
+            self.resolve()
+
+    def test_duplicate_old_path_rejected(self):
+        self.write(self.old+"/README.md","duplicate")
+        self.git("add",".")
+        with self.assertRaises(ValueError):
+            self.resolve()
+
+    def test_unapproved_scope_rejected(self):
+        self.doc["entries"][0]["approval_scope"]="DELETE_OLD"
+        self.persist()
+        with self.assertRaises(ValueError):
+            self.resolve()
+
+    def test_duplicate_manifest_entry_rejected(self):
+        self.doc["entries"].append(copy.deepcopy(self.doc["entries"][0]))
+        self.persist()
+        with self.assertRaises(ValueError):
+            self.resolve()
+
+
 if __name__=="__main__":
     unittest.main()

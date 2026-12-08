@@ -28,7 +28,7 @@ Use this table instead of selecting a `repair`, `migration`, or enrichment folde
 | Unregelmaessige-Verben | [Open workspace](./unregelmaessige-verben/) | [Owner status](./unregelmaessige-verben/LATEST.json) | 0 |
 | Vocabulary-Sonstige | Library only | See family route | 0 |
 
-**36 existing folders = 16 canonical workspaces + 20 compatibility workspaces; five families are Library-only.** No new content Workspace, moved folder, changed card or promoted release is implied by this navigation index.
+**Pilot branch physical layout: 35 top-level folders = 16 canonical workspaces + 19 unrelocated compatibility folders.** All 36 logical workspace identities and all 20 legacy evidence lineages are preserved. Five families are Library-only. See the [pilot archive location](./menschen-a1-verben-wortfamilie-v336/Archive/) and [exact archive registry](../Optimization-Program/Control-Center/Legacy-Dependencies/LEGACY-ARCHIVE-LOCATIONS-v1.json). No new content Workspace, moved folder, changed card or promoted release is implied by this navigation index.
 
 For the owner-authorized structural consolidation initiative, see [the existing-project migration checkpoint](../Optimization-Program/Control-Center/Legacy-Dependencies/WORKSPACE-CONSOLIDATION-CHECKPOINT.json). Historical directories remain intact until their exact inbound dependencies and recovery requirements are closed. Use the existing canonical guard and legacy reference audit; do not generate new content versions to reorganize folders.
 

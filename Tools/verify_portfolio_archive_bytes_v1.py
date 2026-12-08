@@ -54,9 +54,13 @@ def verify_file(path:Path,expected_sha:str,expected_size:int):
 
 def verify_recorded_as_of(root:Path):
     """Check historical evidence metadata, not rehash any missing downloaded file."""
+    known=records(root)
     report=json.loads((root/EVIDENCE).read_text(encoding="utf-8"))
     registry=json.loads((root/REGISTRY).read_text(encoding="utf-8"))
-    known={row["id"]:row["active_baseline"] for row in historical_selected_items(registry,report["observation_date"])}
+    if registry.get("aspekte_initial_enrollments") is not None:
+        if report.get("observation_date") != "2026-11-07":
+            raise ValueError("unexpected historical byte receipt date")
+        known={row["id"]:row["active_baseline"] for row in historical_selected_items(registry,report["observation_date"])}
     if report.get("schema")!="gfp-opt-curated-portfolio-exact-byte-evidence@1.0.0":
         raise ValueError("Unexpected evidence schema")
     entries=report.get("evidence")

@@ -17,6 +17,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from reconcile_dynamic_content_portfolio_v1 import selected_items
+from workspace_archive_locations_v1 import resolve as resolve_archives
 import re
 import subprocess
 import sys
@@ -151,6 +152,7 @@ def investigate(root: Path, scope: set[str] | None = None) -> dict:
         all_dirs.add(rel)
         if fid in families:
             dirs[fid].add(rel)
+    archived = resolve_archives(root)
     # No guessing family identity from workspace slug for new/unmapped dirs.
     workspace_root = root / "Workspaces"
     unexpected = sorted(p.name for p in workspace_root.iterdir()
@@ -191,7 +193,8 @@ def investigate(root: Path, scope: set[str] | None = None) -> dict:
             counters["mapped_workspace_directories_scanned"] += 1
             for name in DOCUMENTS:
                 rel = directory + "/" + name
-                p = below(root, rel)
+                physical_rel = archived.get(directory,directory) + "/" + name
+                p = below(root, physical_rel)
                 if not p.is_file() or rel in observed_paths:
                     continue
                 observed_paths.add(rel)

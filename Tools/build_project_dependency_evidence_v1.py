@@ -47,7 +47,7 @@ def index_blobs(root=ROOT):
         if key in result:
             raise ValueError("DUPLICATE_GIT_INDEX_ENTRY")
         result[key] = sha
-    return result
+    return phase1.logical_index(result,phase1.resolve_archives(root))
 
 
 def source_json(path, idx, root=ROOT):

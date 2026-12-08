@@ -8,6 +8,8 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from workspace_archive_locations_v1 import resolve as resolve_archives, logical_index
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = "Optimization-Program/Control-Center/MASTER-PROJECT-CATALOG-v1.json"
@@ -44,14 +46,14 @@ def git_index(root=ROOT):
         if path in output:
             raise ValueError("DUPLICATE_GIT_INDEX_PATH")
         output[path] = sha
-    return output
+    return logical_index(output,resolve_archives(root))
 
 
 def load_json_from_index(path, index, root=ROOT):
     if path not in index:
         return None
     try:
-        obj = json.loads(git("show", ":" + path, root=root).decode("utf-8-sig"))
+        obj = json.loads(git("cat-file", "blob", index[path], root=root).decode("utf-8-sig"))
     except (subprocess.CalledProcessError, UnicodeError, json.JSONDecodeError):
         return None
     return obj if isinstance(obj, dict) else None

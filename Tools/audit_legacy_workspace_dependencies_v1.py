@@ -15,6 +15,8 @@ import re
 from pathlib import Path
 import subprocess
 import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from workspace_archive_locations_v1 import resolve as resolve_archives
 
 ROUTING = "Optimization-Program/Control-Center/CANONICAL-FAMILY-WORKSPACE-ROUTING-v1.json"
 SCHEMA = "gcpk-legacy-workspace-dependency-inventory@1.0.0"
@@ -107,12 +109,14 @@ def analyze(root: Path) -> dict:
            for x in legacy):
         raise ValueError("Legacy path has no valid canonical handoff")
 
+    archived = resolve_archives(root,routing)
+    physical = {name: archived.get(name,name) for name in legacy_dirs}
     objects = blob_paths(root)
-    text_matches = paths_with_literal_refs(root, legacy_dirs)
+    text_matches = paths_with_literal_refs(root, sorted(set(legacy_dirs) | set(physical.values())))
     by_dir: dict[str, list[tuple[str, int]]] = defaultdict(list)
     for path, size in objects:
         for directory in legacy_dirs:
-            if path.startswith(directory + "/"):
+            if path.startswith(physical[directory] + "/"):
                 by_dir[directory].append((path, size))
                 break
     all_git_paths = {p for p, _ in objects}
@@ -122,8 +126,9 @@ def analyze(root: Path) -> dict:
 
     # A short directory name must not match a longer sibling name; e.g.
     # Workspaces/menschen-a2 is NOT a reference to Workspaces/menschen-a2-24-lessons-v336.
-    path_patterns = {name: re.compile(re.escape(name.encode('utf-8')) + rb'(?![A-Za-z0-9_.-])')
-                     for name in legacy_dirs}
+    path_patterns = {name: re.compile(rb'(?:' + b'|'.join(
+        re.escape(p.encode('utf-8')) for p in sorted({name,physical[name]}))
+        + rb')(?![A-Za-z0-9_.-])') for name in legacy_dirs}
     inbound: dict[str, list[str]] = {p: [] for p in legacy_dirs}
     unreadable_but_matched: dict[str, list[str]] = {p: [] for p in legacy_dirs}
     for source in text_matches:
@@ -139,7 +144,7 @@ def analyze(root: Path) -> dict:
         for directory in legacy_dirs:
             if not path_patterns[directory].search(content):
                 continue
-            if source.startswith(directory + "/"):
+            if source.startswith(physical[directory] + "/"):
                 continue  # a path describing itself is not an inbound dependency
             inbound[directory].append(source)
 
@@ -163,6 +168,7 @@ def analyze(root: Path) -> dict:
         items.append({
             "family_id": link["family_id"],
             "legacy_workspace": directory,
+            "physical_git_directory": physical[directory],
             "canonical_future_work_target": return_ref,
             "tracked_git_file_count": len(files),
             "tracked_git_blob_bytes": sum(size for _, size in rows),
@@ -183,7 +189,8 @@ def analyze(root: Path) -> dict:
         })
     output = {
         "schema": SCHEMA,
-        "status": "COMPLETE_GIT_TEXT_INVENTORY__PHYSICAL_MIGRATION_NOT_AUTHORIZED",
+        "status": ("COMPLETE_GIT_TEXT_INVENTORY__EXACT_ARCHIVE_PILOT_LOCATIONS_CHECKED" if archived
+                   else "COMPLETE_GIT_TEXT_INVENTORY__PHYSICAL_MIGRATION_NOT_AUTHORIZED"),
         "source": "GIT_HEAD_TRACKED_BLOBS__EXACT_FULL_PATH_LITERAL_REFERENCES",
         "git_head": git(root, ["rev-parse", "HEAD"]).decode("ascii").strip(),
         "counts": {
@@ -201,7 +208,7 @@ def analyze(root: Path) -> dict:
             "Only exact full Workspaces/<name> path literals: relative paths, aliases or indirect imports may be missed",
             "Reference presence is not proof a job is actively executing; absence is NEVER proof safe to delete",
             "Historical source-owner CHECKPOINTS and accepted ZIP/TSV remain unchanged",
-            "All compatibility folders retained; no reparenting or release promotion",
+            "All compatibility evidence retained; exact registered archive paths resolved; no release promotion",
         ],
         "workspaces": items,
     }

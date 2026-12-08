@@ -2,7 +2,7 @@
   "schema": "gcpk-vmp-r13-external-audit-working-checkpoint@1",
   "date": "2026-12-07",
   "family_id": "family:250-verben-mit-praepositionen",
-  "status": "WORKING__STAGE4_RISK_BASED_PASS__STAGE5_CLEAN_BUILDER_PASS__COMBINED_CENTRAL_GUARD_PENDING",
+  "status": "CONTENT_ONLY_READY__STAGE4_5_PASS__USER_IMPORT_PENDING__NATIVE_STAGE6_NOT_RUN",
   "accepted_parent": {
     "version": "R12-FLDE",
     "owner_blob": "1097f43521acbc90b1de21622e677e1e8b264e26",
@@ -62,10 +62,11 @@
     "w1_unchanged_rows_byte_equal": 288
   },
   "pending": [
-    "Run exact central combined Stage5 guard using prepared current Stage4 and cross-tile receipts and live pinned toolchain; publish content-only candidate only on PASS."
+    "User import confirmation of exact R13; R12 remains accepted CURRENT until then.",
+    "Separate app-owner native Stage6/Wortformen eligibility HOLD; not a content-only blocker."
   ],
-  "next": "Resume from the exact 19-member stage4/Stage5-format checkpoint ZIP, not the older W2 review process. Master and canonical are inside 01-Native-Candidate/R13-NATIVE-STAGE5-CANDIDATE.zip. Do not rerun Stage4 or builder when byte identity is preserved. Execute only current combined central guard; then package one final content-only successor with source/history and verified receipt; R12 remains accepted CURRENT until user acceptance. App wordforms/native Stage6 separate.",
-  "working_revision": "W2-STAGE4-PASS",
+  "next": "Use exact R13 delivery, not W2 or format checkpoint. Wait for actual user import result before owner promotion; then register acceptance and central routing. Do not repeat card review or rebuild when exact hash is unchanged.",
+  "working_revision": "R13-DELIVERY",
   "previous_working_revision": {
     "revision": "W1",
     "checkpoint_git_blob": "393098d8ec86a2bc2c89cd71cc9b34245d646377",
@@ -170,5 +171,36 @@
     "native_stage6": "NOT_RUN",
     "stage7": "NOT_RELEASED",
     "content_delta_from_W2": "NONE"
+  },
+  "delivery": {
+    "date": "2026-12-08",
+    "filename": "250-Verben-R13-CONTENT-PRODUCTION-DELIVERY.zip",
+    "sha256": "258dd2b65c5c03e10a3148ab91c020f351dbbcaf7999f5a3b53ac36701193b24",
+    "bytes": 4572339,
+    "root_dirs": 8,
+    "files": 94,
+    "manifest_hashes": 93,
+    "native_hashes": 5,
+    "library_file_id": "libfile_588a3dfbb3d88191898778959e571dae",
+    "file_id": "file_0000000068c882109319d44d322a385a",
+    "library_path": "/Flasch kart/German-Content-Production-Kit/Content/250-Verben-mit-Praepositionen/FLDE-Working/250-Verben-R13-CONTENT-PRODUCTION-DELIVERY.zip",
+    "library_readback": "EXACT_BYTE_CMP_SHA256_CRC_94_FILES_93_OUTER_5_INNER_FRESH_EXTRACTION_CENTRAL_GUARD_PASS",
+    "import_path": "01-Final-Import/CONTENT-DELIVERY/250-Verben-R13-IMPORT.tsv",
+    "import_sha256": "d12da21097fe2ed49e04d46fd4966a502815155f47c6871d00d0208d35cbd521",
+    "canonical_sha256": "f2d3ef7ade4058bc35acedae8326e9c2a3334dc830d813126ad99f381676107c",
+    "stage4": "PASS_RISK_BASED_STAGE4",
+    "stage5": "PASS_FOR_GOVERNED_STAGE5_CANDIDATE_ONLY",
+    "central_guard_receipt_sha256": "7cd918b3a99f4923c6cf4d2afe23054c428856c8f390eb56f087ef22bb62a557",
+    "package_verification_sha256": "91042ff336c85a30519805737e9b8e7afd212435976844d89888db05a49d69ee",
+    "policy_bindings_checked": 22,
+    "blockers": 0,
+    "medium_cross_tile": 17,
+    "related_taxonomy_high": 0,
+    "kombinationen_advisories": 2,
+    "scope": "Exact upstream Git blob reconstruction; local git commit solely to satisfy registry lookup, not an upstream commit or full repository mirror. Registry and 22 bindings verified, unmodified central code executed. Re-executed from freshly extracted release and Library readback.",
+    "native_stage6": "NOT_RUN",
+    "stage7": "CONTENT_ONLY_PACKAGE_VERIFIED__USER_ACCEPTANCE_PENDING",
+    "drive_mirror": "NOT_CREATED_THIS_TURN",
+    "app_included": false
   }
 }

@@ -2,7 +2,7 @@
   "schema": "menschen-b1-ftno-resume@1",
   "date": "2026-12-08",
   "family": "family:menschen-b1",
-  "status": "CONTENT_DELTA_VERIFIED_R8_CANDIDATE__PENDING_USER_IMPORT_ACCEPTANCE__APP_HOLDS_RETAINED",
+  "status": "USER_ACCEPTED_R8_CONTENT_HANDOFF__APP_HOLDS_RETAINED",
   "phase": "FTNO-06",
   "accepted_parent": {
     "filename": "Menschen-B1-24-FLDE-R7-CONTENT-PRODUCTION-DELIVERY.zip",
@@ -31,7 +31,7 @@
     "master_sha256": "4ee22c0191e4ee34589ae94bbb1ce335d5657e748c81909f7b61695a53111fd3",
     "import_sha256": "8df229b22516431c7f2bf4ecbae12588974dbf99e3796e6d14094ce50b48d768",
     "ledger": "FTNO-LEDGER.json",
-    "role": "FTNO05_RECOVERY_CHECKPOINT_PINNED__R8_CANDIDATE_IS_HANDOFF_AUTHORITY"
+    "role": "FTNO05_RECOVERY_CHECKPOINT_PINNED__R8_ACCEPTED_CONTENT_IS_CURRENT"
   },
   "counts": {
     "screened": 3088,
@@ -230,8 +230,8 @@
       "app_runtime_bundled": false
     }
   },
-  "next": "User controlled import test of exact R8 full TSV with backup/stable IDs; record acceptance only after actual user confirmation. Retain R7 accepted baseline, FTNO05 recovery, three directional holds, lean shadow architecture hold and seven identity review groups. No automatic migration or app promotion.",
-  "central_acceptance_sync": "R7 PR463 merged 68e1f31f732ea05427286bc9f4bb1b9d321ad43d; four owner/central files read back with accepted R7 SHA; R8 remains candidate only",
+  "next": "Content handoff accepted; no routine review. Runtime/architecture and identity migration separate.",
+  "central_acceptance_sync": "R8 owner and central accepted pointers proposed in atomic publication; R7 parent preserved.",
   "prior_working": {
     "sha256": "c36b405f6df9b47f953d25a7d9cd8ef519ed84936cdd8d3620e1655d4623a89d",
     "master_sha256": "8d9fa0ded0a1a0b97bca0487b2e5016eb26e7d6a843b06e7557dacc9dbfc462e",
@@ -258,18 +258,18 @@
   "candidate": {
     "version": "R8",
     "filename": "Menschen-B1-24-FTNO-R8-CONTENT-PRODUCTION-DELIVERY.zip",
-    "library_path": "/Flasch kart/German-Content-Production-Kit/Content/Menschen-B1/Candidates/Menschen-B1-24-FTNO-R8-CONTENT-PRODUCTION-DELIVERY.zip",
+    "library_path": "/Flasch kart/German-Content-Production-Kit/Content/Menschen-B1/Releases/Menschen-B1-24-FTNO-R8-CONTENT-PRODUCTION-DELIVERY.zip",
     "library_stable_id": "libfile_32fb53d6a114819192e5b19bf49de3a9",
     "file_id": "file_00000000595c82109ccd32dfcb58c840",
     "sha256": "ea6d2f02a409dea1d2f10fdd50526f5a4172a95d0386d3c6005faf0df11f712d",
     "size_bytes": 16307541,
-    "readback": "PASS_BYTE_IDENTICAL",
+    "readback": "PASS_BYTE_IDENTICAL_AFTER_MOVE_20261208",
     "master_sha256": "4ee22c0191e4ee34589ae94bbb1ce335d5657e748c81909f7b61695a53111fd3",
     "import_sha256": "8df229b22516431c7f2bf4ecbae12588974dbf99e3796e6d14094ce50b48d768",
     "import_path": "01-Final-Import/Menschen-B1-24-FTNO-R8-UNIVERSAL-v2.tsv",
     "master_path": "02-Canonical-Data/Menschen-B1-24-FTNO-R8-MASTER.tsv",
-    "user_acceptance": "PENDING",
-    "not_accepted_final": true,
+    "user_acceptance": "USER_REPORTED_SUCCESS",
+    "not_accepted_final": false,
     "google_drive_backup": {
       "id": "184S2AoRmp4GIqrBfvmDRDapWf_HBUwij",
       "url": "https://drive.google.com/file/d/184S2AoRmp4GIqrBfvmDRDapWf_HBUwij/view?usp=drivesdk",
@@ -279,7 +279,8 @@
       "size_bytes": 16307541,
       "verification": "PASS_PROVIDER_SHA256_AND_MD5_AND_SIZE_MATCH_LOCAL",
       "observed_date": "2026-12-08",
-      "role": "CANDIDATE_QA_BACKUP_NOT_ACCEPTED"
+      "role": "ACCEPTED_CONTENT_BACKUP_LOCATION_RETAINED"
     }
-  }
+  },
+  "user_acceptance_receipt": "Workspaces/menschen-b1-24-lessons-v336/Enrichment/FTNO-R8-USER-ACCEPTANCE-20261208.json"
 }

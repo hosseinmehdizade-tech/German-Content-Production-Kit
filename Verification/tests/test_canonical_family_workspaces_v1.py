@@ -316,7 +316,7 @@ class ExactLegacyArchiveTests(unittest.TestCase):
                          {self.old+"/README.md":"abc"})
 
     def test_missing_historical_blob_rejected(self):
-        self.git("rm",self.dest+"/README.md")
+        self.git("rm","-f",self.dest+"/README.md")
         with self.assertRaises(ValueError):
             self.resolve()
 
